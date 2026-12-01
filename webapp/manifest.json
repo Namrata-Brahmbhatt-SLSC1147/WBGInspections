@@ -1,0 +1,158 @@
+{
+  "_version": "1.90.0",
+  "sap.app": {
+    "id": "sls.wbg.ins.slsinswbginsptlall",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.34.0",
+      "toolsId": "40fd7a13-7d24-45b5-920b-d3b142ae6db2"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v2/inscommonqk72xj9rta5wcz8bph4sldy/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "hsdService": {
+        "uri": "/odata/v2/inshsdv8p3mz7qxn2kr5ytc9ah4lfb6d/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/hsdService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "slsinswbginsptlall-Inspection_Portal": {
+          "semanticObject": "slsinswbginsptlall",
+          "action": "Inspection_Portal",
+          "title": "{{slsinswbginsptlall-Inspection_Portal.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "fullWidth": true,
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.154.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {},
+        "sap.ui.table": {},
+        "sap.ui.comp": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "sls.wbg.ins.slsinswbginsptlall.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "sls.wbg.ins.slsinswbginsptlall.view",
+        "async": true,
+        "viewPath": "sls.wbg.ins.slsinswbginsptlall.view"
+      },
+      "routes": [
+        {
+          "name": "RouteWorklist",
+          "pattern": ":?query:",
+          "target": [
+            "TargetWorklist"
+          ]
+        },
+        {
+          "name": "RouteObject",
+          "pattern": "inspection/{inspectionId}",
+          "target": [
+            "TargetObject"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetWorklist": {
+          "id": "Worklist",
+          "name": "Worklist",
+          "level": 1
+        },
+        "TargetObject": {
+          "id": "Object",
+          "name": "Object",
+          "level": 2
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "sls.wbg.ins.slsinswbginsptlall.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "slsinswbginsptlall"
+  }
+}

@@ -1,0 +1,449 @@
+<mvc:View
+    controllerName="sls.wbg.ins.slsinswbginsptlall.controller.Worklist"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout"
+    xmlns:gt="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    displayBlock="true"
+    xmlns:fb="sap.ui.comp.filterbar">
+
+    <Page
+        id="worklistPage"
+        showHeader="false"
+        backgroundDesign="Solid">
+
+        <content>
+            <VBox id="mainContainer" class="sapUiSmallMargin">
+
+                <!-- Header KPI -->
+                <HeaderContainer id="idWHeaderContainer" class="sapUiSmallMarginBottom">
+                    <content>
+                        <GenericTag text="{i18n>Open}" status="Error" design="StatusIconHidden">
+                            <ObjectNumber state="Error" number="{worklist>/kpi/OPEN}" />
+                        </GenericTag>
+                        <GenericTag text="{i18n>ReadyforReview}" status="Information" design="StatusIconHidden">
+                            <ObjectNumber state="Information" number="{worklist>/kpi/READY_FOR_REVIEW}" />
+                        </GenericTag>
+                        <GenericTag text="{i18n>UnderReview}" status="Information" design="StatusIconHidden">
+                            <ObjectNumber state="Information" number="{worklist>/kpi/UNDER_REVIEW}" />
+                        </GenericTag>
+                        <GenericTag text="{i18n>Closed}" status="Success" design="StatusIconHidden">
+                            <ObjectNumber state="Success" number="{worklist>/kpi/CLOSED}" />
+                        </GenericTag>
+                        <GenericTag text="{i18n>Redo}" status="Information" design="StatusIconHidden">
+                            <ObjectNumber state="Information" number="{worklist>/kpi/REDO}" />
+                        </GenericTag>
+                        <GenericTag text="{i18n>Overdue}" status="Warning" design="StatusIconHidden">
+                            <ObjectNumber state="Warning" number="{worklist>/kpi/OVERDUE}" />
+                        </GenericTag>
+                    </content>
+                </HeaderContainer>
+                <!-- _______________________________ Inspection FilterBar _______________________________ -->
+                <fb:FilterBar
+                    id="inspectionFilterBar"
+                    showClearOnFB="true"
+                    showGoOnFB="true"
+                    filterBarExpanded="{worklist>/ui/filterBarVisible}"
+                    useToolbar="true"
+                    clear=".onClearFilters"
+                    search=".onGoFilter"
+                    visible="{= ${worklist>/ui/activeSection} === 'Inspections' }"
+                    class="sapUiSmallMarginBottom">
+                    <fb:filterGroupItems>
+                        <fb:FilterGroupItem name="A" groupName="Inspection" label="Inspection Id" visibleInFilterBar="true">
+                            <fb:control>
+                                <Input
+                                    value="{worklist>/filters/inspectionId}"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onValueHelpInspectionId" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem name="B" groupName="Inspection" label="Region" visibleInFilterBar="true">
+                            <fb:control>
+                                <Input
+                                    value="{worklist>/filters/region}"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onValueHelpRegion" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem name="C" groupName="Inspection" label="Country" visibleInFilterBar="true">
+                            <fb:control>
+                                <Input
+                                    value="{worklist>/filters/country}"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onValueHelpCountry" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem name="D" groupName="Inspection" label="City" visibleInFilterBar="true">
+                            <fb:control>
+                                <Input
+                                    value="{worklist>/filters/city}"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onValueHelpCity" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem name="E" groupName="Inspection" label="Building Code" visibleInFilterBar="true">
+                            <fb:control>
+                                <Input
+                                    value="{worklist>/filters/buildingCode}"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onValueHelpBuildingCode" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem name="F" groupName="Inspection" label="Status" visibleInFilterBar="true">
+                            <fb:control>
+                                <Select
+                                    width="100%"
+                                    forceSelection="false"
+                                    selectedKey="{worklist>/filters/status}"
+                                    items="{worklist>/statusOptions}">
+                                    <core:Item key="{worklist>key}" text="{worklist>text}" />
+                                </Select>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem name="G" groupName="Inspection" label="Inspection Date" visibleInFilterBar="true">
+                            <fb:control>
+                                <DatePicker
+                                    value="{worklist>/filters/inspectionDate}"
+                                    placeholder="MM/dd/yyyy"
+                                    displayFormat="MM/dd/yyyy"
+                                    valueFormat="yyyy-MM-dd" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem name="H" groupName="Inspection" label="Due Date" visibleInFilterBar="true">
+                            <fb:control>
+                                <DatePicker
+                                    value="{worklist>/filters/dueDate}"
+                                    placeholder="MM/dd/yyyy"
+                                    displayFormat="MM/dd/yyyy"
+                                    valueFormat="yyyy-MM-dd" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem name="I" groupName="Inspection" label="Inspection Type" visibleInFilterBar="true">
+                            <fb:control>
+                                <Select
+                                    width="100%"
+                                    forceSelection="false"
+                                    selectedKey="{worklist>/filters/inspectionType}"
+                                    items="{worklist>/inspectionTypeOptions}">
+                                    <core:Item key="{worklist>key}" text="{worklist>text}" />
+                                </Select>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem name="J" groupName="Inspection" label="Created By" visibleInFilterBar="true">
+                            <fb:control>
+                                <Input
+                                    value="{worklist>/filters/createdBy}"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onValueHelpCreatedBy" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem name="K" groupName="Inspection" label="Calendar Year" visibleInFilterBar="true">
+                            <fb:control>
+                                <DatePicker
+                                    value="{worklist>/filters/calendarYear}"
+                                    placeholder="MM/dd/yyyy"
+                                    displayFormat="MM/dd/yyyy"
+                                    valueFormat="yyyy-MM-dd" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem name="L" groupName="Inspection" label="Fiscal Year" visibleInFilterBar="true">
+                            <fb:control>
+                                <DatePicker
+                                    value="{worklist>/filters/fiscalYear}"
+                                    placeholder="MM/dd/yyyy"
+                                    displayFormat="MM/dd/yyyy"
+                                    valueFormat="yyyy-MM-dd" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                    </fb:filterGroupItems>
+                </fb:FilterBar>
+
+                <!-- _______________________________ Risk Register FilterBar _______________________________ -->
+                <fb:FilterBar
+                    id="riskRegisterFilterBar"
+                    showClearOnFB="true"
+                    showGoOnFB="true"
+                    filterBarExpanded="true"
+                    useToolbar="true"
+                    clear=".onClearFilters"
+                    search=".onGoFilter"
+                    visible="{= ${worklist>/ui/activeSection} === 'Risk Register' }"
+                    class="sapUiSmallMarginBottom">
+                    <fb:filterGroupItems>
+                        <fb:FilterGroupItem name="A" groupName="RiskRegister" label="Inspection Id" visibleInFilterBar="true">
+                            <fb:control>
+                                <Input
+                                    value="{worklist>/filters/inspectionId}"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onValueHelpInspectionId" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem name="B" groupName="RiskRegister" label="Hazard Id" visibleInFilterBar="true">
+                            <fb:control>
+                                <Input
+                                    value="{worklist>/riskFilters/hazardId}"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onValueHelpHazardId" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem name="C" groupName="RiskRegister" label="Hazard Category" visibleInFilterBar="true">
+                            <fb:control>
+                                <Input
+                                    value="{worklist>/riskFilters/hazardCategory}"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onValueHelpHazardCategory" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem name="D" groupName="RiskRegister" label="Hazard Subcategory" visibleInFilterBar="true">
+                            <fb:control>
+                                <Input
+                                    value="{worklist>/riskFilters/hazardSubcategory}"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onValueHelpHazardSubcategory" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem name="E" groupName="RiskRegister" label="Risk Score" visibleInFilterBar="true">
+                            <fb:control>
+                                <Input
+                                    value="{worklist>/riskFilters/riskScore}"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onValueHelpRiskScore" />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                    </fb:filterGroupItems>
+                </fb:FilterBar>
+
+                <!-- 1. Primary Section Toggles + Create New Inspection -->
+                <OverflowToolbar style="Clear" class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+                    <content>
+                        <Button
+                            id="btnToggleInspections"
+                            text="Inspections"
+                            type="{= ${worklist>/ui/activeSection} === 'Inspections' ? 'Accept' : 'Emphasized'}"
+                            press=".onPrimaryTogglePress"
+                            class="sapUiTinyMarginEnd">
+                            <customData>
+                                <core:CustomData key="tabKey" value="Inspections" />
+                            </customData>
+                        </Button>
+
+                        <Button
+                            id="btnToggleRiskRegister"
+                            text="Risk Register"
+                            type="{= ${worklist>/ui/activeSection} === 'Risk Register' ? 'Accept' : 'Emphasized'}"
+                            press=".onPrimaryTogglePress"
+                            class="sapUiTinyMarginEnd">
+                            <customData>
+                                <core:CustomData key="tabKey" value="Risk Register" />
+                            </customData>
+                        </Button>
+
+                        <Button
+                            id="btnToggleBuildingProfile"
+                            text="Building Profile"
+                            type="{= ${worklist>/ui/activeSection} === 'Building Profile' ? 'Accept' : 'Emphasized'}"
+                            press=".onPrimaryTogglePress"
+                            class="sapUiTinyMarginEnd">
+                            <customData>
+                                <core:CustomData key="tabKey" value="Building Profile" />
+                            </customData>
+                        </Button>
+
+                        <ToolbarSpacer />
+                        <Button
+                            id="createNewInspectionButton"
+                            text="Create New Inspection"
+                            icon="sap-icon://create-form"
+                            type="Attention"
+                            visible="{worklist>/ui/canCreateInspection}"
+                            enabled="{= 
+                                ${worklist>/ui/roleResolved} &amp;&amp;
+                                ${worklist>/ui/canCreateInspection}
+                            }"
+                            press=".onCreateNewInspection" />
+                    </content>
+                </OverflowToolbar>
+
+                <!-- 2. Sub-Toggles Below Main Toggle: All Cases | My Cases -->
+                <VBox visible="{= ${worklist>/ui/activeSection} === 'Inspections' }" class="sapUiSmallMarginBottom">
+                    <OverflowToolbar style="Clear">
+                        <content>
+                            <Button
+                                id="subTabAllCases"
+                                text="All Cases"
+                                type="{=
+                                    ${worklist>/ui/scopeTab} === 'All Cases'
+                                        ? 'Accept'
+                                        : 'Default'
+                                }"
+                                press=".onScopeTabChange"
+                                class="sapUiTinyMarginEnd">
+                                <customData>
+                                    <core:CustomData
+                                        key="scopeKey"
+                                        value="All Cases" />
+                                </customData>
+                            </Button>
+                            <Button
+                                id="subTabMyCases"
+                                text="My Cases"
+                                type="{=
+                                    ${worklist>/ui/scopeTab} === 'My Cases'
+                                        ? 'Accept'
+                                        : 'Default'
+                                }"
+                                press=".onScopeTabChange">
+                                <customData>
+                                    <core:CustomData
+                                        key="scopeKey"
+                                        value="My Cases" />
+                                </customData>
+                            </Button>
+                        </content>
+                    </OverflowToolbar>
+
+                    <!-- Role-specific subtoggles shown under My Cases -->
+                    <OverflowToolbar
+                        id="myCasesSubToggleBar"
+                        style="Clear"
+                        visible="{=
+                            ${worklist>/ui/scopeTab} === 'My Cases' &amp;&amp;
+                            ${worklist>/ui/myCaseSubToggles}.length > 0
+                        }"
+                        content="{
+                            path: 'worklist>/ui/myCaseSubToggles',
+                            templateShareable: false
+                        }"
+                        class="sapUiTinyMarginTop">
+
+                        <Button
+                            text="{worklist>label}"
+                            type="{=
+                                ${worklist>/ui/activeMyCaseSubToggle}
+                                    ===
+                                ${worklist>key}
+                                    ? 'Accept'
+                                    : 'Default'
+                            }"
+                            press=".onMyCaseSubTogglePress"
+                            class="sapUiTinyMarginEnd">
+
+                            <customData>
+                                <core:CustomData
+                                    key="subKey"
+                                    value="{worklist>key}" />
+                            </customData>
+                        </Button>
+                    </OverflowToolbar>
+                </VBox>
+
+                <!-- 3. Scrollable Table with Sticky Inspection Id Column (fixedColumnCount="1") -->
+                <gt:Table
+                    id="inspectionsTable"
+                    rows="{worklist>/inspections}"
+                    fixedColumnCount="1"
+                    selectionMode="MultiToggle"
+                    visibleRowCount="10"
+                    enableColumnReordering="true"
+                    ariaLabelledBy="title">
+                    <gt:extension>
+                        <OverflowToolbar style="Clear">
+                            <Title id="title" text="Inspections ({= ${worklist>/inspections}.length })" />
+                            <ToolbarSpacer />
+
+                            <Button  type="Emphasized" text="{i18n>BTN_QuickSummary}" press=".onQuickSummary"/>
+                            <Button icon="sap-icon://action-settings" type="Emphasized" press="onPressSettingButton"/>
+                            <Button icon="sap-icon://excel-attachment" type="Accept" press="_getExportExcel('id_AllInspectionTable', ${worklistView>/selectedInspectionButton} === '1' ? ${i18n>BTN_AllInspections} : ${worklistView>/selectedInspectionButton} === '2' ? ${i18n>BTN_MyInspections} : ${i18n>BTN_Completed}, 0)" tooltip="{i18n>TTIP_ExcelExport}" enabled="{worklistView>/sLoadingTable}"/>
+                            <!-- <Button
+                                text="Quick Summary"
+                                press=".onQuickSummary"
+                                class="sapUiTinyMarginEnd" />
+                            <Button
+                                icon="sap-icon://excel-attachment"
+                                tooltip="Export to Excel"
+                                press=".onExportExcel"
+                                class="sapUiTinyMarginEnd" />
+                            <Button
+                                icon="sap-icon://action-settings"
+                                tooltip="Table Settings"
+                                press=".onTableSettings" /> -->
+                        </OverflowToolbar>
+                    </gt:extension>
+
+                    <gt:columns>
+                        <gt:Column width="11rem" sortProperty="inspectionNumber" filterProperty="inspectionNumber">
+                            <Label text="Inspection Id" />
+                            <gt:template>
+                                <Link text="{worklist>inspectionNumber}" press=".onRowPress">
+                                    <layoutData>
+                                        <layout:GridData span="XL12 L12 M12 S12" />
+                                    </layoutData>
+                                </Link>
+                            </gt:template>
+                        </gt:Column>
+
+                        <gt:Column width="14rem" sortProperty="inspector" filterProperty="inspector">
+                            <Label text="Inspector" />
+                            <gt:template>
+                                <Text text="{worklist>inspector}" wrapping="false" />
+                            </gt:template>
+                        </gt:Column>
+
+                        <gt:Column width="12rem" sortProperty="region" filterProperty="region">
+                            <Label text="Region" />
+                            <gt:template>
+                                <Text text="{worklist>region}" wrapping="false" />
+                            </gt:template>
+                        </gt:Column>
+
+                        <gt:Column width="14rem" sortProperty="country" filterProperty="country">
+                            <Label text="Country" />
+                            <gt:template>
+                                <Text text="{worklist>country}" wrapping="false" />
+                            </gt:template>
+                        </gt:Column>
+
+                        <gt:Column width="14rem" sortProperty="city" filterProperty="city">
+                            <Label text="City" />
+                            <gt:template>
+                                <Text text="{worklist>city}" wrapping="false" />
+                            </gt:template>
+                        </gt:Column>
+
+                        <gt:Column width="14rem" sortProperty="buildingCode" filterProperty="buildingCode">
+                            <Label text="Building Code" />
+                            <gt:template>
+                                <Text text="{worklist>buildingCode}" wrapping="false" />
+                            </gt:template>
+                        </gt:Column>
+
+                        <gt:Column width="15rem" sortProperty="buildingOccupancy" filterProperty="buildingOccupancy">
+                            <Label text="Building Occupancy" />
+                            <gt:template>
+                                <Text text="{worklist>buildingOccupancy}" wrapping="false" />
+                            </gt:template>
+                        </gt:Column>
+                    </gt:columns>
+                </gt:Table>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

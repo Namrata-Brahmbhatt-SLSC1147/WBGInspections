@@ -1,0 +1,563 @@
+/* 
+.inspectionContainer {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0.25rem 0.5rem;
+    box-sizing: border-box;
+}
+.inspectionSection {
+    margin-bottom: 0.35rem;
+    border: 1px solid #d5e4ef;
+    border-radius: 0.35rem;
+    overflow: hidden;
+}
+
+.inspectionSection .sapMPanelHdr {
+    background: linear-gradient(90deg, #e5f5fa, #f7fbfd);
+    color: #0064a5;
+    font-size: 1rem;
+    font-weight: 600;
+    border-bottom: 1px solid #b9cedd;
+    padding-left: 1rem;
+}
+
+.inspectionSection .sapMPanelContent {
+    padding: 0.25rem 0.65rem;
+    background: #ffffff;
+}
+.formField {
+    width: 100%;
+    padding: 0.1rem 0.25rem;
+    box-sizing: border-box;
+}
+
+.formField .sapMLabel {
+    color: #17649b;
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: 0.1rem;
+}
+
+.formField .sapMInputBase,
+.formField .sapMSlt,
+.formField .sapMTextArea {
+    width: 100%;
+}
+
+.inspectionSection .sapMInputBaseReadonly .sapMInputBaseContentWrapper {
+    background-color: #f0f3f5;
+}
+.assignToBox {
+    width: 100%;
+    background: #f7fbfd;
+    border: 1px solid #d5e4ef;
+    border-radius: 0.4rem;
+    padding: 0.65rem 1rem;
+    margin-bottom: 0.5rem;
+    box-sizing: border-box;
+}
+
+.assignToLabel {
+    font-weight: 600;
+    color: #17649b;
+    margin-right: 1.5rem;
+}
+
+.assignmentContainer {
+    padding: 0.25rem;
+}
+.inspectionFooter {
+    background: #ffffff;
+    border-top: 1px solid #d5dce2;
+    padding: 0.25rem 0.75rem;
+}
+@media screen and (max-width: 767px) {
+    .inspectionContainer {
+        padding: 0.25rem;
+    }
+
+    .inspectionSection .sapMPanelContent {
+        padding: 0.25rem;
+    }
+
+    .formField {
+        padding: 0.2rem;
+    }
+}
+
+.inspectionSection .sapUiLayoutGrid {
+    padding: 0 !important;
+}
+
+.inspectionSection .sapUiLayoutGrid > div {
+    padding-top: 0.15rem !important;
+    padding-bottom: 0.15rem !important;
+}
+
+.formField .sapMTextArea .sapMInputBaseContentWrapper {
+    min-height: 3.5rem;
+}
+
+.assignmentContainer {
+    padding: 0.15rem;
+}
+
+.assignmentContainer .formField {
+    padding: 0.2rem 0.35rem;
+}
+
+.assignToBox {
+    width: 100%;
+    background: #f7fbfd;
+    border: 1px solid #d5e4ef;
+    border-radius: 0.4rem;
+    padding: 0.55rem;
+    margin-bottom: 0.5rem;
+    box-sizing: border-box;
+}
+
+.assignToLabel {
+    color: #17649b;
+    font-weight: 600;
+    margin-right: 1rem;
+}
+.hsdPrimaryToggleBar {
+    gap: 2.75rem;
+    padding: 0.75rem 1.25rem 0 1.25rem;
+    background-color: #f3f9fc;
+    border-bottom: none;
+    overflow: visible;
+}
+
+.hsdPrimaryToggleItem {
+    gap: 0.75rem;
+    padding: 0.4rem 0.75rem 0.8rem 0.75rem;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    overflow: visible;
+}
+
+.hsdPrimaryIconCircle {
+    min-width: 2.65rem;
+    width: 2.65rem;
+    height: 2.65rem;
+    border-radius: 50%;
+    border: 1.5px solid #1976d2;
+    background-color: #ffffff;
+    flex-shrink: 0;
+    margin-right: 0.75rem !important;
+}
+
+.hsdPrimaryIconCircle .sapUiIcon {
+    font-size: 0.95rem;
+    color: #1976d2;
+}
+
+.hsdPrimaryToggleActive {
+    border-bottom: 3px solid #1976d2;
+}
+
+.hsdPrimaryToggleActive .hsdPrimaryIconCircle {
+    background-color: #1976d2;
+    border-color: #1976d2;
+}
+
+.hsdPrimaryToggleActive .hsdPrimaryIconCircle .sapUiIcon {
+    color: #ffffff !important;
+}
+
+.hsdPrimaryToggleLabel {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1d2d3e;
+    letter-spacing: 0.01em;
+    padding-left: 0.1rem;
+}
+
+.hsdPrimaryToggleActive .hsdPrimaryToggleLabel {
+    font-weight: 600;
+    color: #111827;
+}
+
+.hsdSubToggleStrip {
+    background-color: #eaf6f9;
+    padding: 0.85rem 1.5rem 0.35rem 1.5rem;
+    border-bottom: 1px solid #d7ebf0;
+}
+
+.hsdSubToggleRow {
+    gap: 2.25rem;
+}
+
+.hsdSubToggleItem {
+    padding: 0.15rem 0.25rem 0.55rem 0.25rem;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+}
+
+.hsdSubToggleActive {
+    border-bottom: 3px solid #1976d2;
+}
+
+.hsdSubToggleText {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #2c353d;
+}
+
+.hsdSubToggleActive .hsdSubToggleText {
+    font-weight: 700;
+    color: #111827;
+}
+
+.hsdMyCasesSubToggleBar {
+    gap: 2rem;
+    padding: 0.65rem 0 0.25rem 0;
+    border-top: none;
+    flex-wrap: wrap;
+}
+
+.hsdPrimaryToggleGroup {
+    gap: 2.75rem;
+    overflow: visible;
+}
+
+.hsdCreateInspectionBtn .sapMBtnInner {
+    background-color: #fff3cd !important;
+    border-color: #f0c95c !important;
+    color: #2c2408 !important;
+    font-weight: 600;
+    border-radius: 0.35rem;
+}
+
+.hsdCreateInspectionBtn .sapMBtnIcon {
+    color: #b5651d !important;
+}
+
+.hsdCreateInspectionBtn:hover .sapMBtnInner {
+    background-color: #ffe8a1 !important;
+}
+.tcToggleBar {
+    padding: 0.5rem 0.25rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.tcToggleGroup {
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.tcPillBtn .sapMBtnInner {
+    background-color: #1677e6;
+    border: 1px solid #1677e6;
+    border-radius: 0.45rem;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0 0.95rem;
+}
+
+.tcPillBtn:hover .sapMBtnInner {
+    background-color: #1263c2;
+    border-color: #1263c2;
+    color: #ffffff;
+}
+
+.tcPillBtnActive .sapMBtnInner,
+.tcPillBtnActive:hover .sapMBtnInner {
+    background-color: #e6f4d7;
+    border-color: #cfe7b4;
+    color: #1f5118;
+    font-weight: 700;
+}
+
+.tcCreateBtn .sapMBtnInner {
+    background-color: #fff8dc;
+    border: 1px solid #e6b800;
+    border-radius: 0.35rem;
+    color: #2b2100;
+    font-weight: 600;
+}
+
+.tcTableScrollWrapper {
+    max-height: 28rem;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid #d5dce2;
+    border-radius: 0.25rem;
+    background-color: #ffffff;
+}
+
+.tcTableTitle {
+    font-weight: 700;
+    color: #1d2d3e;
+}
+
+.tcCreateBtn.sapMBtn > .sapMBtnInner {
+    background-color: #fff8dc;
+    border-color: #e6b800;
+    border-radius: 0.35rem;
+    color: #2b2100;
+    font-weight: 600;
+}
+.tcGridTable .sapMListTbl .sapMListTblHeader {
+    background-color: #eef1f4;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.tcGridTable .sapMListTbl th,
+.tcGridTable .sapMListTbl td {
+    border-right: 1px solid #dfe5ec;
+    border-bottom: 1px solid #dfe5ec;
+    vertical-align: middle;
+}
+
+.tcGridTable .sapMListTbl th:last-child,
+.tcGridTable .sapMListTbl td:last-child {
+    border-right: none;
+}
+
+.tcIdLink {
+    color: #0f62fe !important;
+    font-weight: 500;
+}
+
+.tcPillBtn.sapMBtn .sapMBtnInner {
+    background-color: #1677e6;
+    border: 1px solid #1677e6;
+    border-radius: 0.45rem;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0 0.95rem;
+}
+
+.tcPillBtn.sapMBtn:hover .sapMBtnInner {
+    background-color: #1263c2;
+    border-color: #1263c2;
+    color: #ffffff;
+}
+
+.tcPillBtn.tcPillBtnActive.sapMBtn .sapMBtnInner,
+.tcPillBtn.tcPillBtnActive.sapMBtn:hover .sapMBtnInner {
+    background-color: #e6f4d7;
+    border-color: #cfe7b4;
+    color: #1f5118;
+    font-weight: 700;
+}
+
+.tcTableScrollWrapper {
+    max-height: 28rem;
+    overflow: auto;
+    border: 1px solid #d5dce2;
+    border-radius: 0.25rem;
+    background-color: #ffffff;
+}
+.tcGridTable .sapMListTbl {
+    width: max-content;
+    min-width: 100%;
+}
+
+.tcGridTable .sapMListTbl table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.tcGridTable .sapMListTbl thead th {
+    position: sticky;
+    top: 0;
+    background-color: #eef1f4;
+    z-index: 2;
+    border-right: 1px solid #dfe5ec;
+    border-bottom: 1px solid #dfe5ec;
+}
+
+.tcGridTable .sapMListTbl tbody td {
+    border-right: 1px solid #dfe5ec;
+    border-bottom: 1px solid #dfe5ec;
+    background-color: #ffffff;
+}
+.tcGridTable .sapMListTbl th.sapMListTblSelCol,
+.tcGridTable .sapMListTbl td.sapMListTblSelCol {
+    position: sticky;
+    left: 0;
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    z-index: 3;
+}
+.tcGridTable .sapMListTbl thead th.sapMListTblSelCol {
+    background-color: #eef1f4;
+    z-index: 4;
+}
+
+.tcGridTable .sapMListTbl thead th.sapMListTblSelCol + th,
+.tcGridTable .sapMListTbl tbody td.sapMListTblSelCol + td {
+    position: sticky;
+    left: 44px;
+    background-color: #ffffff;
+    border-right: 2px solid #cfd8e3;
+    z-index: 3;
+}
+
+.tcGridTable .sapMListTbl thead th.sapMListTblSelCol + th {
+    background-color: #eef1f4;
+    z-index: 4;
+}
+
+.tcGridTable .sapMLIB:hover td.sapMListTblSelCol,
+.tcGridTable .sapMLIB:hover td.sapMListTblSelCol + td,
+.tcGridTable .sapMLIBSelected td.sapMListTblSelCol,
+.tcGridTable .sapMLIBSelected td.sapMListTblSelCol + td {
+    background-color: #f0f6fc;
+}
+.tcGridTable .sapMListTbl th,
+.tcGridTable .sapMListTbl td {
+    border-right: 1px solid #dfe5ec;
+    border-bottom: 1px solid #dfe5ec;
+    white-space: nowrap;
+}
+
+.tcSplitTableContainer {
+    border: 1px solid #d5dce2;
+    border-radius: 0.25rem;
+    background-color: #ffffff;
+    max-height: 28rem;
+    overflow: hidden;
+}
+
+.tcFrozenPane {
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: 28rem;
+    border-right: 2px solid #cfd8e3;
+    background-color: #ffffff;
+    z-index: 2;
+}
+
+.tcScrollPane {
+    overflow: auto;
+    max-height: 28rem;
+    background-color: #ffffff;
+}
+
+.tcGridTable .sapMListTbl th,
+.tcGridTable .sapMListTbl td {
+    height: 2.5rem;
+    box-sizing: border-box;
+    border-right: 1px solid #dfe5ec;
+    border-bottom: 1px solid #dfe5ec;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.tcGridTable .sapMListTbl thead th {
+    background-color: #eef1f4;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+} */
+
+/* Create Inspection dialog layout */
+.inspectionDialogContainer {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0.25rem 0.5rem;
+    box-sizing: border-box;
+}
+
+.inspectionDialogContainer .inspectionSection {
+    margin-bottom: 0.35rem;
+    border: 1px solid #d5e4ef;
+    border-radius: 0.35rem;
+    overflow: hidden;
+}
+
+.inspectionDialogContainer .inspectionSection .sapMPanelHdr {
+    background: linear-gradient(90deg, #e5f5fa, #f7fbfd);
+    color: #0064a5;
+    font-size: 1rem;
+    font-weight: 600;
+    border-bottom: 1px solid #b9cedd;
+    padding-left: 1rem;
+}
+
+.inspectionDialogContainer .inspectionSection .sapMPanelContent {
+    padding: 0.25rem 0.65rem;
+    background: #ffffff;
+}
+
+.inspectionDialogContainer .formField {
+    width: 100%;
+    padding: 0.1rem 0.25rem;
+    box-sizing: border-box;
+}
+
+.inspectionDialogContainer .formField .sapMLabel {
+    color: #17649b;
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: 0.1rem;
+}
+
+.inspectionDialogContainer .formField .sapMInputBase,
+.inspectionDialogContainer .formField .sapMSlt,
+.inspectionDialogContainer .formField .sapMTextArea {
+    width: 100%;
+}
+
+.inspectionDialogContainer .sapMInputBaseReadonly .sapMInputBaseContentWrapper {
+    background-color: #f0f3f5;
+}
+
+.inspectionDialogContainer .sapUiLayoutGrid {
+    padding: 0 !important;
+}
+
+.inspectionDialogContainer .sapUiLayoutGrid > div {
+    padding-top: 0.15rem !important;
+    padding-bottom: 0.15rem !important;
+}
+
+.inspectionDialogContainer .formField .sapMTextArea .sapMInputBaseContentWrapper {
+    min-height: 3.5rem;
+}
+
+.inspectionDialogContainer .assignmentContainer {
+    padding: 0.15rem;
+}
+
+.inspectionDialogContainer .assignToBox {
+    width: 100%;
+    background: #f7fbfd;
+    border: 1px solid #d5e4ef;
+    border-radius: 0.4rem;
+    padding: 0.55rem;
+    margin-bottom: 0.5rem;
+    box-sizing: border-box;
+}
+
+.inspectionDialogContainer .assignToLabel {
+    color: #17649b;
+    font-weight: 600;
+    margin-right: 1rem;
+}
+
+@media screen and (max-width: 767px) {
+    .inspectionDialogContainer {
+        padding: 0.25rem;
+    }
+
+    .inspectionDialogContainer .inspectionSection .sapMPanelContent {
+        padding: 0.25rem;
+    }
+
+    .inspectionDialogContainer .formField {
+        padding: 0.2rem;
+    }
+}

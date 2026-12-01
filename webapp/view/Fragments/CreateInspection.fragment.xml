@@ -1,0 +1,695 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:upload="sap.m.upload"
+    xmlns:u="sap.ui.unified">
+
+    <Dialog
+        id="createInspectionDialog"
+        title="{i18n>BTN_CreateNewInspection}"
+        titleAlignment="Center"
+        contentWidth="85%"
+        contentHeight="90%"
+        resizable="false"
+        draggable="true"
+        afterOpen=".onCreateInspectionDialogAfterOpen">
+
+        <VBox class="sapUiTinyMargin" id="idCreateNewInspection">
+
+            <!-- 1. INSPECTION INFORMATION (2 column groups via <core:Title/>) -->
+            <Panel
+                id="inspectionDetailsPanel"
+                expandable="false"
+                expanded="true"
+                headerText="Inspection Information"
+                width="auto"
+                backgroundDesign="Solid">
+                <content>
+                    <f:SimpleForm
+                        id="inspectionDetailsForm"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="0"
+                        emptySpanL="0"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        singleContainerFullSize="false">
+                        <f:content>
+                            <core:Title/>
+
+                            <Label text="{i18n>InspectionType}" design="Bold" wrapping="true" required="true"/>
+                            <Select
+                                id="inspectionTypeSelect"
+                                width="100%"
+                                forceSelection="false"
+                                selectedKey="{inspection>/form/inspectionType}"
+                                change=".onCreateInspectionTypeChange"
+                                items="{
+                                    path: 'inspection>/inspectionTypes',
+                                    templateShareable: false
+                                }"
+                                valueState="{inspection>/validation/inspectionTypeState}"
+                                valueStateText="{inspection>/validation/inspectionTypeText}">
+
+                                <core:Item
+                                    key="{inspection>key}"
+                                    text="{inspection>text}" />
+                            </Select>
+
+                            <Label text="{i18n>FacilitiesSubType}" design="Bold" wrapping="true"/>
+                            <Select
+                                id="facilitiesSubTypeSelect"
+                                forceSelection="false"
+                                selectedKey="{inspection>/form/facilitiesSubType}"
+                                items="{inspection>/facilitiesSubTypes}">
+                                <core:Item key="{inspection>key}" text="{inspection>text}"/>
+                            </Select>
+
+                            <Label text="{i18n>CreatedDate}" design="Bold" wrapping="true"/>
+                            <DatePicker
+                                id="createdDatePicker"
+                                value="{inspection>/form/createdDate}"
+                                displayFormat="MM/dd/yyyy"
+                                valueFormat="yyyy-MM-dd"
+                                editable="false"/>
+
+                            <Label text="{i18n>CreatedBy}" design="Bold" wrapping="true"/>
+                            <Input
+                                value="{inspection>/form/createdBy}"
+                                editable="false"/>
+
+                            <Label
+                                text="Coordinator"
+                                design="Bold"
+                                wrapping="true"/>
+
+                            <Input
+                                value="{inspection>/form/coordinator}"
+                                editable="false"
+                                busy="{inspection>/ui/coordinatorsLoading}" />
+
+                            <Label text="{i18n>InspectionComments}" design="Bold" wrapping="true"/>
+                            <TextArea
+                                id="commentsTextArea"
+                                width="100%"
+                                rows="3"
+                                growing="true"
+                                growingMaxLines="5"
+                                value="{inspection>/form/comments}"
+                                maxLength="{oGlobalModel>/oField_MaxLength/INCOM_Max/length}"
+                                placeholder="{oGlobalModel>/oField_MaxLength/INCOM_Max/placeholder}"
+                                liveChange="handleLiveChangeMaxLength"/>
+
+                            <core:Title/>
+
+                            <Label text="Inspection Date" design="Bold" wrapping="true" required="true"/>
+                            <DatePicker
+                                id="inspectionDatePicker"
+                                value="{inspection>/form/inspectionDate}"
+                                width="100%"
+                                displayFormat="MM/dd/yyyy"
+                                valueFormat="yyyy-MM-dd"
+                                change=".onInspectionDateChange"
+                                valueState="{inspection>/validation/inspectionDateState}"
+                                valueStateText="{inspection>/validation/inspectionDateText}" />
+
+                            <Label text="{i18n>DueDate}" design="Bold" wrapping="true" required="true"/>
+                            <DatePicker
+                                id="dueDatePicker"
+                                value="{inspection>/form/dueDate}"
+                                width="100%"
+                                displayFormat="MM/dd/yyyy"
+                                valueFormat="yyyy-MM-dd"
+                                change=".onDueDateChange"
+                                valueState="{inspection>/validation/dueDateState}"
+                                valueStateText="{inspection>/validation/dueDateText}" />
+
+
+                            <Label text="{i18n>MissionCode}" design="Bold" wrapping="true"/>
+                            <Input
+                                id="missionCodeInput"
+                                value="{inspection>/form/missionCode}"
+                                maxLength="{oGlobalModel>/oField_MaxLength/MCODE_Max/length}"
+                                placeholder="{oGlobalModel>/oField_MaxLength/MCODE_Max/placeholder}"
+                                liveChange="handleLiveChangeMaxLength"/>
+
+                            <Label text="{i18n>CreatedTime}" design="Bold" wrapping="true"/>
+                            <Input
+                                value="{inspection>/form/createdTime}"
+                                editable="false"/>
+
+                            <Label text="Status" design="Bold" wrapping="true"/>
+                            <Input
+                                value="{inspection>/form/status}"
+                                editable="false"/>
+
+                            <Label text="{i18n>InspectionObjectives}" design="Bold" wrapping="true" required="true"/>
+                            <TextArea
+                                id="objectivesTextArea"
+                                value="{inspection>/form/objectives}"
+                                rows="4"
+                                growing="true"
+                                growingMaxLines="5"
+                                width="100%"
+                                liveChange=".onCreateObjectivesChange"
+                                maxLength="{oGlobalModel>/oField_MaxLength/INOBJ_Max/length}"
+                                placeholder="{oGlobalModel>/oField_MaxLength/INOBJ_Max/placeholder}"
+                                valueState="{inspection>/validation/objectivesState}"
+                                valueStateText="{inspection>/validation/objectivesText}" />
+                        </f:content>
+                    </f:SimpleForm>
+                </content>
+            </Panel>
+
+            <!-- 2. BUILDING INFORMATION (2 column groups via <core:Title/>) -->
+            <Panel
+                id="buildingDetailsPanel"
+                class="sapUiTinyMarginTop"
+                expandable="false"
+                expanded="true"
+                headerText="Building Information"
+                width="auto"
+                backgroundDesign="Solid">
+                <content>
+                    <f:SimpleForm
+                        id="buildingDetailsForm"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="0"
+                        emptySpanL="0"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        singleContainerFullSize="false">
+                        <f:content>
+                            <core:Title/>
+
+                            <Label text="{i18n>BuildingCode}" design="Bold" wrapping="true" required="true"/>
+                            <Input
+                                id="buildingSelect"
+                                value="{inspection>/form/buildingCode}"
+                                showValueHelp="true"
+                                valueHelpOnly="true"
+                                valueHelpRequest=".onBuildingValueHelp"
+                                valueState="{inspection>/validation/buildingCodeState}"
+                                valueStateText="{inspection>/validation/buildingCodeText}" />
+
+                            <Label text="{i18n>Region}" design="Bold" wrapping="true"/>
+                            <Input value="{inspection>/form/region}" editable="false"/>
+
+                            <Label text="{i18n>City}" design="Bold" wrapping="true"/>
+                            <Input value="{inspection>/form/city}" editable="false"/>
+
+                            <Label text="{i18n>Area (in square meter)}" design="Bold" wrapping="true"/>
+                            <Input value="{inspection>/form/area}" editable="false"/>
+
+                            <core:Title/>
+
+                            <Label text="{i18n>BuildingName}" design="Bold" wrapping="true"/>
+                            <Input value="{inspection>/form/buildingName}" editable="false"/>
+
+                            <Label text="{i18n>Country}" design="Bold" wrapping="true"/>
+                            <Input value="{inspection>/form/country}" editable="false"/>
+
+                            <Label text="{i18n>Floor}" design="Bold" wrapping="true"/>
+                            <Input value="{inspection>/form/floor}" editable="false"/>
+
+                            <Label text="{i18n>BuildingOccupancy}" design="Bold" wrapping="true"/>
+                            <Input value="{inspection>/form/buildingOccupancy}" editable="false"/>
+                        </f:content>
+                    </f:SimpleForm>
+                </content>
+            </Panel>
+
+            <!-- 3. INSPECTOR ASSIGNMENT -->
+            <Panel
+                id="inspectorInfoPanel"
+                class="sapUiTinyMarginTop"
+                expandable="false"
+                expanded="true"
+                headerText="Inspector Assignment"
+                width="auto"
+                backgroundDesign="Solid">
+                <content>
+                    <VBox>
+                        <!-- <HBox
+                            width="100%"
+                            justifyContent="Center"
+                            alignItems="Start"
+                            wrap="Wrap"
+                            class="sapUiNoMarginBottom">
+
+                            <Label
+                                text="Assign To"
+                                design="Bold"
+                                required="true"
+                                labelFor="assignToGroup"
+                                class="sapUiTinyMarginEnd" />
+
+                            <RadioButtonGroup
+                                id="assignToGroup"
+                                columns="2"
+                                width="auto"
+                                selectedIndex="{inspection>/form/assignToIndex}"
+                                select=".onAssignToChange"
+                                valueState="{inspection>/validation/assignmentTypeState}">
+
+                                <buttons>
+                                    <RadioButton
+                                        text="HSD Inspector"
+                                        class="sapUiSmallMarginEnd" />
+
+                                    <RadioButton
+                                        text="HSFP Inspector" />
+                                </buttons>
+                            </RadioButtonGroup>
+                        </HBox> -->
+
+                        <f:SimpleForm
+                            editable="true"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4"
+                            labelSpanS="12"
+                            adjustLabelSpan="false"
+                            emptySpanXL="0"
+                            emptySpanL="0"
+                            emptySpanM="0"
+                            emptySpanS="0"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            singleContainerFullSize="false">
+                            <f:content>
+                                <!-- <core:Title/> -->
+
+
+                                    <Label
+                                        text="Assign To"
+                                        design="Bold"
+                                        required="true"
+                                        labelFor="assignToGroup"
+                                        wrapping="true" />
+
+                                    <RadioButtonGroup
+                                        id="assignToGroup"
+                                        columns="2"
+                                        width="100%"
+                                        selectedIndex="{inspection>/form/assignToIndex}"
+                                        select=".onAssignToChange"
+                                        valueState="{inspection>/validation/assignmentTypeState}">
+
+                                        <buttons>
+                                            <RadioButton text="HSD Inspector" />
+                                            <RadioButton text="HSFP Inspector" />
+                                        </buttons>
+
+                                    </RadioButtonGroup>
+
+                                    <Label
+                                        text="Assigned HSD Inspector"
+                                        design="Bold"
+                                        wrapping="true"
+                                        required="true"
+                                        visible="{= ${inspection>/form/assignTo} === 'HSD'}"/>
+
+                                <!-- <Label text="Assigned HSD Inspector" design="Bold" wrapping="true" required="true" visible="{= ${inspection>/form/assignTo} === 'HSD'}"/> -->
+                                <Input
+                                    id="assignedHsdInspectorInput"
+                                    value="{inspection>/form/assignedHsdInspector}"
+                                    showValueHelp="true"
+                                    valueHelpOnly="true"
+                                    valueHelpRequest=".onHsdInspectorValueHelp"
+                                    valueState="{inspection>/validation/assignedHsdState}"
+                                    valueStateText="{inspection>/validation/assignedHsdText}"
+                                    visible="{= ${inspection>/form/assignTo} === 'HSD'}" />
+
+                                <Label text="Assigned HSFP Inspector" design="Bold" wrapping="true" required="true" visible="{= ${inspection>/form/assignTo} === 'HSFP'}"/>
+                                <Input
+                                    id="assignedHsfpInspectorInput"
+                                    value="{inspection>/form/assignedHsfpInspector}"
+                                    showValueHelp="true"
+                                    valueHelpOnly="true"
+                                    valueHelpRequest=".onHsfpInspectorValueHelp"
+                                    valueState="{inspection>/validation/assignedHsfpState}"
+                                    valueStateText="{inspection>/validation/assignedHsfpText}"
+                                    visible="{= ${inspection>/form/assignTo} === 'HSFP'}" />
+
+                                <Label
+                                    text="{i18n>UPI}"
+                                    design="Bold"
+                                    wrapping="true"
+                                    visible="{= 
+                                    (${inspection>/form/assignTo} === 'HSD' &amp;&amp; !!${inspection>/form/assignedHsdInspector}) ||
+                                    (${inspection>/form/assignTo} === 'HSFP' &amp;&amp; !!${inspection>/form/assignedHsfpInspector})
+                                }"/>
+
+                                <Input
+                                    value="{inspection>/form/staffUPI}"
+                                    editable="false"
+                                    visible="{= 
+                                    (${inspection>/form/assignTo} === 'HSD' &amp;&amp; !!${inspection>/form/assignedHsdInspector}) ||
+                                    (${inspection>/form/assignTo} === 'HSFP' &amp;&amp; !!${inspection>/form/assignedHsfpInspector})
+                                }"/>
+
+                                <Label
+                                    text="{i18n>Email}"
+                                    design="Bold"
+                                    wrapping="true"
+                                    visible="{= 
+                                    (${inspection>/form/assignTo} === 'HSD' &amp;&amp; !!${inspection>/form/assignedHsdInspector}) ||
+                                    (${inspection>/form/assignTo} === 'HSFP' &amp;&amp; !!${inspection>/form/assignedHsfpInspector})
+                                }"/>
+
+                                <Input
+                                    value="{inspection>/form/staffEmail}"
+                                    editable="false"
+                                    visible="{= 
+                                    (${inspection>/form/assignTo} === 'HSD' &amp;&amp; !!${inspection>/form/assignedHsdInspector}) ||
+                                    (${inspection>/form/assignTo} === 'HSFP' &amp;&amp; !!${inspection>/form/assignedHsfpInspector})
+                                }"/>
+
+                                <Label
+                                    text="{i18n>PositionTitle}"
+                                    design="Bold"
+                                    wrapping="true"
+                                    visible="{= 
+                                    (${inspection>/form/assignTo} === 'HSD' &amp;&amp; !!${inspection>/form/assignedHsdInspector}) ||
+                                    (${inspection>/form/assignTo} === 'HSFP' &amp;&amp; !!${inspection>/form/assignedHsfpInspector})
+                                }"/>
+
+                                <Input
+                                    value="{inspection>/form/staffPositionTitle}"
+                                    editable="false"
+                                    visible="{= 
+                                    (${inspection>/form/assignTo} === 'HSD' &amp;&amp; !!${inspection>/form/assignedHsdInspector}) ||
+                                    (${inspection>/form/assignTo} === 'HSFP' &amp;&amp; !!${inspection>/form/assignedHsfpInspector})
+                                }"/>
+
+                                <Label
+                                    text="{i18n>DutyStation}"
+                                    design="Bold"
+                                    wrapping="true"
+                                    visible="{= 
+                                    (${inspection>/form/assignTo} === 'HSD' &amp;&amp; !!${inspection>/form/assignedHsdInspector}) ||
+                                    (${inspection>/form/assignTo} === 'HSFP' &amp;&amp; !!${inspection>/form/assignedHsfpInspector})
+                                }"/>
+
+                                <Input
+                                    value="{inspection>/form/staffDutyStation}"
+                                    editable="false"
+                                    visible="{= 
+                                    (${inspection>/form/assignTo} === 'HSD' &amp;&amp; !!${inspection>/form/assignedHsdInspector}) ||
+                                    (${inspection>/form/assignTo} === 'HSFP' &amp;&amp; !!${inspection>/form/assignedHsfpInspector})
+                                }"/>
+
+                                <Label
+                                    text="{i18n>VP}"
+                                    design="Bold"
+                                    wrapping="true"
+                                    visible="{= 
+                                    (${inspection>/form/assignTo} === 'HSD' &amp;&amp; !!${inspection>/form/assignedHsdInspector}) ||
+                                    (${inspection>/form/assignTo} === 'HSFP' &amp;&amp; !!${inspection>/form/assignedHsfpInspector})
+                                }"/>
+
+                                <Input
+                                    value="{inspection>/form/staffVP}"
+                                    editable="false"
+                                    visible="{= 
+                                    (${inspection>/form/assignTo} === 'HSD' &amp;&amp; !!${inspection>/form/assignedHsdInspector}) ||
+                                    (${inspection>/form/assignTo} === 'HSFP' &amp;&amp; !!${inspection>/form/assignedHsfpInspector})
+                                }"/>
+
+                                <Label
+                                    text="{i18n>unit}"
+                                    design="Bold"
+                                    wrapping="true"
+                                    visible="{= 
+                                    (${inspection>/form/assignTo} === 'HSD' &amp;&amp; !!${inspection>/form/assignedHsdInspector}) ||
+                                    (${inspection>/form/assignTo} === 'HSFP' &amp;&amp; !!${inspection>/form/assignedHsfpInspector})
+                                }"/>
+
+                                <Input
+                                    value="{inspection>/form/staffUnit}"
+                                    editable="false"
+                                    visible="{= 
+                                    (${inspection>/form/assignTo} === 'HSD' &amp;&amp; !!${inspection>/form/assignedHsdInspector}) ||
+                                    (${inspection>/form/assignTo} === 'HSFP' &amp;&amp; !!${inspection>/form/assignedHsfpInspector})
+                                }"/>
+
+                                <!-- <core:Title/> -->
+                                <Label
+                                    text="Assigned Reviewer"
+                                    design="Bold"
+                                    wrapping="true" />
+
+                                <Input
+                                    value=""
+                                    editable="false"
+                                    width="100%" />
+
+                                <Label
+                                    text="Additional HSD Inspector"
+                                    design="Bold"
+                                    wrapping="true"
+                                    required="true"
+                                    visible="{= ${inspection>/form/assignTo} === 'HSFP'}"/>
+
+                                <Input
+                                    id="additionalHsdInspectorInput"
+                                    value="{inspection>/form/additionalHsdInspector}"
+                                    showValueHelp="true"
+                                    valueHelpOnly="true"
+                                    valueHelpRequest=".onAdditionalHsdInspectorValueHelp"
+                                    valueState="{inspection>/validation/additionalHsdState}"
+                                    valueStateText="{inspection>/validation/additionalHsdText}"
+                                    visible="{= ${inspection>/form/assignTo} === 'HSFP'}"/>
+                            </f:content>
+                        </f:SimpleForm>
+                    </VBox>
+                </content>
+            </Panel>
+
+            <!-- 4. ATTACHMENTS -->
+            <Panel
+                id="inspectionAttachmentsPanel"
+                class="sapUiTinyMarginTop"
+                expandable="false"
+                expanded="true"
+                width="auto"
+                backgroundDesign="Solid">
+
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="{i18n>Attachments}" />
+                        <ToolbarSpacer />
+
+                        <Button
+                            text="Add Document"
+                            icon="sap-icon://add"
+                            type="Emphasized"
+                            press=".onAddAttachmentRow" />
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <content>
+
+                    <Table
+                        id="createInspectionAttachmentsTable"
+                        width="100%"
+                        fixedLayout="true"
+                        growing="true"
+                        growingThreshold="5"
+                        items="{inspection>/attachments}"
+                        noDataText="{i18n>Nofilesfound}">
+
+                        <columns>
+
+                            <Column
+                                width="15%"
+                                demandPopin="true"
+                                minScreenWidth="Tablet">
+                                <Text text="Document Title" />
+                            </Column>
+
+                            <Column
+                                width="13%"
+                                demandPopin="true"
+                                minScreenWidth="Tablet">
+                                <Text text="Document Type" />
+                            </Column>
+
+                            <Column
+                                width="13%"
+                                demandPopin="true"
+                                minScreenWidth="Tablet">
+                                <Text text="Updated On" />
+                            </Column>
+
+                            <Column
+                                width="13%"
+                                demandPopin="true"
+                                minScreenWidth="Tablet">
+                                <Text text="Updated By" />
+                            </Column>
+
+                            <Column
+                                width="16%"
+                                demandPopin="true"
+                                minScreenWidth="Desktop">
+                                <Text text="Notes" />
+                            </Column>
+
+                            <Column
+                                width="22%"
+                                demandPopin="true"
+                                minScreenWidth="Tablet">
+                                <Text text="Uploaded Attachment" />
+                            </Column>
+
+                            <Column
+                                width="8%"
+                                hAlign="Center">
+                                <Text text="Delete" />
+                            </Column>
+
+                        </columns>
+
+                        <items>
+
+                            <ColumnListItem vAlign="Middle">
+
+                                <cells>
+
+                                    <Input
+                                        value="{inspection>documentTitle}"
+                                        placeholder="Enter document title"
+                                        maxLength="300"
+                                        valueState="{inspection>documentTitleState}"
+                                        valueStateText="Document Title is required."
+                                        liveChange=".onInlineAttachmentFieldChange" />
+
+                                    <Select
+                                        width="100%"
+                                        forceSelection="false"
+                                        selectedKey="{inspection>documentTypeId}"
+                                        valueState="{inspection>documentTypeState}"
+                                        valueStateText="Document Type is required."
+                                        change=".onInlineAttachmentTypeChange"
+                                        items="{
+                                            path: 'inspection>/masterDropdowns/DOCUMENT_TYPE',
+                                            templateShareable: false
+                                        }">
+
+                                        <core:Item
+                                            key="{inspection>key}"
+                                            text="{inspection>text}" />
+
+                                    </Select>
+
+                                    <Input
+                                        value="{inspection>uploadedDate}"
+                                        editable="false" />
+
+                                    <Input
+                                        value="{inspection>uploadedBy}"
+                                        editable="false" />
+
+                                    <TextArea
+                                        value="{inspection>notes}"
+                                        placeholder="Enter description"
+                                        maxLength="500"
+                                        rows="2"
+                                        growing="true"
+                                        growingMaxLines="5"
+                                        width="100%"
+                                        valueState="{inspection>notesState}"
+                                        valueStateText="Description is required."
+                                        liveChange=".onInlineAttachmentFieldChange" />
+
+                                    <HBox
+                                        width="100%"
+                                        alignItems="Center"
+                                        wrap="Wrap">
+
+                                    <u:FileUploader
+                                        buttonOnly="true"
+                                        buttonText="+"
+                                        multiple="true"
+                                        tooltip="Select attachment"
+                                        sameFilenameAllowed="false"
+                                        fileType="pdf,pptx,xlsx,xls,docx,doc,csv,jfif,png,jpeg,jpg,txt,msg,mov,mp4"
+                                        maximumFileSize="10"
+                                        class = "Emphasized"
+                                        change=".onInlineAttachmentFileChange"
+                                        typeMissmatch=".onFileTypeMismatch"
+                                        fileSizeExceed=".onFileSizeExceeded" />
+
+                                        <Text
+                                            text="{inspection>attachmentNames}"
+                                            tooltip="{inspection>attachmentNames}"
+                                            wrapping="true"
+                                            class="sapUiTinyMarginBegin" />
+
+                                        <ObjectStatus
+                                            text="Attachment is required"
+                                            state="Error"
+                                            visible="{inspection>fileError}"
+                                            class="sapUiTinyMarginBegin" />
+
+                                    </HBox>
+
+                                    <Button
+                                        icon="sap-icon://delete"
+                                        type="Reject"
+                                        tooltip="Delete document"
+                                        press=".onDeleteAttachment" />
+
+                                </cells>
+
+                            </ColumnListItem>
+
+                        </items>
+
+                    </Table>
+
+                </content>
+
+            </Panel>
+
+        </VBox>
+
+        <buttons>
+            <Button
+                icon="sap-icon://crm-service-manager"
+                text="{i18n>BTN_Submit}"
+                type="Accept"
+                press=".onSubmit"/>
+
+            <Button
+                icon="sap-icon://cancel"
+                text="{i18n>BTN_Cancel}"
+                type="Reject"
+                press=".onCancel"/>
+        </buttons>
+
+    </Dialog>
+</core:FragmentDefinition>

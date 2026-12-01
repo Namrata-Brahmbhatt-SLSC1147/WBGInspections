@@ -1,0 +1,16 @@
+<mvc:View
+    controllerName="sls.wbg.ins.slsinswbginsptlall.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+    <App id="app" busyIndicatorDelay="0">
+        <pages>
+            <!-- <mvc:XMLView
+                id="worklistView"
+                viewName="sls.wbg.ins.slsinswbginsptlall.view.Worklist" />
+            <mvc:XMLView
+                id="createInspectionView"
+                viewName="sls.wbg.ins.slsinswbginsptlall.view.CreateInspection" /> -->
+        </pages>
+    </App>
+</mvc:View>

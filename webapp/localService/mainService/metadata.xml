@@ -1,0 +1,1457 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="InspectionPortalHsd" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <Annotation Term="Core.Links" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Collection>
+                    <Record>
+                        <PropertyValue Property="rel" String="author"/>
+                        <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+                    </Record>
+                </Collection>
+            </Annotation>
+            <EntityContainer Name="EntityContainer" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="Ak7Pm2Xq9Rv4Ts8W" EntityType="InspectionPortalHsd.Ak7Pm2Xq9Rv4Ts8W"/>
+                <EntitySet Name="Ad7Qm2Xv8Lp5Ks9T" EntityType="InspectionPortalHsd.Ad7Qm2Xv8Lp5Ks9T"/>
+                <EntitySet Name="Zf4Hy8Wr1Nc6Mj3B" EntityType="InspectionPortalHsd.Zf4Hy8Wr1Nc6Mj3B"/>
+                <EntitySet Name="K7mP2xN9Qd4Lw8Rs" EntityType="InspectionPortalHsd.K7mP2xN9Qd4Lw8Rs"/>
+                <EntitySet Name="zXqW4bEf7Rp2LsKd" EntityType="InspectionPortalHsd.zXqW4bEf7Rp2LsKd"/>
+                <EntitySet Name="uN5jC8mQ3zV1tY6H" EntityType="InspectionPortalHsd.uN5jC8mQ3zV1tY6H"/>
+                <EntitySet Name="Ar8Kx5Qm2Lp7Vs9T" EntityType="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T"/>
+                <EntitySet Name="Qa8Mv3Xk7Lp2Rt9W" EntityType="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W"/>
+                <EntitySet Name="Rb5Ny1Hq8Kz4Ws6D" EntityType="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D"/>
+                <EntitySet Name="Tc7Lp9Vm2Xq5Kr8F" EntityType="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F"/>
+                <EntitySet Name="Bn4Hy9Wq1Zc6Md8J" EntityType="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J"/>
+                <EntitySet Name="Cp7Rt3Nk8Xv2Ls5F" EntityType="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F"/>
+                <EntitySet Name="Mx7Qk2Vp8Ls4Ny9TSet" EntityType="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:addressable="false"/>
+                <EntitySet Name="CHECKLISTITEM" EntityType="InspectionPortalHsd.CHECKLISTITEM"/>
+                <EntitySet Name="INSPECTIONCOORDINATOR" EntityType="InspectionPortalHsd.INSPECTIONCOORDINATOR"/>
+                <EntitySet Name="Mx7Qk2Vp8Ls4Ny9T" EntityType="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TParameters" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false"/>
+                <FunctionImport Name="Ab7Kx9Qm2Lp4Rs8T" ReturnType="Edm.String" m:HttpMethod="POST">
+                    <Parameter Name="PAYLOAD" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <AssociationSet Name="uN5jC8mQ3zV1tY6H_aZ3vT8kY1nH6cJ5M" Association="InspectionPortalHsd.uN5jC8mQ3zV1tY6H_aZ3vT8kY1nH6cJ5M">
+                    <End Role="uN5jC8mQ3zV1tY6H" EntitySet="uN5jC8mQ3zV1tY6H"/>
+                    <End Role="CHECKLISTITEM" EntitySet="CHECKLISTITEM"/>
+                </AssociationSet>
+                <AssociationSet Name="Ar8Kx5Qm2Lp7Vs9T_Zd8Kq3Mv7Xp2Ls9R" Association="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T_Zd8Kq3Mv7Xp2Ls9R">
+                    <End Role="Ar8Kx5Qm2Lp7Vs9T" EntitySet="Ar8Kx5Qm2Lp7Vs9T"/>
+                    <End Role="INSPECTIONCOORDINATOR" EntitySet="INSPECTIONCOORDINATOR"/>
+                </AssociationSet>
+                <AssociationSet Name="Qa8Mv3Xk7Lp2Rt9W_Zd8Kq3Mv7Xp2Ls9R" Association="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W_Zd8Kq3Mv7Xp2Ls9R">
+                    <End Role="Qa8Mv3Xk7Lp2Rt9W" EntitySet="Qa8Mv3Xk7Lp2Rt9W"/>
+                    <End Role="INSPECTIONCOORDINATOR" EntitySet="INSPECTIONCOORDINATOR"/>
+                </AssociationSet>
+                <AssociationSet Name="Rb5Ny1Hq8Kz4Ws6D_Zd8Kq3Mv7Xp2Ls9R" Association="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D_Zd8Kq3Mv7Xp2Ls9R">
+                    <End Role="Rb5Ny1Hq8Kz4Ws6D" EntitySet="Rb5Ny1Hq8Kz4Ws6D"/>
+                    <End Role="INSPECTIONCOORDINATOR" EntitySet="INSPECTIONCOORDINATOR"/>
+                </AssociationSet>
+                <AssociationSet Name="Tc7Lp9Vm2Xq5Kr8F_Zd8Kq3Mv7Xp2Ls9R" Association="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F_Zd8Kq3Mv7Xp2Ls9R">
+                    <End Role="Tc7Lp9Vm2Xq5Kr8F" EntitySet="Tc7Lp9Vm2Xq5Kr8F"/>
+                    <End Role="INSPECTIONCOORDINATOR" EntitySet="INSPECTIONCOORDINATOR"/>
+                </AssociationSet>
+                <AssociationSet Name="Mx7Qk2Vp8Ls4Ny9TParameters_Set" Association="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TParameters_Set">
+                    <End Role="Mx7Qk2Vp8Ls4Ny9TParameters" EntitySet="Mx7Qk2Vp8Ls4Ny9T"/>
+                    <End Role="Mx7Qk2Vp8Ls4Ny9TType" EntitySet="Mx7Qk2Vp8Ls4Ny9TSet"/>
+                </AssociationSet>
+            </EntityContainer>
+            <EntityType Name="Ak7Pm2Xq9Rv4Ts8W">
+                <Key>
+                    <PropertyRef Name="STAFFUPI"/>
+                </Key>
+                <Property Name="STAFFUPI" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="STAFFEMAIL" Type="Edm.String" MaxLength="200"/>
+                <Property Name="STAFFNAME" Type="Edm.String" MaxLength="300"/>
+                <Property Name="DSCDE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="DUTYSTATION" Type="Edm.String"/>
+                <Property Name="STAFFVP" Type="Edm.String"/>
+                <Property Name="STAFFUNIT" Type="Edm.String"/>
+                <Property Name="STAFFPHONENO" Type="Edm.String"/>
+                <Property Name="ISINACTIVE" Type="Edm.Int32"/>
+                <Property Name="JOBTI" Type="Edm.String" MaxLength="250"/>
+            </EntityType>
+            <EntityType Name="Ad7Qm2Xv8Lp5Ks9T">
+                <Key>
+                    <PropertyRef Name="STAFFUPI"/>
+                </Key>
+                <Property Name="STAFFUPI" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="STAFFEMAIL" Type="Edm.String" MaxLength="200"/>
+                <Property Name="JOBTI" Type="Edm.String" MaxLength="250"/>
+                <Property Name="STAFFVP" Type="Edm.String"/>
+                <Property Name="STAFFUNIT" Type="Edm.String"/>
+                <Property Name="STAFFNAME" Type="Edm.String" MaxLength="300"/>
+                <Property Name="DUTYSTATION" Type="Edm.String"/>
+                <Property Name="CCOID" Type="Edm.Int64"/>
+                <Property Name="ISCOD" Type="Edm.Byte"/>
+                <Property Name="ISREW" Type="Edm.Byte"/>
+            </EntityType>
+            <EntityType Name="Zf4Hy8Wr1Nc6Mj3B">
+                <Key>
+                    <PropertyRef Name="STAFFUPI"/>
+                </Key>
+                <Property Name="STAFFUPI" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="STAFFEMAIL" Type="Edm.String" MaxLength="200"/>
+                <Property Name="JOBTI" Type="Edm.String" MaxLength="250"/>
+                <Property Name="STAFFVP" Type="Edm.String"/>
+                <Property Name="STAFFUNIT" Type="Edm.String"/>
+                <Property Name="STAFFNAME" Type="Edm.String" MaxLength="300"/>
+                <Property Name="DUTYSTATION" Type="Edm.String"/>
+                <Property Name="CCOID" Type="Edm.Int64"/>
+            </EntityType>
+            <EntityType Name="K7mP2xN9Qd4Lw8Rs">
+                <Key>
+                    <PropertyRef Name="DDUID"/>
+                </Key>
+                <Property Name="DDUID" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="DDTYP" Type="Edm.Int64"/>
+                <Property Name="DDVAL" Type="Edm.String" MaxLength="250"/>
+                <Property Name="COLID" Type="Edm.Int32"/>
+                <Property Name="ISACT" Type="Edm.Byte"/>
+                <Property Name="APPNA" Type="Edm.String" MaxLength="100"/>
+                <Property Name="HPTXT" Type="Edm.String" MaxLength="500"/>
+            </EntityType>
+            <EntityType Name="zXqW4bEf7Rp2LsKd">
+                <Key>
+                    <PropertyRef Name="BULID"/>
+                </Key>
+                <Property Name="BULID" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="REGID" Type="Edm.Int64"/>
+                <Property Name="BULCD" Type="Edm.String" MaxLength="10"/>
+                <Property Name="BLCTY" Type="Edm.String" MaxLength="200"/>
+                <Property Name="CCOID" Type="Edm.Int64"/>
+                <Property Name="BLOCU" Type="Edm.Int32"/>
+                <Property Name="BLGRS" Type="Edm.Int32"/>
+                <Property Name="BLFLR" Type="Edm.Int32"/>
+                <Property Name="ISACT" Type="Edm.Int32"/>
+                <Property Name="COCIY" Type="Edm.String" MaxLength="150"/>
+                <Property Name="REGON" Type="Edm.String" MaxLength="150"/>
+                <Property Name="RGNCD" Type="Edm.String" MaxLength="10"/>
+                <Property Name="BDESC" Type="Edm.String" MaxLength="1000"/>
+            </EntityType>
+            <EntityType Name="uN5jC8mQ3zV1tY6H">
+                <Key>
+                    <PropertyRef Name="UNQID"/>
+                </Key>
+                <Property Name="UNQID" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="SECNM" Type="Edm.String" MaxLength="200"/>
+                <Property Name="SDESC" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="SSORT" Type="Edm.Int32"/>
+                <Property Name="ISACT" Type="Edm.Byte"/>
+                <NavigationProperty Name="aZ3vT8kY1nH6cJ5M" Relationship="InspectionPortalHsd.uN5jC8mQ3zV1tY6H_aZ3vT8kY1nH6cJ5M" FromRole="uN5jC8mQ3zV1tY6H" ToRole="CHECKLISTITEM"/>
+            </EntityType>
+            <EntityType Name="Ar8Kx5Qm2Lp7Vs9T">
+                <Key>
+                    <PropertyRef Name="INSID"/>
+                </Key>
+                <Property Name="INSID" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="INSNM" Type="Edm.String" MaxLength="30"/>
+                <Property Name="INSTY" Type="Edm.Int64"/>
+                <Property Name="FASTY" Type="Edm.Int64"/>
+                <Property Name="BULID" Type="Edm.Int64"/>
+                <Property Name="REGID" Type="Edm.Int64"/>
+                <Property Name="CCOID" Type="Edm.Int64"/>
+                <Property Name="BULCD" Type="Edm.String" MaxLength="10"/>
+                <Property Name="BLOCU" Type="Edm.Int32"/>
+                <Property Name="BLGRS" Type="Edm.Int32"/>
+                <Property Name="BLFLR" Type="Edm.Int32"/>
+                <Property Name="BLCTY" Type="Edm.String" MaxLength="200"/>
+                <Property Name="STATS" Type="Edm.Int64"/>
+                <Property Name="INSDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="DUEDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="CYEAR" Type="Edm.Int32"/>
+                <Property Name="FYEAR" Type="Edm.Int32"/>
+                <Property Name="CCRDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="ISDEL" Type="Edm.Byte"/>
+                <Property Name="MDRAN" Type="Edm.String" MaxLength="20"/>
+                <Property Name="INS_TYPE" Type="Edm.String" MaxLength="250"/>
+                <Property Name="INS_STATUS" Type="Edm.String" MaxLength="250"/>
+                <Property Name="FAC_SUB" Type="Edm.String" MaxLength="250"/>
+                <Property Name="COUNTRY" Type="Edm.String" MaxLength="150"/>
+                <Property Name="RGNCD" Type="Edm.String" MaxLength="10"/>
+                <Property Name="SDUPI" Type="Edm.String" MaxLength="100"/>
+                <Property Name="SFUPI" Type="Edm.String" MaxLength="100"/>
+                <Property Name="REVID" Type="Edm.String" MaxLength="100"/>
+                <NavigationProperty Name="Zd8Kq3Mv7Xp2Ls9R" Relationship="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T_Zd8Kq3Mv7Xp2Ls9R" FromRole="Ar8Kx5Qm2Lp7Vs9T" ToRole="INSPECTIONCOORDINATOR"/>
+            </EntityType>
+            <EntityType Name="Qa8Mv3Xk7Lp2Rt9W">
+                <Key>
+                    <PropertyRef Name="INSID"/>
+                </Key>
+                <Property Name="INSID" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="INSNM" Type="Edm.String" MaxLength="30"/>
+                <Property Name="INSTY" Type="Edm.Int64"/>
+                <Property Name="FASTY" Type="Edm.Int64"/>
+                <Property Name="BULID" Type="Edm.Int64"/>
+                <Property Name="REGID" Type="Edm.Int64"/>
+                <Property Name="CCOID" Type="Edm.Int64"/>
+                <Property Name="BULCD" Type="Edm.String" MaxLength="10"/>
+                <Property Name="BLOCU" Type="Edm.Int32"/>
+                <Property Name="BLGRS" Type="Edm.Int32"/>
+                <Property Name="BLFLR" Type="Edm.Int32"/>
+                <Property Name="BLCTY" Type="Edm.String" MaxLength="200"/>
+                <Property Name="STATS" Type="Edm.Int64"/>
+                <Property Name="INSDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="DUEDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="CYEAR" Type="Edm.Int32"/>
+                <Property Name="FYEAR" Type="Edm.Int32"/>
+                <Property Name="CCRDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="ISDEL" Type="Edm.Byte"/>
+                <Property Name="MDRAN" Type="Edm.String" MaxLength="20"/>
+                <Property Name="INS_TYPE" Type="Edm.String" MaxLength="250"/>
+                <Property Name="INS_STATUS" Type="Edm.String" MaxLength="250"/>
+                <Property Name="FAC_SUB" Type="Edm.String" MaxLength="250"/>
+                <Property Name="COUNTRY" Type="Edm.String" MaxLength="150"/>
+                <Property Name="RGNCD" Type="Edm.String" MaxLength="10"/>
+                <Property Name="SDUPI" Type="Edm.String" MaxLength="100"/>
+                <Property Name="SFUPI" Type="Edm.String" MaxLength="100"/>
+                <Property Name="REVID" Type="Edm.String" MaxLength="100"/>
+                <NavigationProperty Name="Zd8Kq3Mv7Xp2Ls9R" Relationship="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W_Zd8Kq3Mv7Xp2Ls9R" FromRole="Qa8Mv3Xk7Lp2Rt9W" ToRole="INSPECTIONCOORDINATOR"/>
+            </EntityType>
+            <EntityType Name="Rb5Ny1Hq8Kz4Ws6D">
+                <Key>
+                    <PropertyRef Name="INSID"/>
+                </Key>
+                <Property Name="INSID" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="INSNM" Type="Edm.String" MaxLength="30"/>
+                <Property Name="INSTY" Type="Edm.Int64"/>
+                <Property Name="FASTY" Type="Edm.Int64"/>
+                <Property Name="BULID" Type="Edm.Int64"/>
+                <Property Name="REGID" Type="Edm.Int64"/>
+                <Property Name="CCOID" Type="Edm.Int64"/>
+                <Property Name="BULCD" Type="Edm.String" MaxLength="10"/>
+                <Property Name="BLOCU" Type="Edm.Int32"/>
+                <Property Name="BLGRS" Type="Edm.Int32"/>
+                <Property Name="BLFLR" Type="Edm.Int32"/>
+                <Property Name="BLCTY" Type="Edm.String" MaxLength="200"/>
+                <Property Name="STATS" Type="Edm.Int64"/>
+                <Property Name="INSDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="DUEDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="CYEAR" Type="Edm.Int32"/>
+                <Property Name="FYEAR" Type="Edm.Int32"/>
+                <Property Name="CCRDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="ISDEL" Type="Edm.Byte"/>
+                <Property Name="MDRAN" Type="Edm.String" MaxLength="20"/>
+                <Property Name="INS_TYPE" Type="Edm.String" MaxLength="250"/>
+                <Property Name="INS_STATUS" Type="Edm.String" MaxLength="250"/>
+                <Property Name="FAC_SUB" Type="Edm.String" MaxLength="250"/>
+                <Property Name="COUNTRY" Type="Edm.String" MaxLength="150"/>
+                <Property Name="RGNCD" Type="Edm.String" MaxLength="10"/>
+                <Property Name="SDUPI" Type="Edm.String" MaxLength="100"/>
+                <Property Name="SFUPI" Type="Edm.String" MaxLength="100"/>
+                <Property Name="REVID" Type="Edm.String" MaxLength="100"/>
+                <NavigationProperty Name="Zd8Kq3Mv7Xp2Ls9R" Relationship="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D_Zd8Kq3Mv7Xp2Ls9R" FromRole="Rb5Ny1Hq8Kz4Ws6D" ToRole="INSPECTIONCOORDINATOR"/>
+            </EntityType>
+            <EntityType Name="Tc7Lp9Vm2Xq5Kr8F">
+                <Key>
+                    <PropertyRef Name="INSID"/>
+                </Key>
+                <Property Name="INSID" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="INSNM" Type="Edm.String" MaxLength="30"/>
+                <Property Name="INSTY" Type="Edm.Int64"/>
+                <Property Name="FASTY" Type="Edm.Int64"/>
+                <Property Name="BULID" Type="Edm.Int64"/>
+                <Property Name="REGID" Type="Edm.Int64"/>
+                <Property Name="CCOID" Type="Edm.Int64"/>
+                <Property Name="BULCD" Type="Edm.String" MaxLength="10"/>
+                <Property Name="BLOCU" Type="Edm.Int32"/>
+                <Property Name="BLGRS" Type="Edm.Int32"/>
+                <Property Name="BLFLR" Type="Edm.Int32"/>
+                <Property Name="BLCTY" Type="Edm.String" MaxLength="200"/>
+                <Property Name="STATS" Type="Edm.Int64"/>
+                <Property Name="INSDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="DUEDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="CYEAR" Type="Edm.Int32"/>
+                <Property Name="FYEAR" Type="Edm.Int32"/>
+                <Property Name="CCRDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="ISDEL" Type="Edm.Byte"/>
+                <Property Name="MDRAN" Type="Edm.String" MaxLength="20"/>
+                <Property Name="INS_TYPE" Type="Edm.String" MaxLength="250"/>
+                <Property Name="INS_STATUS" Type="Edm.String" MaxLength="250"/>
+                <Property Name="FAC_SUB" Type="Edm.String" MaxLength="250"/>
+                <Property Name="COUNTRY" Type="Edm.String" MaxLength="150"/>
+                <Property Name="RGNCD" Type="Edm.String" MaxLength="10"/>
+                <Property Name="SDUPI" Type="Edm.String" MaxLength="100"/>
+                <Property Name="SFUPI" Type="Edm.String" MaxLength="100"/>
+                <Property Name="REVID" Type="Edm.String" MaxLength="100"/>
+                <NavigationProperty Name="Zd8Kq3Mv7Xp2Ls9R" Relationship="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F_Zd8Kq3Mv7Xp2Ls9R" FromRole="Tc7Lp9Vm2Xq5Kr8F" ToRole="INSPECTIONCOORDINATOR"/>
+            </EntityType>
+            <EntityType Name="Bn4Hy9Wq1Zc6Md8J">
+                <Key>
+                    <PropertyRef Name="INSID"/>
+                </Key>
+                <Property Name="INSID" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="INSNM" Type="Edm.String" MaxLength="30"/>
+                <Property Name="INSTY" Type="Edm.Int64"/>
+                <Property Name="FASTY" Type="Edm.Int64"/>
+                <Property Name="BULID" Type="Edm.Int64"/>
+                <Property Name="REGID" Type="Edm.Int64"/>
+                <Property Name="CCOID" Type="Edm.Int64"/>
+                <Property Name="BULCD" Type="Edm.String" MaxLength="10"/>
+                <Property Name="BLOCU" Type="Edm.Int32"/>
+                <Property Name="BLGRS" Type="Edm.Int32"/>
+                <Property Name="BLFLR" Type="Edm.Int32"/>
+                <Property Name="BLCTY" Type="Edm.String" MaxLength="200"/>
+                <Property Name="STATS" Type="Edm.Int64"/>
+                <Property Name="INSDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="DUEDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="CYEAR" Type="Edm.Int32"/>
+                <Property Name="FYEAR" Type="Edm.Int32"/>
+                <Property Name="CCRDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="ISDEL" Type="Edm.Byte"/>
+                <Property Name="MDRAN" Type="Edm.String" MaxLength="20"/>
+                <Property Name="INS_TYPE" Type="Edm.String" MaxLength="250"/>
+                <Property Name="INS_STATUS" Type="Edm.String" MaxLength="250"/>
+                <Property Name="FAC_SUB" Type="Edm.String" MaxLength="250"/>
+                <Property Name="COUNTRY" Type="Edm.String" MaxLength="150"/>
+                <Property Name="RGNCD" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="Cp7Rt3Nk8Xv2Ls5F">
+                <Key>
+                    <PropertyRef Name="INSID"/>
+                </Key>
+                <Property Name="INSID" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="INSNM" Type="Edm.String" MaxLength="30"/>
+                <Property Name="INSTY" Type="Edm.Int64"/>
+                <Property Name="FASTY" Type="Edm.Int64"/>
+                <Property Name="BULID" Type="Edm.Int64"/>
+                <Property Name="REGID" Type="Edm.Int64"/>
+                <Property Name="CCOID" Type="Edm.Int64"/>
+                <Property Name="BULCD" Type="Edm.String" MaxLength="10"/>
+                <Property Name="BLOCU" Type="Edm.Int32"/>
+                <Property Name="BLGRS" Type="Edm.Int32"/>
+                <Property Name="BLFLR" Type="Edm.Int32"/>
+                <Property Name="BLCTY" Type="Edm.String" MaxLength="200"/>
+                <Property Name="STATS" Type="Edm.Int64"/>
+                <Property Name="INSDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="DUEDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="CYEAR" Type="Edm.Int32"/>
+                <Property Name="FYEAR" Type="Edm.Int32"/>
+                <Property Name="CCRDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="ISDEL" Type="Edm.Byte"/>
+                <Property Name="MDRAN" Type="Edm.String" MaxLength="20"/>
+                <Property Name="INS_TYPE" Type="Edm.String" MaxLength="250"/>
+                <Property Name="INS_STATUS" Type="Edm.String" MaxLength="250"/>
+                <Property Name="FAC_SUB" Type="Edm.String" MaxLength="250"/>
+                <Property Name="COUNTRY" Type="Edm.String" MaxLength="150"/>
+                <Property Name="RGNCD" Type="Edm.String" MaxLength="10"/>
+                <Property Name="HSD_STAFFNAME" Type="Edm.String" MaxLength="300"/>
+                <Property Name="HSD_STAFFUPI" Type="Edm.String" MaxLength="100"/>
+                <Property Name="HSD_STAFFEMAIL" Type="Edm.String" MaxLength="200"/>
+                <Property Name="HSD_DUTYSTATION" Type="Edm.String"/>
+                <Property Name="HSD_JOBTI" Type="Edm.String" MaxLength="250"/>
+                <Property Name="HSD_STAFFVP" Type="Edm.String"/>
+                <Property Name="HSD_STAFFUNIT" Type="Edm.String"/>
+                <Property Name="HSFP_STAFFNAME" Type="Edm.String" MaxLength="300"/>
+                <Property Name="HSFP_STAFFUPI" Type="Edm.String" MaxLength="100"/>
+                <Property Name="HSFP_STAFFEMAIL" Type="Edm.String" MaxLength="200"/>
+                <Property Name="HSFP_DUTYSTATION" Type="Edm.String"/>
+                <Property Name="HSFP_JOBTI" Type="Edm.String" MaxLength="250"/>
+                <Property Name="HSFP_STAFFVP" Type="Edm.String"/>
+                <Property Name="HSFP_STAFFUNIT" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="Mx7Qk2Vp8Ls4Ny9TType">
+                <Key>
+                    <PropertyRef Name="SUMID"/>
+                </Key>
+                <Property Name="SUMID" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="INSID" Type="Edm.Int64"/>
+                <Property Name="REFTB" Type="Edm.String" MaxLength="20"/>
+                <Property Name="REFID" Type="Edm.Int64"/>
+                <Property Name="UPDSC" Type="Edm.String" MaxLength="100"/>
+                <Property Name="UPDDT" Type="Edm.String" MaxLength="500"/>
+                <Property Name="ATTID" Type="Edm.Int64"/>
+                <Property Name="NOTNN" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="VERNO" Type="Edm.Int32"/>
+                <Property Name="ENTDT" Type="Edm.String"/>
+                <Property Name="CRTDT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="CRTTM" Type="Edm.Time"/>
+                <Property Name="CRTBY" Type="Edm.String" MaxLength="100"/>
+                <NavigationProperty Name="Parameters" Relationship="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TParameters_Set" FromRole="Mx7Qk2Vp8Ls4Ny9TType" ToRole="Mx7Qk2Vp8Ls4Ny9TParameters"/>
+            </EntityType>
+            <EntityType Name="CHECKLISTITEM">
+                <Key>
+                    <PropertyRef Name="UNQID"/>
+                </Key>
+                <Property Name="UNQID" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="SECID" Type="Edm.Int64"/>
+                <Property Name="CHKNO" Type="Edm.String" MaxLength="30"/>
+                <Property Name="CHKIT" Type="Edm.String" MaxLength="100"/>
+                <Property Name="CDESC" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="SSORT" Type="Edm.Int32"/>
+                <Property Name="ISACT" Type="Edm.Byte"/>
+            </EntityType>
+            <EntityType Name="INSPECTIONCOORDINATOR">
+                <Key>
+                    <PropertyRef Name="STAFFUPI"/>
+                </Key>
+                <Property Name="STAFFUPI" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="STAFFVP" Type="Edm.String"/>
+                <Property Name="STAFFUNIT" Type="Edm.String"/>
+                <Property Name="STAFFNAME" Type="Edm.String" MaxLength="300"/>
+                <Property Name="DUTYSTATION" Type="Edm.String"/>
+                <Property Name="STAFFEMAIL" Type="Edm.String" MaxLength="200"/>
+                <Property Name="JOBTI" Type="Edm.String" MaxLength="250"/>
+                <Property Name="INSID" Type="Edm.Int64"/>
+            </EntityType>
+            <EntityType Name="Mx7Qk2Vp8Ls4Ny9TParameters" sap:semantics="parameters">
+                <Key>
+                    <PropertyRef Name="PARAMID"/>
+                </Key>
+                <Property Name="PARAMID" Type="Edm.Int64" Nullable="false" sap:parameter="mandatory"/>
+                <NavigationProperty Name="Set" Relationship="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TParameters_Set" FromRole="Mx7Qk2Vp8Ls4Ny9TParameters" ToRole="Mx7Qk2Vp8Ls4Ny9TType"/>
+            </EntityType>
+            <Association Name="uN5jC8mQ3zV1tY6H_aZ3vT8kY1nH6cJ5M">
+                <End Role="uN5jC8mQ3zV1tY6H" Type="InspectionPortalHsd.uN5jC8mQ3zV1tY6H" Multiplicity="1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Role="CHECKLISTITEM" Type="InspectionPortalHsd.CHECKLISTITEM" Multiplicity="*"/>
+            </Association>
+            <Association Name="Ar8Kx5Qm2Lp7Vs9T_Zd8Kq3Mv7Xp2Ls9R">
+                <End Role="Ar8Kx5Qm2Lp7Vs9T" Type="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T" Multiplicity="1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Role="INSPECTIONCOORDINATOR" Type="InspectionPortalHsd.INSPECTIONCOORDINATOR" Multiplicity="*"/>
+            </Association>
+            <Association Name="Qa8Mv3Xk7Lp2Rt9W_Zd8Kq3Mv7Xp2Ls9R">
+                <End Role="Qa8Mv3Xk7Lp2Rt9W" Type="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W" Multiplicity="1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Role="INSPECTIONCOORDINATOR" Type="InspectionPortalHsd.INSPECTIONCOORDINATOR" Multiplicity="*"/>
+            </Association>
+            <Association Name="Rb5Ny1Hq8Kz4Ws6D_Zd8Kq3Mv7Xp2Ls9R">
+                <End Role="Rb5Ny1Hq8Kz4Ws6D" Type="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D" Multiplicity="1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Role="INSPECTIONCOORDINATOR" Type="InspectionPortalHsd.INSPECTIONCOORDINATOR" Multiplicity="*"/>
+            </Association>
+            <Association Name="Tc7Lp9Vm2Xq5Kr8F_Zd8Kq3Mv7Xp2Ls9R">
+                <End Role="Tc7Lp9Vm2Xq5Kr8F" Type="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F" Multiplicity="1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Role="INSPECTIONCOORDINATOR" Type="InspectionPortalHsd.INSPECTIONCOORDINATOR" Multiplicity="*"/>
+            </Association>
+            <Association Name="Mx7Qk2Vp8Ls4Ny9TParameters_Set">
+                <End Role="Mx7Qk2Vp8Ls4Ny9TParameters" Type="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TParameters" Multiplicity="0..1"/>
+                <End Role="Mx7Qk2Vp8Ls4Ny9TType" Type="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TType" Multiplicity="*"/>
+            </Association>
+            <Annotations Target="InspectionPortalHsd.EntityContainer/Ak7Pm2Xq9Rv4Ts8W" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ak7Pm2Xq9Rv4Ts8W/STAFFUPI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFUPI: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ak7Pm2Xq9Rv4Ts8W/STAFFEMAIL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFEMAIL: STAFF EMAIL"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ak7Pm2Xq9Rv4Ts8W/STAFFNAME" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFNAME: Staff Full Name"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ak7Pm2Xq9Rv4Ts8W/DSCDE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="DSCDE: DUTY STATION CODE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ak7Pm2Xq9Rv4Ts8W/DUTYSTATION" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="DUTYSTATION: Duty Station"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ak7Pm2Xq9Rv4Ts8W/STAFFVP" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFVP: STAFF VP"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ak7Pm2Xq9Rv4Ts8W/STAFFUNIT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFUNIT: STAFF UNIT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ak7Pm2Xq9Rv4Ts8W/STAFFPHONENO" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFPHONENO: STAFF PHONE NO (NOT USED)"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ak7Pm2Xq9Rv4Ts8W/ISINACTIVE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ISINACTIVE: IsActive"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ak7Pm2Xq9Rv4Ts8W/JOBTI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="JOBTI: Job Title"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.EntityContainer/Ad7Qm2Xv8Lp5Ks9T" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ad7Qm2Xv8Lp5Ks9T/STAFFUPI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFUPI: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ad7Qm2Xv8Lp5Ks9T/STAFFEMAIL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFEMAIL: STAFF EMAIL"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ad7Qm2Xv8Lp5Ks9T/JOBTI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="JOBTI: Job Title"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ad7Qm2Xv8Lp5Ks9T/STAFFVP" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFVP: STAFF VP"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ad7Qm2Xv8Lp5Ks9T/STAFFUNIT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFUNIT: STAFF UNIT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ad7Qm2Xv8Lp5Ks9T/STAFFNAME" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFNAME: Staff Full Name"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ad7Qm2Xv8Lp5Ks9T/DUTYSTATION" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="DUTYSTATION: Duty Station"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ad7Qm2Xv8Lp5Ks9T/CCOID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CCOID: COUNTRY ID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ad7Qm2Xv8Lp5Ks9T/ISCOD" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ISCOD: IS Coordinator"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ad7Qm2Xv8Lp5Ks9T/ISREW" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ISREW: IS Reviewer"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.EntityContainer/Zf4Hy8Wr1Nc6Mj3B" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Zf4Hy8Wr1Nc6Mj3B/STAFFUPI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFUPI: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Zf4Hy8Wr1Nc6Mj3B/STAFFEMAIL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFEMAIL: STAFF EMAIL"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Zf4Hy8Wr1Nc6Mj3B/JOBTI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="JOBTI: Job Title"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Zf4Hy8Wr1Nc6Mj3B/STAFFVP" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFVP: STAFF VP"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Zf4Hy8Wr1Nc6Mj3B/STAFFUNIT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFUNIT: STAFF UNIT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Zf4Hy8Wr1Nc6Mj3B/STAFFNAME" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFNAME: Staff Full Name"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Zf4Hy8Wr1Nc6Mj3B/DUTYSTATION" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="DUTYSTATION: Duty Station"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Zf4Hy8Wr1Nc6Mj3B/CCOID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CCOID: COUNTRY ID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.EntityContainer/K7mP2xN9Qd4Lw8Rs" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.K7mP2xN9Qd4Lw8Rs/DDUID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="DDUID: MASTER ID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.K7mP2xN9Qd4Lw8Rs/DDTYP" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="DDTYP: MASTER TYPE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.K7mP2xN9Qd4Lw8Rs/DDVAL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="DDVAL: MASTER VALUE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.K7mP2xN9Qd4Lw8Rs/COLID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="COLID: SERIAL NO"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.K7mP2xN9Qd4Lw8Rs/ISACT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ISACT: IS ACTIVATED, 0 ACTIVATED, 1 INACTIVATED"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.K7mP2xN9Qd4Lw8Rs/APPNA" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="APPNA: APPLICATION NAME"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.K7mP2xN9Qd4Lw8Rs/HPTXT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HPTXT: HELP TEXT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.EntityContainer/zXqW4bEf7Rp2LsKd" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.zXqW4bEf7Rp2LsKd/BULID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BULID: UNIQUE BUIDLING ID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.zXqW4bEf7Rp2LsKd/REGID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REGID: BUILDING REGION"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.zXqW4bEf7Rp2LsKd/BULCD" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BULCD: BUILDING CODE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.zXqW4bEf7Rp2LsKd/BLCTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLCTY: BUILDING CITY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.zXqW4bEf7Rp2LsKd/CCOID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CCOID: BUILDING COUTRY "/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.zXqW4bEf7Rp2LsKd/BLOCU" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLOCU: BUIDLING OCCUPANCY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.zXqW4bEf7Rp2LsKd/BLGRS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLGRS: BUILDING GROSS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.zXqW4bEf7Rp2LsKd/BLFLR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLFLR: BUILDING FLOOR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.zXqW4bEf7Rp2LsKd/ISACT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ISACT: IS ACTIVATED, 0 ACTIVATED, 1 INACTIVATED"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.zXqW4bEf7Rp2LsKd/COCIY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="COCIY: COUNTRY NAME"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.zXqW4bEf7Rp2LsKd/REGON" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REGON: REGION VALUE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.zXqW4bEf7Rp2LsKd/RGNCD" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="RGNCD: REGION CODE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.zXqW4bEf7Rp2LsKd/BDESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BDESC: BUILDING DESCRIPTION"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.EntityContainer/uN5jC8mQ3zV1tY6H" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.uN5jC8mQ3zV1tY6H/UNQID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="UNQID: UNIQUE CHECKLIST SEC ID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.uN5jC8mQ3zV1tY6H/SECNM" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="SECNM: SECTION NAME"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.uN5jC8mQ3zV1tY6H/SDESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="SDESC: SECTION DESCRIPTION"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.uN5jC8mQ3zV1tY6H/SSORT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="SSORT: SORTING NO"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.uN5jC8mQ3zV1tY6H/ISACT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ISACT: IS ACTIVATED, 0 ACTIVATED, 1 INACTIVATED"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.EntityContainer/Ar8Kx5Qm2Lp7Vs9T" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/INSID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSID: INSID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/INSNM" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSNM: INSNM"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/INSTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSTY: INSTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/FASTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FASTY: FASTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/BULID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BULID: BULID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/REGID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REGID: REGID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/CCOID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CCOID: CCOID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/BULCD" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BULCD: BULCD"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/BLOCU" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLOCU: BLOCU"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/BLGRS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLGRS: BLGRS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/BLFLR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLFLR: BLFLR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/BLCTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLCTY: BLCTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/STATS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STATS: STATS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/INSDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSDT: INSDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/DUEDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="DUEDT: DUEDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/CYEAR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CYEAR: CYEAR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/FYEAR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FYEAR: FYEAR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/CCRDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CCRDT: CCRDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/ISDEL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ISDEL: ISDEL"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/MDRAN" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="MDRAN: MDRAN"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/INS_TYPE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INS_TYPE: INSPECTION TYPE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/INS_STATUS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INS_STATUS: INSPECTION STATUS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/FAC_SUB" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FAC_SUB: FACILITIY SUBTYPE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/COUNTRY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="COUNTRY: COUNTRY NAME"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/RGNCD" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="RGNCD: REGION CODE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/SDUPI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSD_STAFFUPI: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/SFUPI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSFP_STAFFUPI: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Ar8Kx5Qm2Lp7Vs9T/REVID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REVIEWER: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.EntityContainer/Qa8Mv3Xk7Lp2Rt9W" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/INSID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSID: INSID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/INSNM" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSNM: INSNM"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/INSTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSTY: INSTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/FASTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FASTY: FASTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/BULID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BULID: BULID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/REGID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REGID: REGID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/CCOID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CCOID: CCOID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/BULCD" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BULCD: BULCD"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/BLOCU" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLOCU: BLOCU"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/BLGRS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLGRS: BLGRS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/BLFLR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLFLR: BLFLR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/BLCTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLCTY: BLCTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/STATS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STATS: STATS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/INSDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSDT: INSDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/DUEDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="DUEDT: DUEDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/CYEAR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CYEAR: CYEAR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/FYEAR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FYEAR: FYEAR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/CCRDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CCRDT: CCRDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/ISDEL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ISDEL: ISDEL"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/MDRAN" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="MDRAN: MDRAN"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/INS_TYPE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INS_TYPE: INSPECTION TYPE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/INS_STATUS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INS_STATUS: INSPECTION STATUS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/FAC_SUB" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FAC_SUB: FACILITIY SUBTYPE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/COUNTRY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="COUNTRY: COUNTRY NAME"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/RGNCD" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="RGNCD: REGION CODE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/SDUPI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSD_STAFFUPI: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/SFUPI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSFP_STAFFUPI: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Qa8Mv3Xk7Lp2Rt9W/REVID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REVIEWER: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.EntityContainer/Rb5Ny1Hq8Kz4Ws6D" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/INSID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSID: INSID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/INSNM" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSNM: INSNM"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/INSTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSTY: INSTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/FASTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FASTY: FASTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/BULID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BULID: BULID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/REGID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REGID: REGID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/CCOID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CCOID: CCOID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/BULCD" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BULCD: BULCD"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/BLOCU" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLOCU: BLOCU"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/BLGRS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLGRS: BLGRS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/BLFLR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLFLR: BLFLR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/BLCTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLCTY: BLCTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/STATS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STATS: STATS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/INSDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSDT: INSDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/DUEDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="DUEDT: DUEDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/CYEAR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CYEAR: CYEAR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/FYEAR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FYEAR: FYEAR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/CCRDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CCRDT: CCRDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/ISDEL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ISDEL: ISDEL"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/MDRAN" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="MDRAN: MDRAN"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/INS_TYPE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INS_TYPE: INSPECTION TYPE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/INS_STATUS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INS_STATUS: INSPECTION STATUS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/FAC_SUB" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FAC_SUB: FACILITIY SUBTYPE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/COUNTRY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="COUNTRY: COUNTRY NAME"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/RGNCD" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="RGNCD: REGION CODE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/SDUPI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSD_STAFFUPI: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/SFUPI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSFP_STAFFUPI: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Rb5Ny1Hq8Kz4Ws6D/REVID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REVIEWER: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.EntityContainer/Tc7Lp9Vm2Xq5Kr8F" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/INSID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSID: INSID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/INSNM" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSNM: INSNM"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/INSTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSTY: INSTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/FASTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FASTY: FASTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/BULID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BULID: BULID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/REGID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REGID: REGID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/CCOID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CCOID: CCOID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/BULCD" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BULCD: BULCD"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/BLOCU" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLOCU: BLOCU"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/BLGRS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLGRS: BLGRS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/BLFLR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLFLR: BLFLR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/BLCTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLCTY: BLCTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/STATS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STATS: STATS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/INSDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSDT: INSDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/DUEDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="DUEDT: DUEDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/CYEAR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CYEAR: CYEAR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/FYEAR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FYEAR: FYEAR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/CCRDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CCRDT: CCRDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/ISDEL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ISDEL: ISDEL"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/MDRAN" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="MDRAN: MDRAN"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/INS_TYPE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INS_TYPE: INSPECTION TYPE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/INS_STATUS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INS_STATUS: INSPECTION STATUS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/FAC_SUB" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FAC_SUB: FACILITIY SUBTYPE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/COUNTRY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="COUNTRY: COUNTRY NAME"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/RGNCD" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="RGNCD: REGION CODE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/SDUPI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSD_STAFFUPI: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/SFUPI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSFP_STAFFUPI: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Tc7Lp9Vm2Xq5Kr8F/REVID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REVIEWER: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.EntityContainer/Bn4Hy9Wq1Zc6Md8J" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/INSID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSID: INSID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/INSNM" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSNM: INSNM"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/INSTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSTY: INSTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/FASTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FASTY: FASTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/BULID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BULID: BULID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/REGID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REGID: REGID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/CCOID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CCOID: CCOID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/BULCD" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BULCD: BULCD"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/BLOCU" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLOCU: BLOCU"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/BLGRS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLGRS: BLGRS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/BLFLR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLFLR: BLFLR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/BLCTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLCTY: BLCTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/STATS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STATS: STATS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/INSDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSDT: INSDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/DUEDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="DUEDT: DUEDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/CYEAR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CYEAR: CYEAR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/FYEAR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FYEAR: FYEAR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/CCRDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CCRDT: CCRDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/ISDEL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ISDEL: ISDEL"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/MDRAN" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="MDRAN: MDRAN"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/INS_TYPE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INS_TYPE: INSPECTION TYPE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/INS_STATUS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INS_STATUS: INSPECTION STATUS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/FAC_SUB" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FAC_SUB: FACILITIY SUBTYPE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/COUNTRY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="COUNTRY: COUNTRY NAME"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Bn4Hy9Wq1Zc6Md8J/RGNCD" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="RGNCD: REGION CODE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.EntityContainer/Cp7Rt3Nk8Xv2Ls5F" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/INSID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSID: INSID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/INSNM" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSNM: INSNM"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/INSTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSTY: INSTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/FASTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FASTY: FASTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/BULID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BULID: BULID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/REGID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REGID: REGID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/CCOID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CCOID: CCOID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/BULCD" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BULCD: BULCD"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/BLOCU" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLOCU: BLOCU"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/BLGRS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLGRS: BLGRS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/BLFLR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLFLR: BLFLR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/BLCTY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="BLCTY: BLCTY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/STATS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STATS: STATS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/INSDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSDT: INSDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/DUEDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="DUEDT: DUEDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/CYEAR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CYEAR: CYEAR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/FYEAR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FYEAR: FYEAR"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/CCRDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CCRDT: CCRDT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/ISDEL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ISDEL: ISDEL"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/MDRAN" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="MDRAN: MDRAN"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/INS_TYPE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INS_TYPE: INSPECTION TYPE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/INS_STATUS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INS_STATUS: INSPECTION STATUS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/FAC_SUB" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="FAC_SUB: FACILITIY SUBTYPE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/COUNTRY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="COUNTRY: COUNTRY NAME"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/RGNCD" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="RGNCD: REGION CODE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/HSD_STAFFNAME" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSD_STAFFNAME: Staff NAME"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/HSD_STAFFUPI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSD_STAFFUPI: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/HSD_STAFFEMAIL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSD_STAFFEMAIL: STAFF EMAIL"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/HSD_DUTYSTATION" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSD_DUTYSTATION: Duty Station"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/HSD_JOBTI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSD_JOBTI: Job Title"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/HSD_STAFFVP" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSD_STAFFVP: STAFF VP"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/HSD_STAFFUNIT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSD_STAFFUNIT: STAFF UNIT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/HSFP_STAFFNAME" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSFP_STAFFNAME: Staff NAME"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/HSFP_STAFFUPI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSFP_STAFFUPI: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/HSFP_STAFFEMAIL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSFP_STAFFEMAIL: STAFF EMAIL"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/HSFP_DUTYSTATION" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSFP_DUTYSTATION: Duty Station"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/HSFP_JOBTI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSFP_JOBTI: Job Title"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/HSFP_STAFFVP" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSFP_STAFFVP: STAFF VP"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Cp7Rt3Nk8Xv2Ls5F/HSFP_STAFFUNIT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="HSFP_STAFFUNIT: STAFF UNIT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.EntityContainer/Mx7Qk2Vp8Ls4Ny9TSet" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TType/SUMID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="SUMID: PRIMARY KEY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TType/INSID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSID: INSPECTION ID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TType/REFTB" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REFTB: REFERENCE TABLE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TType/REFID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REFID: ID OF REFERENCE TABLE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TType/UPDSC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="UPDSC: SECTION UPDATED"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TType/UPDDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="UPDDT: UPDATED DETAILS"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TType/ATTID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ATTID: ATTACHMENT ID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TType/NOTNN" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="NOTNN: NOTES"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TType/VERNO" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="VERNO: VERSION"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TType/ENTDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ENTDT: THE VERSION ENTITY DETAIL IN JSON FORMAT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TType/CRTDT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CRTDT: CURRENT DATE"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TType/CRTTM" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CRTTM: CURRENT TIME"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.Mx7Qk2Vp8Ls4Ny9TType/CRTBY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CRTBY: CREATED BY"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.CHECKLISTITEM/UNQID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="UNQID: UNIQUE CHECKLIST ID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.CHECKLISTITEM/SECID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="SECID: CHECKLIST SECTION ID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.CHECKLISTITEM/CHKNO" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CHKNO: ITEM NO"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.CHECKLISTITEM/CHKIT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CHKIT: ITEM NAME"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.CHECKLISTITEM/CDESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CDESC: ITEM DESCRIPTION"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.CHECKLISTITEM/SSORT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="SSORT: SORTING NO"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.CHECKLISTITEM/ISACT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ISACT: IS ACTIVATED, 0 ACTIVATED, 1 INACTIVATED"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.INSPECTIONCOORDINATOR/STAFFUPI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFUPI: Staff UPI"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.INSPECTIONCOORDINATOR/STAFFVP" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFVP: STAFF VP"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.INSPECTIONCOORDINATOR/STAFFUNIT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFUNIT: STAFF UNIT"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.INSPECTIONCOORDINATOR/STAFFNAME" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFNAME: Staff Full Name"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.INSPECTIONCOORDINATOR/DUTYSTATION" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="DUTYSTATION: Duty Station"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.INSPECTIONCOORDINATOR/STAFFEMAIL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STAFFEMAIL: STAFF EMAIL"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.INSPECTIONCOORDINATOR/JOBTI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="JOBTI: Job Title"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.INSPECTIONCOORDINATOR/INSID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="INSID: INSPECTION ID"/>
+            </Annotations>
+            <Annotations Target="InspectionPortalHsd.EntityContainer/Mx7Qk2Vp8Ls4Ny9T" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
