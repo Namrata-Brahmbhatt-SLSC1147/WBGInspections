@@ -388,7 +388,7 @@
                     </gt:extension>
 
                     <gt:columns>
-                        <gt:Column width="11rem" sortProperty="inspectionNumber" filterProperty="inspectionNumber">
+                        <gt:Column width="11%" sortProperty="inspectionNumber" filterProperty="inspectionNumber">
                             <Label text="Inspection Id" />
                             <gt:template>
                                 <Link text="{worklist>inspectionNumber}" press=".onRowPress">
@@ -399,42 +399,42 @@
                             </gt:template>
                         </gt:Column>
 
-                        <gt:Column width="14rem" sortProperty="inspector" filterProperty="inspector">
+                        <gt:Column width="14%" sortProperty="inspector" filterProperty="inspector">
                             <Label text="Inspector" />
                             <gt:template>
                                 <Text text="{worklist>inspector}" wrapping="false" />
                             </gt:template>
                         </gt:Column>
 
-                        <gt:Column width="12rem" sortProperty="region" filterProperty="region">
+                        <gt:Column width="12%" sortProperty="region" filterProperty="region">
                             <Label text="Region" />
                             <gt:template>
                                 <Text text="{worklist>region}" wrapping="false" />
                             </gt:template>
                         </gt:Column>
 
-                        <gt:Column width="14rem" sortProperty="country" filterProperty="country">
+                        <gt:Column width="14%" sortProperty="country" filterProperty="country">
                             <Label text="Country" />
                             <gt:template>
                                 <Text text="{worklist>country}" wrapping="false" />
                             </gt:template>
                         </gt:Column>
 
-                        <gt:Column width="14rem" sortProperty="city" filterProperty="city">
+                        <gt:Column width="14%" sortProperty="city" filterProperty="city">
                             <Label text="City" />
                             <gt:template>
                                 <Text text="{worklist>city}" wrapping="false" />
                             </gt:template>
                         </gt:Column>
 
-                        <gt:Column width="14rem" sortProperty="buildingCode" filterProperty="buildingCode">
+                        <gt:Column width="14%" sortProperty="buildingCode" filterProperty="buildingCode">
                             <Label text="Building Code" />
                             <gt:template>
                                 <Text text="{worklist>buildingCode}" wrapping="false" />
                             </gt:template>
                         </gt:Column>
 
-                        <gt:Column width="15rem" sortProperty="buildingOccupancy" filterProperty="buildingOccupancy">
+                        <gt:Column width="15%" sortProperty="buildingOccupancy" filterProperty="buildingOccupancy">
                             <Label text="Building Occupancy" />
                             <gt:template>
                                 <Text text="{worklist>buildingOccupancy}" wrapping="false" />

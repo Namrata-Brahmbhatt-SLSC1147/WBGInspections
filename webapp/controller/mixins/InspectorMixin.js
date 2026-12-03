@@ -1,6 +1,9 @@
 sap.ui.define([
     "sap/m/SelectDialog",
     "sap/m/StandardListItem",
+    "sap/m/CustomListItem",
+    "sap/m/HBox",
+    "sap/m/Text",
     "sap/ui/model/Filter",
     "sap/ui/model/FilterOperator",
     "sap/ui/model/Sorter",
@@ -8,6 +11,9 @@ sap.ui.define([
 ], function (
     SelectDialog,
     StandardListItem,
+    CustomListItem,
+    HBox,
+    Text,
     Filter,
     FilterOperator,
     Sorter,
@@ -52,26 +58,101 @@ sap.ui.define([
                 }
             });
 
-            // 7. HSFP list live search
+            // oODataModel.read("/Zf4Hy8Wr1Nc6Mj3B", {
+            //     success: function (oResponse) {
+            //         var aHsfpList = (oResponse.results || []).map(_mapStaffRecord);
+            //         oInspectionModel.setProperty("/hsfpStaff", aHsfpList);
+
+            //         var vCountryId = oInspectionModel.getProperty("/form/countryId");
+            //         var sCountry = oInspectionModel.getProperty("/form/country");
+
+            //         if (vCountryId || sCountry) {
+            //             this._filterHsfpInspectors(sCountry, vCountryId);
+            //         } else {
+            //             oInspectionModel.setProperty("/filteredHsfpStaff", aHsfpList);
+            //             oInspectionModel.setProperty("/hsfpSuggestions", aHsfpList.slice(0, 30));
+            //         }
+            //     }.bind(this),
+            //     error: function (oError) {
+            //         console.error("Error loading HSFP list (/Zf4Hy8Wr1Nc6Mj3B):", oError);
+            //         MessageBox.error("Unable to load HSFP Inspector list.");
+            //     }
+            // });     // 7. HSFP list live search
+
+        },
+
+        _loadHsfpInspectorsByCountry: function (vCountryId) {
+            var oODataModel = this.getOwnerComponent().getModel();
+            var oInspectionModel = this.getView().getModel("inspection");
+
+            if (!oODataModel || !oInspectionModel) {
+                return;
+            }
+
+            var nCountryId = Number(vCountryId);
+
+            // Invalidate all previous HSFP requests.
+            var iRequestId = (this._iHsfpRequestId || 0) + 1;
+            this._iHsfpRequestId = iRequestId;
+
+            // Clear previous country's inspectors immediately.
+            oInspectionModel.setProperty("/hsfpStaff", []);
+            oInspectionModel.setProperty("/filteredHsfpStaff", []);
+            oInspectionModel.setProperty("/hsfpSuggestions", []);
+
+            if (
+                vCountryId === null ||
+                vCountryId === undefined ||
+                vCountryId === "" ||
+                !Number.isInteger(nCountryId) ||
+                nCountryId <= 0
+            ) {
+                oInspectionModel.setProperty("/hsfpStaff", []);
+                oInspectionModel.setProperty("/filteredHsfpStaff", []);
+                oInspectionModel.setProperty("/hsfpSuggestions", []);
+                return;
+            }
+
+
             oODataModel.read("/Zf4Hy8Wr1Nc6Mj3B", {
+                filters: [
+                    new Filter(
+                        "CCOID",
+                        FilterOperator.EQ,
+                        nCountryId
+                    )
+                ],
+
                 success: function (oResponse) {
-                    var aHsfpList = (oResponse.results || []).map(_mapStaffRecord);
-                    oInspectionModel.setProperty("/hsfpStaff", aHsfpList);
-
-                    var vCountryId = oInspectionModel.getProperty("/form/countryId");
-                    var sCountry = oInspectionModel.getProperty("/form/country");
-
-                    if (vCountryId || sCountry) {
-                        this._filterHsfpInspectors(sCountry, vCountryId);
-                    } else {
-                        oInspectionModel.setProperty("/filteredHsfpStaff", aHsfpList);
-                        oInspectionModel.setProperty("/hsfpSuggestions", aHsfpList.slice(0, 30));
+                    if (iRequestId !== this._iHsfpRequestId) {
+                        return;
                     }
+
+                    var aHsfpList = (
+                        (oResponse && oResponse.results) || []
+                    ).map(_mapStaffRecord);
+
+                    oInspectionModel.setProperty("/hsfpStaff", aHsfpList);
+                    oInspectionModel.setProperty("/filteredHsfpStaff", aHsfpList);
+                    oInspectionModel.setProperty(
+                        "/hsfpSuggestions",
+                        aHsfpList.slice(0, 30)
+                    );
                 }.bind(this),
+
                 error: function (oError) {
-                    console.error("Error loading HSFP list (/Zf4Hy8Wr1Nc6Mj3B):", oError);
+                    if (iRequestId !== this._iHsfpRequestId) {
+                        return;
+                    }
+
+                    console.error("HSFP Inspector API failed:", oError);
+
+                    oInspectionModel.setProperty("/hsfpStaff", []);
+                    oInspectionModel.setProperty("/filteredHsfpStaff", []);
+                    oInspectionModel.setProperty("/hsfpSuggestions", []);
+
                     MessageBox.error("Unable to load HSFP Inspector list.");
-                }
+                }.bind(this)
             });
         },
 
@@ -409,6 +490,7 @@ sap.ui.define([
             }
 
             var sTrimmedUpi = String(sStaffUpi).trim();
+            oModel.setProperty("/ui/inspectorBusy", true);
 
             // Replace "EMPUPI" and "GET" with the exact parameter name and m:HttpMethod from $metadata
             oODataModel.callFunction("/Ak7Pm2Xq9Rv4Ts8W", {
@@ -440,6 +522,7 @@ sap.ui.define([
                         oEmp.STAFFVP || oEmp.vp,
                         oEmp.STAFFUNIT || oEmp.unit
                     );
+                    oModel.setProperty("/ui/inspectorBusy", false);
                 },
                 error: function (oError) {
                     console.error(
@@ -448,6 +531,7 @@ sap.ui.define([
                         oError && oError.responseText ? oError.responseText : oError
                     );
                     fnApplyValues("", "", "");
+                    oModel.setProperty("/ui/inspectorBusy", false);
                 }
             });
         },
@@ -562,7 +646,7 @@ sap.ui.define([
 
         _openStaffDialog: function (sTitle, sModelPath, sRoleType) {
             var oDialog = new SelectDialog({
-                title: "Staff Name / UPI",
+                title: sTitle,
                 searchPlaceholder: "Search",
                 items: {
                     path: sModelPath,
@@ -627,23 +711,27 @@ sap.ui.define([
                 }.bind(this)
             });
 
+            oDialog.addStyleClass("centeredSelectDialogTitle");
+
+
             this.getView().addDependent(oDialog);
             oDialog.open();
         },
 
         onHsdInspectorValueHelp: function () {
-            this._openStaffDialog("Select HSD Inspector", "inspection>/hsdStaff", "HSD_PRIMARY");
+            this._openStaffDialog("HSD Inspector", "inspection>/hsdStaff", "HSD_PRIMARY");
         },
 
         onAdditionalHsdInspectorValueHelp: function () {
-            this._openStaffDialog("Select Additional HSD Inspector", "inspection>/hsdStaff", "HSD_ADDITIONAL");
+            this._openStaffDialog("Additional HSD Inspector", "inspection>/hsdStaff", "HSD_ADDITIONAL");
         },
 
         onHsfpInspectorValueHelp: function () {
-            var oModel = this.getView().getModel("inspection");
-            var aFiltered = oModel.getProperty("/filteredHsfpStaff") || [];
-            var sPath = aFiltered.length > 0 ? "inspection>/filteredHsfpStaff" : "inspection>/hsfpStaff";
-            this._openStaffDialog("Select HSFP Inspector", sPath, "HSFP_PRIMARY");
+            this._openStaffDialog(
+                "HSFP Inspector",
+                "inspection>/filteredHsfpStaff",
+                "HSFP_PRIMARY"
+            );
         }
     };
 });

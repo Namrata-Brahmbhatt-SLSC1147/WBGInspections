@@ -505,9 +505,9 @@ sap.ui.define([
                                     //     oCurrent.dueDate
                                     // ),
                                     /*
- * Display properties used by the header
- * and any read-only display fields.
- */
+                                    * Display properties used by the header
+                                    * and any read-only display fields.
+                                    */
                                     inspectionDate:
                                         this._formatDateOnlyDisplay(
                                             oFresh.INSDT
@@ -604,14 +604,6 @@ sap.ui.define([
                                     // Error is logged inside _loadEmployeeData().
                                 });
 
-                                this._loadEmployeeData(
-                                    sAssignedEmployeeUpi
-                                ).catch(function () {
-                                    /*
-                                    * The function logs its backend error.
-                                    * Inspection drill-down must still remain usable.
-                                    */
-                                });
 
                                 console.log(
                                     "OBJECT AUTHORIZATION CONTEXT",
@@ -644,9 +636,14 @@ sap.ui.define([
                                 );
 
                                 var oAuthInspection = oObjectModel.getData();
-                                this.loadCoordinatorAssignments(oFresh.INSID, function (aCoordinators) {
-                                    this.applyInspectionAuthorization(oObjectModel, oAuthInspection, aCoordinators);
-                                }.bind(this));
+
+                                // Use the actual inspection-specific Coordinator rows
+                                // returned by the expanded Inspection Details API.
+                                this.applyInspectionAuthorization(
+                                    oObjectModel,
+                                    oAuthInspection,
+                                    aCoordinatorRows
+                                );
 
                                 if (!vParamId && oFresh.INSID) {
                                     this._loadSummaryList(String(oFresh.INSID));
@@ -667,6 +664,8 @@ sap.ui.define([
             //     this._loadReviewers();
             // }
         },
+
+
 
         onExportSummaryToExcel: function () {
             var oModel = this.getView().getModel("object");
@@ -740,7 +739,7 @@ sap.ui.define([
             if (!this._oObjectBuildingDialog) {
                 this._oObjectBuildingDialog =
                     new SelectDialog({
-                        title: "Select Building",
+                        title: "Building",
 
                         noDataText:
                             "No buildings found",
@@ -776,46 +775,15 @@ sap.ui.define([
                             templateShareable:
                                 false,
 
-                            template:
-                                new StandardListItem({
-                                    title:
-                                        "{object>code}",
-
-                                    description: {
-                                        parts: [
-                                            {
-                                                path:
-                                                    "object>name"
-                                            },
-                                            {
-                                                path:
-                                                    "object>city"
-                                            },
-                                            {
-                                                path:
-                                                    "object>country"
-                                            }
-                                        ],
-
-                                        formatter: function (
-                                            sName,
-                                            sCity,
-                                            sCountry
-                                        ) {
-                                            return [
-                                                sName,
-                                                sCity,
-                                                sCountry
-                                            ]
-                                                .filter(Boolean)
-                                                .join(" | ");
-                                        }
-                                    },
-
-                                    type: "Active"
-                                })
+                            template: new StandardListItem({
+                                title: "{object>code}",
+                                description: "{object>name}",
+                                info: "{object>city}"
+                            })
                         }
                     });
+
+                this._oObjectBuildingDialog.addStyleClass("centeredSelectDialogTitle");
 
                 this._oObjectBuildingDialog.setModel(
                     oObjectModel,
@@ -915,6 +883,47 @@ sap.ui.define([
             var oObjectModel =
                 this.getView().getModel("object");
 
+            // Check whether the selected building has changed.
+            var bBuildingChanged =
+                String(oObjectModel.getProperty("/buildingId")) !==
+                String(oBuilding.id);
+
+            // Clear the previously selected HSFP inspector when building changes.
+            if (bBuildingChanged) {
+
+                oObjectModel.setProperty("/hsfpInspectorName", "");
+                oObjectModel.setProperty("/hsfpInspectorUpi", "");
+                oObjectModel.setProperty("/hsfpInspectorEmail", "");
+                oObjectModel.setProperty("/hsfpInspectorJobTitle", "");
+
+                // Backend HSFP UPI
+                oObjectModel.setProperty("/sfupi", "");
+
+                // Clear common staff details only for HSFP assignments.
+                if (Number(oObjectModel.getProperty("/assignedTypeCode")) === 0) {
+
+                    oObjectModel.setProperty("/staffEmail", "");
+                    oObjectModel.setProperty("/inspectorJobTitle", "");
+                    oObjectModel.setProperty("/inspectorName", "");
+
+                    oObjectModel.setProperty("/dutyStation", "");
+                    oObjectModel.setProperty("/vp", "");
+                    oObjectModel.setProperty("/unit", "");
+
+                    oObjectModel.setProperty("/employeeData", null);
+
+                    // Invalidate pending employee-data responses.
+                    this._iEmployeeRequestId =
+                        (this._iEmployeeRequestId || 0) + 1;
+                }
+
+                // Invalidate pending HSFP selection requests.
+                this._iObjectHsfpRequestId =
+                    (this._iObjectHsfpRequestId || 0) + 1;
+
+                oObjectModel.setProperty("/objectHsfpInspectors", []);
+            }
+
             oObjectModel.setProperty(
                 "/buildingId",
                 oBuilding.id
@@ -995,6 +1004,333 @@ sap.ui.define([
             if (oBinding) {
                 oBinding.filter([]);
             }
+        },
+
+        onObjectAssignmentTypeChange: function (oEvent) {
+            var oModel = this.getView().getModel("object");
+
+           
+
+if (!oModel.getProperty("/authorization/capabilities/editDetails")) {
+    oEvent.getSource().setSelectedIndex(
+        Number(oModel.getProperty("/assignedTypeCode")) === 1 ? 0 : 1
+    );
+    return;
+}
+
+            var iIndex = oEvent.getParameter("selectedIndex");
+
+            // HSD = 1, HSFP = 0
+            var iType = iIndex === 0 ? 1 : 0;
+
+            oModel.setProperty("/assignedTypeCode", iType);
+
+            oModel.setProperty(
+                "/assignedType",
+                iType === 1 ? "HSD Inspector" : "HSFP Inspector"
+            );
+
+            oModel.setProperty(
+                "/isHsfpAssignment",
+                iType === 0
+            );
+
+            oModel.setProperty(
+                "/hsdInspectorLabel",
+                iType === 0
+                    ? "Additional HSD Inspector"
+                    : "Assigned HSD Inspector"
+            );
+        },
+
+        onObjectHsfpInspectorValueHelp: function () {
+            var oModel = this.getView().getModel("object");
+            var vCountryId = oModel.getProperty("/countryId");
+
+            if (
+                vCountryId === null ||
+                vCountryId === undefined ||
+                vCountryId === "" ||
+                !Number.isInteger(Number(vCountryId)) ||
+                Number(vCountryId) <= 0
+            ) {
+                MessageBox.warning("Please select a valid Building Code first.");
+                return;
+            }
+
+            var iRequestId = (this._iObjectHsfpRequestId || 0) + 1;
+            this._iObjectHsfpRequestId = iRequestId;
+
+            this.getOwnerComponent().getModel().read(
+                "/Zf4Hy8Wr1Nc6Mj3B",
+                {
+                    filters: [
+                        new Filter(
+                            "CCOID",
+                            FilterOperator.EQ,
+                            Number(vCountryId)
+                        )
+                    ],
+
+                    success: function (oResponse) {
+                        if (
+                            iRequestId !== this._iObjectHsfpRequestId ||
+                            String(oModel.getProperty("/countryId")) !==
+                            String(vCountryId)
+                        ) {
+                            return;
+                        }
+
+                        var aInspectors = (oResponse.results || []).map(
+                            function (oItem) {
+                                console.log("HSFP Inspector:", oItem);
+                                return {
+                                    upi: oItem.STAFFUPI || "",
+                                    name: oItem.STAFFNAME || "",
+                                    email: oItem.STAFFEMAIL || "",
+                                    jobTitle: oItem.JOBTI || "",
+                                    dutyStation: oItem.DUTYSTATION || "",
+                                    vp: oItem.STAFFVP || "",
+                                    unit: oItem.STAFFUNIT || ""
+                                };
+                            }
+                        );
+
+                        oModel.setProperty(
+                            "/objectHsfpInspectors",
+                            aInspectors
+                        );
+
+                        var oDialog = new SelectDialog({
+                            title: "HSFP Inspector",
+
+                            items: {
+                                path: "object>/objectHsfpInspectors",
+                                template: new StandardListItem({
+                                    title: "{object>name}",
+                                    info: "{object>upi}"
+                                })
+                            },
+
+                            confirm: function (oEvent) {
+                                var oItem = oEvent.getParameter("selectedItem");
+
+                                if (!oItem) {
+                                    return;
+                                }
+
+                                if (
+                                    String(oModel.getProperty("/countryId")) !==
+                                    String(vCountryId)
+                                ) {
+                                    return;
+                                }
+
+                                var oInspector = oItem
+                                    .getBindingContext("object")
+                                    .getObject();
+
+                                oModel.setProperty(
+                                    "/hsfpInspectorName",
+                                    oInspector.name
+                                );
+
+                                oModel.setProperty(
+                                    "/hsfpInspectorUpi",
+                                    oInspector.upi
+                                );
+
+                                oModel.setProperty(
+                                    "/sfupi",
+                                    oInspector.upi
+                                );
+
+                                oModel.setProperty(
+                                    "/hsfpInspectorEmail",
+                                    oInspector.email
+                                );
+
+                                oModel.setProperty(
+                                    "/hsfpInspectorJobTitle",
+                                    oInspector.jobTitle
+                                );
+
+                                // Fetch complete employee details for selected HSFP Inspector.
+                                this._loadEmployeeData(oInspector.upi).catch(function (oError) {
+                                    console.error(
+                                        "Unable to load HSFP employee details:",
+                                        oError
+                                    );
+                                });
+
+                                oModel.setProperty(
+                                    "/staffEmail",
+                                    oInspector.email
+                                );
+
+                                oModel.setProperty(
+                                    "/inspectorJobTitle",
+                                    oInspector.jobTitle
+                                );
+
+                            }.bind(this)
+                        });
+                        oDialog.addStyleClass("centeredSelectDialogTitle");
+
+                        this.getView().addDependent(oDialog);
+
+                        oDialog.attachConfirm(function () {
+                            oDialog.destroy();
+                        });
+
+                        oDialog.attachCancel(function () {
+                            oDialog.destroy();
+                        });
+
+                        oDialog.open();
+
+                    }.bind(this),
+
+                    error: function (oError) {
+                        if (iRequestId !== this._iObjectHsfpRequestId) {
+                            return;
+                        }
+
+                        console.error("HSFP Inspector API failed:", oError);
+                        MessageBox.error("Unable to load HSFP Inspectors.");
+                    }.bind(this)
+                }
+            );
+        },
+
+        onObjectHsdInspectorValueHelp: function () {
+            var oModel = this.getView().getModel("object");
+
+            this.getOwnerComponent().getModel().read(
+                "/Ad7Qm2Xv8Lp5Ks9T",
+                {
+                    success: function (oResponse) {
+                        var aInspectors = (oResponse.results || []).map(
+                            function (oItem) {
+                                return {
+                                    upi: oItem.STAFFUPI || "",
+                                    name: oItem.STAFFNAME || "",
+                                    email: oItem.STAFFEMAIL || "",
+                                    jobTitle: oItem.JOBTI || "",
+                                    dutyStation: oItem.DUTYSTATION || "",
+                                    vp: oItem.STAFFVP || "",
+                                    unit: oItem.STAFFUNIT || ""
+                                };
+                            }
+                        );
+
+                        oModel.setProperty(
+                            "/objectHsdInspectors",
+                            aInspectors
+                        );
+
+                        var oDialog = new SelectDialog({
+                            title: "HSD Inspector",
+
+                            searchPlaceholder: "Search",
+
+                            items: {
+                                path: "object>/objectHsdInspectors",
+                                template: new StandardListItem({
+                                    title: "{object>name}",
+                                    info: "{object>upi}"
+                                })
+                            },
+
+                            confirm: function (oEvent) {
+                                var oItem = oEvent.getParameter("selectedItem");
+
+                                if (!oItem) {
+                                    return;
+                                }
+
+                                var oInspector = oItem
+                                    .getBindingContext("object")
+                                    .getObject();
+
+                                // HSD Inspector
+                                oModel.setProperty(
+                                    "/hsdInspectorName",
+                                    oInspector.name
+                                );
+
+                                oModel.setProperty(
+                                    "/hsdInspectorUpi",
+                                    oInspector.upi
+                                );
+
+                                // Backend SDUPI
+                                oModel.setProperty(
+                                    "/sdupi",
+                                    oInspector.upi
+                                );
+
+                                // Only update common staff details for primary HSD assignment.
+                                // Additional HSD must not overwrite the primary HSFP details.
+                                if (Number(oModel.getProperty("/assignedTypeCode")) === 1) {
+
+                                    // Staff details
+                                    oModel.setProperty(
+                                        "/staffEmail",
+                                        oInspector.email
+                                    );
+
+                                    oModel.setProperty(
+                                        "/inspectorJobTitle",
+                                        oInspector.jobTitle
+                                    );
+                                    this._loadEmployeeData(oInspector.upi).catch(function (oError) {
+                                        console.error(
+                                            "Unable to load HSD employee details:",
+                                            oError
+                                        );
+                                    });
+                                }
+
+                                // HSD-specific details
+                                oModel.setProperty(
+                                    "/hsdInspectorEmail",
+                                    oInspector.email
+                                );
+
+                                oModel.setProperty(
+                                    "/hsdInspectorJobTitle",
+                                    oInspector.jobTitle
+                                );
+                            }.bind(this)
+                        });
+                        oDialog.addStyleClass("centeredSelectDialogTitle");
+
+                        this.getView().addDependent(oDialog);
+
+                        oDialog.attachConfirm(function () {
+                            oDialog.destroy();
+                        });
+
+                        oDialog.attachCancel(function () {
+                            oDialog.destroy();
+                        });
+                        oDialog.open();
+
+                    }.bind(this),
+
+                    error: function (oError) {
+                        console.error(
+                            "HSD Inspector API failed:",
+                            oError
+                        );
+
+                        MessageBox.error(
+                            "Unable to load HSD Inspectors."
+                        );
+                    }
+                }
+            );
         },
 
         _loadObjectMasterDropdowns: function () {
@@ -1735,6 +2071,11 @@ sap.ui.define([
                 sEmployeeUpi || ""
             ).trim();
 
+            var iEmployeeRequestId =
+                (this._iEmployeeRequestId || 0) + 1;
+
+            this._iEmployeeRequestId = iEmployeeRequestId;
+
             if (!oObjectModel || !oODataModel) {
                 return Promise.reject(
                     new Error(
@@ -1769,6 +2110,7 @@ sap.ui.define([
                 "/employeeDataLoading",
                 true
             );
+            var that = this;
 
             return new Promise(function (
                 resolve,
@@ -1788,6 +2130,10 @@ sap.ui.define([
                         },
 
                         success: function (oData) {
+                            if (iEmployeeRequestId !== that._iEmployeeRequestId) {
+                                resolve(null);
+                                return;
+                            }
                             var vEmployeeResult = oData;
 
                             /*
@@ -1969,6 +2315,10 @@ sap.ui.define([
                         },
 
                         error: function (oError) {
+                            if (iEmployeeRequestId !== that._iEmployeeRequestId) {
+                                resolve(null);
+                                return;
+                            }
                             oObjectModel.setProperty(
                                 "/employeeDataLoading",
                                 false
@@ -2196,9 +2546,8 @@ sap.ui.define([
                             var sDate = this._formatSummaryDate(oRow.CRTDT);
                             var sTime = this._formatObjectTime(oRow.CRTTM);
                             return Object.assign({}, oRow, {
-                                updatedOnDisplay: [sDate, sTime]
-                                    .filter(Boolean)
-                                    .join(" ")
+                                updatedOnDisplay: sDate
+
                             });
                         }.bind(this));
 
@@ -3148,9 +3497,11 @@ sap.ui.define([
         _buildInspectionDetailsUpdatePayload: function () {
             var oModel =
                 this.getView().getModel("object");
-
             var oData =
                 oModel.getData() || {};
+
+            var oOriginal =
+                this._oOriginalInspectionDetails || {};
 
             var nInspectionId =
                 Number(
@@ -3168,121 +3519,216 @@ sap.ui.define([
                 );
             }
 
-
             var oTimestamp =
                 this._getActionTimestamp();
 
+            /*
+             * Compare values safely.
+             * This avoids false changes caused by
+             * number/string differences such as 6 vs "6".
+             */
+            var fnChanged = function (vCurrent, vOriginal) {
+                var fnNormalize = function (vValue) {
+                    if (
+                        vValue === null ||
+                        vValue === undefined
+                    ) {
+                        return "";
+                    }
+
+                    return String(vValue).trim();
+                };
+
+                return (
+                    fnNormalize(vCurrent) !==
+                    fnNormalize(vOriginal)
+                );
+            };
+
+            var aUpdatedSections = [];
+
+            /*
+             * Inspection Information
+             */
+            if (
+                fnChanged(
+                    oData.facilitySubTypeCode,
+                    oOriginal.facilitySubTypeCode
+                ) ||
+                fnChanged(
+                    oData.inspectionDateIso,
+                    oOriginal.inspectionDateIso
+                ) ||
+                fnChanged(
+                    oData.dueDateIso,
+                    oOriginal.dueDateIso
+                ) ||
+                fnChanged(
+                    oData.missionCode,
+                    oOriginal.missionCode
+                ) ||
+                fnChanged(
+                    oData.comments,
+                    oOriginal.comments
+                ) ||
+                fnChanged(
+                    oData.objectives,
+                    oOriginal.objectives
+                )
+            ) {
+                aUpdatedSections.push(
+                    "Inspection Information"
+                );
+            }
+
+            /*
+             * Building Information
+             *
+             * Building Code selection populates the other
+             * building fields, so include all values belonging
+             * to this panel in the comparison.
+             */
+            if (
+                fnChanged(
+                    oData.buildingId,
+                    oOriginal.buildingId
+                ) ||
+                fnChanged(
+                    oData.buildingCode,
+                    oOriginal.buildingCode
+                ) ||
+                fnChanged(
+                    oData.regionId,
+                    oOriginal.regionId
+                ) ||
+                fnChanged(
+                    oData.countryId,
+                    oOriginal.countryId
+                ) ||
+                fnChanged(
+                    oData.city,
+                    oOriginal.city
+                ) ||
+                fnChanged(
+                    oData.buildingOccupancy,
+                    oOriginal.buildingOccupancy
+                ) ||
+                fnChanged(
+                    oData.area,
+                    oOriginal.area
+                ) ||
+                fnChanged(
+                    oData.floor,
+                    oOriginal.floor
+                )
+            ) {
+                aUpdatedSections.push(
+                    "Building Information"
+                );
+            }
+
+            /*
+             * Inspector Assignment
+             */
+            if (
+                fnChanged(
+                    oData.assignedTypeCode,
+                    oOriginal.assignedTypeCode
+                ) ||
+                fnChanged(
+                    oData.hsdInspectorUpi || oData.sdupi,
+                    oOriginal.hsdInspectorUpi ||
+                    oOriginal.sdupi
+                ) ||
+                fnChanged(
+                    oData.hsfpInspectorUpi || oData.sfupi,
+                    oOriginal.hsfpInspectorUpi ||
+                    oOriginal.sfupi
+                )
+            ) {
+                aUpdatedSections.push(
+                    "Inspector Assignment"
+                );
+            }
+
             return {
                 InspectionDetails: {
-                    INSID:
-                        nInspectionId,
-
-                    INSTY:
-                        Number(
-                            oData.inspectionTypeCode
-                        ),
-
-                    FASTY:
-                        Number(
-                            oData.facilitySubTypeCode
-                        ),
-
-                    BULID:
-                        Number(oData.buildingId),
-
-                    REGID:
-                        Number(oData.regionId),
-
-                    BULCD:
-                        String(
-                            oData.buildingCode || ""
-                        ),
-
-                    BLCTY:
-                        String(oData.city || ""),
-
-                    CCOID:
-                        Number(oData.countryId),
-
-                    BLOCU:
-                        Number(
-                            oData.buildingOccupancy
-                        ),
-
-                    BLGRS:
-                        Number(oData.area),
-
-                    BLFLR:
-                        Number(oData.floor),
-
+                    INSID: nInspectionId,
+                    INSTY: Number(
+                        oData.inspectionTypeCode
+                    ),
+                    FASTY: Number(
+                        oData.facilitySubTypeCode
+                    ),
+                    BULID: Number(
+                        oData.buildingId
+                    ),
+                    REGID: Number(
+                        oData.regionId
+                    ),
+                    BULCD: String(
+                        oData.buildingCode || ""
+                    ),
+                    BLCTY: String(
+                        oData.city || ""
+                    ),
+                    CCOID: Number(
+                        oData.countryId
+                    ),
+                    BLOCU: Number(
+                        oData.buildingOccupancy
+                    ),
+                    BLGRS: Number(
+                        oData.area
+                    ),
+                    BLFLR: Number(
+                        oData.floor
+                    ),
                     CCRDT:
                         this._formatObjectDateIso(
                             oData.createdDate
                         ),
-
-                    CCRTM:
-                        String(
-                            oData.createdTime || ""
-                        ),
-
-                    CCRBY:
-                        String(
-                            oData.createdBy || ""
-                        ),
-
-                    MCODE:
-                        String(
-                            oData.missionCode || ""
-                        ),
-
-                    ASNTY:
-                        Number(
-                            oData.assignedTypeCode
-                        ),
-
-                    SDUPI:
-                        String(
-                            oData.hsdInspectorUpi ||
-                            oData.sdupi ||
-                            ""
-                        ),
-
+                    CCRTM: String(
+                        oData.createdTime || ""
+                    ),
+                    CCRBY: String(
+                        oData.createdBy || ""
+                    ),
+                    MCODE: String(
+                        oData.missionCode || ""
+                    ),
+                    ASNTY: Number(
+                        oData.assignedTypeCode
+                    ),
+                    SDUPI: String(
+                        oData.hsdInspectorUpi ||
+                        oData.sdupi ||
+                        ""
+                    ),
                     SFUPI:
                         oData.hsfpInspectorUpi ||
                         oData.sfupi ||
                         null,
-
-                    DUEDT:
-                        String(
-                            oData.dueDateIso || ""
-                        ),
-
-                    INSDT:
-                        String(
-                            oData.inspectionDateIso || ""
-                        ),
-
-                    INCOM:
-                        String(
-                            oData.comments || ""
-                        ),
-
-                    INOBJ:
-                        String(
-                            oData.objectives || ""
-                        ),
-
-                    SUBDT:
-                        oTimestamp.SUBDT,
-
-                    SUBTI:
-                        oTimestamp.SUBTI,
-
-                    TIMZO:
-                        oTimestamp.TIMZO,
-
+                    DUEDT: String(
+                        oData.dueDateIso || ""
+                    ),
+                    INSDT: String(
+                        oData.inspectionDateIso || ""
+                    ),
+                    INCOM: String(
+                        oData.comments || ""
+                    ),
+                    INOBJ: String(
+                        oData.objectives || ""
+                    ),
+                    SUBDT: oTimestamp.SUBDT,
+                    SUBTI: oTimestamp.SUBTI,
+                    TIMZO: oTimestamp.TIMZO,
                     ISAVE: true
-                }
+                },
+
+                UpdatedSections:
+                    aUpdatedSections.join(", ")
             };
         },
 
@@ -3470,6 +3916,18 @@ sap.ui.define([
         onOpenReviewerValueHelp: function () {
             var oObjectModel =
                 this.getView().getModel("object");
+            console.log("COORDINATOR REVIEWER DEBUG", {
+                authorization:
+                    oObjectModel.getProperty("/authorization"),
+                existingReviewer:
+                    oObjectModel.getProperty("/reviewer"),
+                selectedReviewerUpi:
+                    oObjectModel.getProperty("/selectedReviewerUpi"),
+                status:
+                    oObjectModel.getProperty("/status"),
+                statusCode:
+                    oObjectModel.getProperty("/statusCode")
+            });
 
             var bCanAssignReviewer = Boolean(
                 oObjectModel.getProperty(
@@ -3488,7 +3946,7 @@ sap.ui.define([
             if (!this._oReviewerDialog) {
                 this._oReviewerDialog =
                     new SelectDialog({
-                        title: "Select Reviewer",
+                        title: "Reviewer",
 
                         noDataText:
                             "No Reviewers found",
@@ -3522,47 +3980,16 @@ sap.ui.define([
 
                             templateShareable: false,
 
-                            template:
-                                new StandardListItem({
-                                    title: "{object>name}",
-
-                                    description: {
-                                        parts: [
-                                            {
-                                                path: "object>upi"
-                                            },
-                                            {
-                                                path: "object>email"
-                                            }
-                                        ],
-
-                                        formatter: function (
-                                            sUpi,
-                                            sEmail
-                                        ) {
-                                            var aDetails = [];
-
-                                            if (sUpi) {
-                                                aDetails.push(sUpi);
-                                            }
-
-                                            if (sEmail) {
-                                                aDetails.push(sEmail);
-                                            }
-
-                                            return aDetails.join(
-                                                " | "
-                                            );
-                                        }
-                                    },
-
-                                    info:
-                                        "{object>jobTitle}",
-
-                                    type: "Active"
-                                })
+                            template: new StandardListItem({
+                                title: "{object>name}",
+                                info: "{object>upi}",
+                                infoState: "None",
+                                type: "Active"
+                            })
                         }
                     });
+
+                this._oReviewerDialog.addStyleClass("centeredSelectDialogTitle");
 
                 this._oReviewerDialog.setModel(
                     oObjectModel,
@@ -3701,6 +4128,7 @@ sap.ui.define([
             );
 
             this._clearReviewerDialogFilter();
+            this.onAssignReviewer();
         },
 
         _clearReviewerDialogFilter: function () {
@@ -4158,9 +4586,15 @@ sap.ui.define([
                             sInspectionId
                         );
 
+                        this._loadInspectionChangeHistory(
+                            sInspectionId
+                        );
+
                         this._reloadInspectionAuthorization(
                             sInspectionId
                         );
+
+
                     }.bind(this),
 
                     error: function (oError) {
@@ -4592,28 +5026,28 @@ sap.ui.define([
                 "/P8nK4xVm2Qr7Ls9T",
                 oRequestBody,
                 {
-            // var oCommonModel =
-            //     this.getOwnerComponent().getModel(
-            //         "oCommonServiceModel"
-            //     );
+                    // var oCommonModel =
+                    //     this.getOwnerComponent().getModel(
+                    //         "oCommonServiceModel"
+                    //     );
 
-            // if (!oCommonModel) {
-            //     oObjectModel.setProperty(
-            //         "/busy",
-            //         false
-            //     );
+                    // if (!oCommonModel) {
+                    //     oObjectModel.setProperty(
+                    //         "/busy",
+                    //         false
+                    //     );
 
-            //     MessageBox.error(
-            //         "Common inspection service is unavailable."
-            //     );
+                    //     MessageBox.error(
+                    //         "Common inspection service is unavailable."
+                    //     );
 
-            //     return;
-            // }
+                    //     return;
+                    // }
 
-            // oCommonModel.create(
-                // "/P8nK4xVm2Qr7Ls9T",
-                // oRequestBody,
-                // {
+                    // oCommonModel.create(
+                    // "/P8nK4xVm2Qr7Ls9T",
+                    // oRequestBody,
+                    // {
                     success: function (oData) {
                         oObjectModel.setProperty(
                             "/busy",
@@ -4651,10 +5085,13 @@ sap.ui.define([
                             String(nInspectionId)
                         );
 
-                        this
-                            ._reloadInspectionAuthorization(
-                                String(nInspectionId)
-                            );
+                        this._loadInspectionChangeHistory(
+                            String(nInspectionId)
+                        );
+
+                        this._reloadInspectionAuthorization(
+                            String(nInspectionId)
+                        );
 
                         MessageBox.success(
                             oResult.Message ||
@@ -4694,58 +5131,58 @@ sap.ui.define([
             );
         },
 
-_getAdminServiceModel: function () {
-    var oComponent =
-        this.getOwnerComponent();
+        _getAdminServiceModel: function () {
+            var oComponent =
+                this.getOwnerComponent();
 
-    var oAdminModel =
-        oComponent.getModel(
-            "oAdminInspectionServiceModel"
-        );
+            var oAdminModel =
+                oComponent.getModel(
+                    "oAdminInspectionServiceModel"
+                );
 
-    if (oAdminModel) {
-        return oAdminModel;
-    }
-
-    var sAdminServiceUrl =
-        "/odata/v2/" +
-        "insadmx4v8n1c5t3w6z0j4y8p2h7sda/";
-
-    if (
-        !window.location.host.includes(
-            "applicationstudio"
-        )
-    ) {
-        sAdminServiceUrl =
-            jQuery.sap.getModulePath(
-                "sls/wbg/ins/slsinswbginsptlall"
-            ) +
-            sAdminServiceUrl;
-    }
-
-    oAdminModel =
-        new ODataModel(
-            sAdminServiceUrl,
-            {
-                useBatch: false,
-                defaultBindingMode: "TwoWay"
+            if (oAdminModel) {
+                return oAdminModel;
             }
-        );
 
-    oComponent.setModel(
-        oAdminModel,
-        "oAdminInspectionServiceModel"
-    );
+            var sAdminServiceUrl =
+                "/odata/v2/" +
+                "insadmx4v8n1c5t3w6z0j4y8p2h7sda/";
 
-    console.log(
-        "ADMIN INSPECTION SERVICE INITIALIZED",
-        {
-            serviceUrl: sAdminServiceUrl
-        }
-    );
+            if (
+                !window.location.host.includes(
+                    "applicationstudio"
+                )
+            ) {
+                sAdminServiceUrl =
+                    jQuery.sap.getModulePath(
+                        "sls/wbg/ins/slsinswbginsptlall"
+                    ) +
+                    sAdminServiceUrl;
+            }
 
-    return oAdminModel;
-},
+            oAdminModel =
+                new ODataModel(
+                    sAdminServiceUrl,
+                    {
+                        useBatch: false,
+                        defaultBindingMode: "TwoWay"
+                    }
+                );
+
+            oComponent.setModel(
+                oAdminModel,
+                "oAdminInspectionServiceModel"
+            );
+
+            console.log(
+                "ADMIN INSPECTION SERVICE INITIALIZED",
+                {
+                    serviceUrl: sAdminServiceUrl
+                }
+            );
+
+            return oAdminModel;
+        },
 
         _openChangeReviewerSelectionDialog: function () {
             var oObjectModel =
@@ -4754,7 +5191,7 @@ _getAdminServiceModel: function () {
             if (!this._oChangeReviewerSelectionDialog) {
                 this._oChangeReviewerSelectionDialog =
                     new SelectDialog({
-                        title: "Select New Reviewer",
+                        title: "New Reviewer",
 
                         noDataText:
                             "No Reviewers found",
@@ -4832,6 +5269,8 @@ _getAdminServiceModel: function () {
                         }
                     });
 
+                this._oChangeReviewerSelectionDialog.addStyleClass("centeredSelectDialogTitle");
+
                 this._oChangeReviewerSelectionDialog
                     .setModel(
                         oObjectModel,
@@ -4844,6 +5283,38 @@ _getAdminServiceModel: function () {
             }
 
             this._oChangeReviewerSelectionDialog.open();
+        },
+
+        onReviewerAction: function () {
+            var oObjectModel = this.getView().getModel("object");
+
+            var bCanChangeReviewer = Boolean(
+                oObjectModel.getProperty(
+                    "/authorization/capabilities/changeReviewer"
+                )
+            );
+
+            var bCanAssignReviewer = Boolean(
+                oObjectModel.getProperty(
+                    "/authorization/capabilities/assignReviewer"
+                )
+            );
+
+            // Admin - Under Review
+            if (bCanChangeReviewer) {
+                this.onOpenChangeReviewer();
+                return;
+            }
+
+            // Coordinator - Assign Reviewer
+            if (bCanAssignReviewer) {
+                this.onOpenReviewerValueHelp();
+                return;
+            }
+
+            MessageBox.error(
+                "You are not authorized to assign or reassign the Reviewer."
+            );
         },
 
         onOpenChangeReviewer: function () {
@@ -5973,6 +6444,18 @@ _getAdminServiceModel: function () {
                             )
                         );
 
+                        // this._loadSummaryList(
+                        //     sUpdatedInspectionId
+                        // );
+
+                        this._loadInspectionChangeHistory(
+                            String(
+                                oObjectModel.getProperty(
+                                    "/inspectionId"
+                                )
+                            )
+                        );
+
                         MessageBox.success(
                             oResult.Message ||
                             "Inspection details updated successfully."
@@ -6070,28 +6553,65 @@ _getAdminServiceModel: function () {
         _reloadInspectionAuthorization: function (sInspectionId) {
             var oModel = this.getView().getModel("object");
             var oODataModel = this.getOwnerComponent().getModel();
+
             if (!oModel || !oODataModel || !sInspectionId) {
                 return;
             }
 
-            oODataModel.read("/Cp7Rt3Nk8Xv2Ls5F(" + sInspectionId + ")", {
-                success: function (oFresh) {
-                    if (!oFresh) {
-                        return;
+            oODataModel.read(
+                "/Cp7Rt3Nk8Xv2Ls5F(" + sInspectionId + ")",
+                {
+                    urlParameters: {
+                        "$expand": "Zd8Kq3Mv7Xp2Ls9R"
+                    },
+
+                    success: function (oFresh) {
+                        if (!oFresh) {
+                            return;
+                        }
+
+                        oModel.setProperty(
+                            "/status",
+                            oFresh.INS_STATUS ||
+                            oModel.getProperty("/status")
+                        );
+
+                        oModel.setProperty(
+                            "/statusCode",
+                            oFresh.STATS
+                        );
+
+                        oModel.setProperty(
+                            "/reviewer",
+                            oFresh.REVID ||
+                            oModel.getProperty("/reviewer") ||
+                            ""
+                        );
+
+                        var aCoordinatorRows =
+                            oFresh.Zd8Kq3Mv7Xp2Ls9R &&
+                                Array.isArray(
+                                    oFresh.Zd8Kq3Mv7Xp2Ls9R.results
+                                )
+                                ? oFresh.Zd8Kq3Mv7Xp2Ls9R.results
+                                : [];
+
+                        this.applyInspectionAuthorization(
+                            oModel,
+                            oModel.getData(),
+                            aCoordinatorRows
+                        );
+
+                    }.bind(this),
+
+                    error: function (oError) {
+                        console.error(
+                            "Failed to reload inspection authorization:",
+                            oError
+                        );
                     }
-
-                    oModel.setProperty("/status", oFresh.INS_STATUS || oModel.getProperty("/status"));
-                    oModel.setProperty("/statusCode", oFresh.STATS);
-                    oModel.setProperty("/reviewer", oFresh.REVID || oModel.getProperty("/reviewer") || "");
-
-                    this.loadCoordinatorAssignments(oFresh.INSID, function (aCoordinators) {
-                        this.applyInspectionAuthorization(oModel, oModel.getData(), aCoordinators);
-                    }.bind(this));
-                }.bind(this),
-                error: function (oError) {
-                    console.error("Failed to reload inspection authorization:", oError);
                 }
-            });
+            );
         },
     }));
 });

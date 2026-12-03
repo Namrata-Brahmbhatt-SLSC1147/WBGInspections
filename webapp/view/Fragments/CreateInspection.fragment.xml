@@ -4,12 +4,16 @@
     xmlns:f="sap.ui.layout.form"
     xmlns:core="sap.ui.core"
     xmlns:upload="sap.m.upload"
-    xmlns:u="sap.ui.unified">
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes">
 
     <Dialog
         id="createInspectionDialog"
         title="{i18n>BTN_CreateNewInspection}"
         titleAlignment="Center"
+        busy="{inspection>/ui/busy}"
+        busyIndicatorDelay="0"
         contentWidth="85%"
         contentHeight="90%"
         resizable="false"
@@ -21,7 +25,7 @@
             <!-- 1. INSPECTION INFORMATION (2 column groups via <core:Title/>) -->
             <Panel
                 id="inspectionDetailsPanel"
-                expandable="false"
+                expandable="true"
                 expanded="true"
                 headerText="Inspection Information"
                 width="auto"
@@ -175,7 +179,7 @@
             <Panel
                 id="buildingDetailsPanel"
                 class="sapUiTinyMarginTop"
-                expandable="false"
+                expandable="true"
                 expanded="true"
                 headerText="Building Information"
                 width="auto"
@@ -242,45 +246,14 @@
             <Panel
                 id="inspectorInfoPanel"
                 class="sapUiTinyMarginTop"
-                expandable="false"
+                expandable="true"
                 expanded="true"
                 headerText="Inspector Assignment"
                 width="auto"
                 backgroundDesign="Solid">
                 <content>
                     <VBox>
-                        <!-- <HBox
-                            width="100%"
-                            justifyContent="Center"
-                            alignItems="Start"
-                            wrap="Wrap"
-                            class="sapUiNoMarginBottom">
 
-                            <Label
-                                text="Assign To"
-                                design="Bold"
-                                required="true"
-                                labelFor="assignToGroup"
-                                class="sapUiTinyMarginEnd" />
-
-                            <RadioButtonGroup
-                                id="assignToGroup"
-                                columns="2"
-                                width="auto"
-                                selectedIndex="{inspection>/form/assignToIndex}"
-                                select=".onAssignToChange"
-                                valueState="{inspection>/validation/assignmentTypeState}">
-
-                                <buttons>
-                                    <RadioButton
-                                        text="HSD Inspector"
-                                        class="sapUiSmallMarginEnd" />
-
-                                    <RadioButton
-                                        text="HSFP Inspector" />
-                                </buttons>
-                            </RadioButtonGroup>
-                        </HBox> -->
 
                         <f:SimpleForm
                             editable="true"
@@ -299,7 +272,7 @@
                             columnsM="2"
                             singleContainerFullSize="false">
                             <f:content>
-                                <!-- <core:Title/> -->
+                                <core:Title/>
 
 
                                     <Label
@@ -307,12 +280,14 @@
                                         design="Bold"
                                         required="true"
                                         labelFor="assignToGroup"
-                                        wrapping="true" />
+                                        wrapping="true"
+                                        />
 
                                     <RadioButtonGroup
                                         id="assignToGroup"
                                         columns="2"
                                         width="100%"
+                                        enabled="{= !!${inspection>/form/buildingId} }"
                                         selectedIndex="{inspection>/form/assignToIndex}"
                                         select=".onAssignToChange"
                                         valueState="{inspection>/validation/assignmentTypeState}">
@@ -336,6 +311,8 @@
                                     id="assignedHsdInspectorInput"
                                     value="{inspection>/form/assignedHsdInspector}"
                                     showValueHelp="true"
+                                    busy="{inspection>/ui/inspectorBusy}"
+                                    busyIndicatorDelay="0"
                                     valueHelpOnly="true"
                                     valueHelpRequest=".onHsdInspectorValueHelp"
                                     valueState="{inspection>/validation/assignedHsdState}"
@@ -347,6 +324,8 @@
                                     id="assignedHsfpInspectorInput"
                                     value="{inspection>/form/assignedHsfpInspector}"
                                     showValueHelp="true"
+                                    busy="{inspection>/ui/inspectorBusy}"
+                                    busyIndicatorDelay="0"
                                     valueHelpOnly="true"
                                     valueHelpRequest=".onHsfpInspectorValueHelp"
                                     valueState="{inspection>/validation/assignedHsfpState}"
@@ -455,16 +434,9 @@
                                     (${inspection>/form/assignTo} === 'HSFP' &amp;&amp; !!${inspection>/form/assignedHsfpInspector})
                                 }"/>
 
-                                <!-- <core:Title/> -->
-                                <Label
-                                    text="Assigned Reviewer"
-                                    design="Bold"
-                                    wrapping="true" />
-
-                                <Input
-                                    value=""
-                                    editable="false"
-                                    width="100%" />
+                                <core:Title/>
+                                <Label text="" />
+                                <Text text="" />
 
                                 <Label
                                     text="Additional HSD Inspector"
@@ -492,7 +464,7 @@
             <Panel
                 id="inspectionAttachmentsPanel"
                 class="sapUiTinyMarginTop"
-                expandable="false"
+                expandable="true"
                 expanded="true"
                 width="auto"
                 backgroundDesign="Solid">
@@ -503,6 +475,7 @@
                         <ToolbarSpacer />
 
                         <Button
+                            id="addCreateAttachmentRowButton"
                             text="Add Document"
                             icon="sap-icon://add"
                             type="Emphasized"
@@ -511,88 +484,67 @@
                 </headerToolbar>
 
                 <content>
-
-                    <Table
+                    <t:Table
                         id="createInspectionAttachmentsTable"
+                        class="createInspectionAttachmentTable"
                         width="100%"
-                        fixedLayout="true"
-                        growing="true"
-                        growingThreshold="5"
-                        items="{inspection>/attachments}"
-                        noDataText="{i18n>Nofilesfound}">
+                        rows="{inspection>/attachments}"
+                        selectionMode="None"
+                        enableColumnReordering="false"
+                        enableSelectAll="false"
+                        columnHeaderVisible="true"
+                        alternateRowColors="false"
+                        enableBusyIndicator="true"
+                        showNoData="true"
+                        noData="No Data">
 
-                        <columns>
+                        <t:rowMode>
+                            <rowmodes:Fixed
+                                id="createInspectionAttachmentRowMode"
+                                rowContentHeight = "72"
+                                rowCount="{
+                                    path: 'inspection>/attachments',
+                                    formatter: '.getCreateAttachmentRowCount'
+                                }" />
+                        </t:rowMode>
 
-                            <Column
-                                width="15%"
-                                demandPopin="true"
-                                minScreenWidth="Tablet">
-                                <Text text="Document Title" />
-                            </Column>
+                        <t:columns>
 
-                            <Column
-                                width="13%"
-                                demandPopin="true"
-                                minScreenWidth="Tablet">
-                                <Text text="Document Type" />
-                            </Column>
+                            <!-- Existing column 1: Document Title -->
+                            <t:Column
+                                width="17%"
+                                resizable="false">
 
-                            <Column
-                                width="13%"
-                                demandPopin="true"
-                                minScreenWidth="Tablet">
-                                <Text text="Updated On" />
-                            </Column>
+                                <Label
+                                    text="Document Title"
+                                    design="Bold"
+                                    required="true" />
 
-                            <Column
-                                width="13%"
-                                demandPopin="true"
-                                minScreenWidth="Tablet">
-                                <Text text="Updated By" />
-                            </Column>
-
-                            <Column
-                                width="16%"
-                                demandPopin="true"
-                                minScreenWidth="Desktop">
-                                <Text text="Notes" />
-                            </Column>
-
-                            <Column
-                                width="22%"
-                                demandPopin="true"
-                                minScreenWidth="Tablet">
-                                <Text text="Uploaded Attachment" />
-                            </Column>
-
-                            <Column
-                                width="8%"
-                                hAlign="Center">
-                                <Text text="Delete" />
-                            </Column>
-
-                        </columns>
-
-                        <items>
-
-                            <ColumnListItem vAlign="Middle">
-
-                                <cells>
-
+                                <t:template>
                                     <Input
                                         value="{inspection>documentTitle}"
-                                        placeholder="Enter document title"
+                                        width="100%"
+                                        placeholder="Max character limit is 300"
                                         maxLength="300"
-                                        valueState="{inspection>documentTitleState}"
-                                        valueStateText="Document Title is required."
-                                        liveChange=".onInlineAttachmentFieldChange" />
+                                        liveChange=".onCreateAttachmentTitleLiveChange" />
+                                </t:template>
+                            </t:Column>
 
+                            <!-- Existing column 2: Document Type -->
+                            <t:Column
+                                width="17%"
+                                resizable="false">
+
+                                <Label
+                                    text="Document Type"
+                                    design="Bold"
+                                    required="true" />
+
+                                <t:template>
                                     <Select
                                         width="100%"
                                         forceSelection="false"
                                         selectedKey="{inspection>documentTypeId}"
-                                        valueState="{inspection>documentTypeState}"
-                                        valueStateText="Document Type is required."
                                         change=".onInlineAttachmentTypeChange"
                                         items="{
                                             path: 'inspection>/masterDropdowns/DOCUMENT_TYPE',
@@ -602,77 +554,124 @@
                                         <core:Item
                                             key="{inspection>key}"
                                             text="{inspection>text}" />
-
                                     </Select>
+                                </t:template>
+                            </t:Column>
 
+                            <!-- Existing column 3: Updated On -->
+                            <t:Column
+                                width="10%"
+                                resizable="false">
+
+                                <Label
+                                    text="Updated On"
+                                    design="Bold" />
+
+                                <t:template>
                                     <Input
                                         value="{inspection>uploadedDate}"
+                                        width="100%"
                                         editable="false" />
+                                </t:template>
+                            </t:Column>
 
+                            <!-- Existing column 4: Updated By -->
+                            <t:Column
+                                width="10%"
+                                resizable="false">
+
+                                <Label
+                                    text="Updated By"
+                                    design="Bold" />
+
+                                <t:template>
                                     <Input
                                         value="{inspection>uploadedBy}"
+                                        width="100%"
                                         editable="false" />
+                                </t:template>
+                            </t:Column>
 
+                            <!-- Existing column 5: Notes -->
+                            <t:Column
+                                width="24%"
+                                resizable="false">
+
+                                <Label
+                                    text="Notes"
+                                    design="Bold" />
+
+                                <t:template>
                                     <TextArea
                                         value="{inspection>notes}"
-                                        placeholder="Enter description"
-                                        maxLength="500"
-                                        rows="2"
-                                        growing="true"
-                                        growingMaxLines="5"
                                         width="100%"
-                                        valueState="{inspection>notesState}"
-                                        valueStateText="Description is required."
-                                        liveChange=".onInlineAttachmentFieldChange" />
+                                        rows="2"
+                                        growing="false"
+                                        placeholder="Max character limit is 500"
+                                        maxLength="500"
+                                        liveChange=".onCreateAttachmentDescriptionLiveChange" />
+                                </t:template>
+                            </t:Column>
 
+                            <!-- Existing column 6: Uploaded Attachment -->
+                            <t:Column
+                                width="12%"
+                                resizable="false">
+
+                                <Label
+                                    text="Uploaded Attachment"
+                                    design="Bold"
+                                    required="true" />
+
+                                <t:template>
                                     <HBox
                                         width="100%"
-                                        alignItems="Center"
-                                        wrap="Wrap">
+                                        alignItems="Center">
 
-                                    <u:FileUploader
-                                        buttonOnly="true"
-                                        buttonText="+"
-                                        multiple="true"
-                                        tooltip="Select attachment"
-                                        sameFilenameAllowed="false"
-                                        fileType="pdf,pptx,xlsx,xls,docx,doc,csv,jfif,png,jpeg,jpg,txt,msg,mov,mp4"
-                                        maximumFileSize="10"
-                                        class = "Emphasized"
-                                        change=".onInlineAttachmentFileChange"
-                                        typeMissmatch=".onFileTypeMismatch"
-                                        fileSizeExceed=".onFileSizeExceeded" />
+                                        <Button
+                                            icon="sap-icon://add"
+                                            type="Emphasized"
+                                            tooltip="Add Attachment"
+                                            press=".onOpenCreateAttachmentDialog" />
 
                                         <Text
                                             text="{inspection>attachmentNames}"
                                             tooltip="{inspection>attachmentNames}"
-                                            wrapping="true"
+                                            wrapping="false"
                                             class="sapUiTinyMarginBegin" />
 
-                                        <ObjectStatus
+                                        <!-- <ObjectStatus
                                             text="Attachment is required"
                                             state="Error"
                                             visible="{inspection>fileError}"
-                                            class="sapUiTinyMarginBegin" />
+                                            class="sapUiTinyMarginBegin" /> -->
 
                                     </HBox>
+                                </t:template>
+                            </t:Column>
 
+                            <!-- Existing column 7: Delete -->
+                            <t:Column
+                                width ="10%"
+                                hAlign="Center"
+                                resizable="false">
+
+                                <Label
+                                    text=""
+                                    design="Bold" />
+
+                                <t:template>
                                     <Button
                                         icon="sap-icon://delete"
                                         type="Reject"
                                         tooltip="Delete document"
                                         press=".onDeleteAttachment" />
+                                </t:template>
+                            </t:Column>
 
-                                </cells>
-
-                            </ColumnListItem>
-
-                        </items>
-
-                    </Table>
-
+                        </t:columns>
+                    </t:Table>
                 </content>
-
             </Panel>
 
         </VBox>

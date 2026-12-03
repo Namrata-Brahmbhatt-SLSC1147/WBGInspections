@@ -1,6 +1,7 @@
 sap.ui.define([
     "sap/m/MessageBox",
-    "sap/m/MessageToast"
+    "sap/m/MessageToast",
+    "sap/ui/core/BusyIndicator"
 ], function (MessageBox, MessageToast) {
     "use strict";
 
@@ -189,9 +190,11 @@ sap.ui.define([
                     oInspectionDetails[sTargetKey] = (vRaw === undefined || vRaw === null) ? "" : String(vRaw);
                 }
             });
-
+            //For Change History, we need to return the updated sections as well. This is used in the backend to determine which sections have been updated.
             return JSON.stringify({
-                InspectionDetails: oInspectionDetails
+                InspectionDetails: oInspectionDetails,
+                UpdatedSections:
+                    "Create Inspection"
             });
         },
 
@@ -205,6 +208,7 @@ sap.ui.define([
             );
 
             oInspectionModel.setProperty("/ui/busy", true);
+            //BusyIndicator.show(0);
 
             var sServiceUrl = (oODataModel && oODataModel.sServiceUrl)
                 ? oODataModel.sServiceUrl.replace(/\/$/, "")
@@ -212,6 +216,7 @@ sap.ui.define([
 
             if (!sServiceUrl) {
                 oInspectionModel.setProperty("/ui/busy", false);
+                //BusyIndicator.hide();
                 sap.m.MessageBox.error("The role-specific OData service is not available.");
                 return;
             }
@@ -250,13 +255,13 @@ sap.ui.define([
 
                     var fnFinishCreate = function () {
                         oInspectionModel.setProperty("/ui/busy", false);
-
+                        //BusyIndicator.hide();
                         var sNumber = oParsed.InspectionNumber || "";
                         var sMsg = oParsed.Message || "Inspection is created successfully.";
                         // var sDisplayText = sNumber ? (sMsg + " (" + sNumber + ")") : sMsg;
 
                         MessageBox.success(sMsg, {
-                            title: "Inspection Created",
+                            title: "Success",
                             onClose: function () {
                                 this._resetForm();
                                 if (this._oDialog) {
@@ -281,6 +286,7 @@ sap.ui.define([
                 }.bind(this),
                 error: function (oError) {
                     oInspectionModel.setProperty("/ui/busy", false);
+                        //BusyIndicator.hide();
                     console.error("Create Inspection API failed (/Ab7Kx9Qm2Lp4Rs8T):", oError);
                     MessageBox.error("Failed to create inspection. Please try again.");
                 }

@@ -1099,7 +1099,7 @@ sap.ui.define([
                 sStatusText.indexOf(
                     "assign reviewer"
                 ) !== -1 ||
-                nStatusCode === 2;
+                nStatusCode === 13;
 
             var bUnderReview =
                 sStatusText.indexOf(
@@ -1160,7 +1160,7 @@ sap.ui.define([
                         bIsAdmin ||
                         bIsCoordinator
                     ) &&
-                        !sReviewerUpi;
+                        bAssignReviewer;
 
                 case "READY_FOR_REVIEW":
                     /*
