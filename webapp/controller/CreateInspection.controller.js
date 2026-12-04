@@ -367,7 +367,12 @@ sap.ui.define([
                         oModel.setProperty("/form/area", oBuilding.area);
                         oModel.setProperty("/form/buildingOccupancy", oBuilding.occupancy);
 
-                        this._filterHsfpInspectors(oBuilding.country, oBuilding.countryId);
+                        oModel.setProperty("/form/countryId", oBuilding.countryId);
+
+                        oModel.setProperty("/form/assignedHsfpInspector", "");
+                        oModel.setProperty("/form/assignedHsfpInspectorId", "");
+
+                        this._loadHsfpInspectorsByCountry(oBuilding.countryId);
 
                         oModel.setProperty(
                             "/validation/buildingCodeState",
@@ -590,33 +595,64 @@ sap.ui.define([
                         });
                     },
 
+                    handleLiveChangeMaxLength: function (oEvent) {
+                        var oControl = oEvent.getSource();
+                        var sValue = oEvent.getParameter("value") || "";
+                        var iMaxLength = Number(oControl.getMaxLength());
+
+                        if (!iMaxLength || iMaxLength <= 0) {
+                            return;
+                        }
+
+                        if (sValue.length >= iMaxLength) {
+                            MessageToast.show(
+                                "Maximum limit is " + iMaxLength + " characters",
+                                {
+                                    duration: 2000,
+                                    width: "15em",
+                                    my: "center bottom",
+                                    at: "center bottom",
+                                    of: window,
+                                    offset: "0 -60"
+                                }
+                            );
+                        }
+                    },
+
                     /**
                      * Validates and submits the inspection.
                      */
                     onSubmit: function () {
-                        if (!this._validateForm() || !this._validateInlineAttachmentRows()) {
-                            var oInspectionModel =
-                                this.getView().getModel(
-                                    "inspection"
-                                );
 
-                            var aErrors =
-                                oInspectionModel.getProperty(
-                                    "/validation/errors"
-                                ) || [];
-
+                        // 1. Normal mandatory-field validation
+                        if (!this._validateForm()) {
                             MessageBox.warning(
                                 "Please fill all mandatory fields.",
                                 {
                                     title: "Warning"
                                 }
                             );
-
                             return;
                         }
 
-                        var oModel = this.getView().getModel("inspection");
-                        var oFormData = oModel.getProperty("/form");
+                        // 2. Attachment validation
+                        var aAttachments =
+                            this.getView()
+                                .getModel("inspection")
+                                .getProperty("/attachments") || [];
+
+                        if (!this._validateInlineAttachmentRows()) {
+                            MessageBox.warning("Please add attachment.", {
+                                title: "Warning"
+                            });
+                            return;
+                        }
+
+                        var oModel =
+                            this.getView().getModel("inspection");
+
+                        var oFormData =
+                            oModel.getProperty("/form");
 
                         MessageBox.confirm(
                             "Are you sure you would like to submit?",
@@ -627,10 +663,14 @@ sap.ui.define([
                                     MessageBox.Action.NO
                                 ],
                                 emphasizedAction: MessageBox.Action.YES,
-
                                 onClose: function (sAction) {
-                                    if (sAction === MessageBox.Action.YES) {
-                                        this._createInspection(oFormData);
+                                    if (
+                                        sAction ===
+                                        MessageBox.Action.YES
+                                    ) {
+                                        this._createInspection(
+                                            oFormData
+                                        );
                                     }
                                 }.bind(this)
                             }
@@ -761,7 +801,7 @@ sap.ui.define([
                      * Handles Cancel in the standalone Create Inspection app.
                      */
                     onCancel: function () {
-                        MessageBox.confirm(
+                        MessageBox.warning(
                             "Are you sure you want to exit this tab without saving the changes?",
                             {
                                 title: "Warning",
@@ -885,37 +925,63 @@ sap.ui.define([
                         return true;
                     },
 
+
                     onInspectionDateChange: function (oEvent) {
-                        var oDatePicker =
-                            oEvent.getSource();
+                        var oInspectionDatePicker = oEvent.getSource();
 
-                        var oModel =
-                            this.getView().getModel("inspection");
+                        // IMPORTANT:
+                        // DatePicker is inside the fragment, so resolve it from
+                        // the fragment/view ID prefix instead of relying on this.byId().
+                        var oDueDatePicker =
+                            sap.ui.core.Fragment.byId(
+                                this.getView().getId(),
+                                "dueDatePicker"
+                            ) || this.byId("dueDatePicker");
 
-                        var bValid =
-                            Boolean(
-                                oDatePicker.getValue() &&
-                                oDatePicker.isValidValue() &&
-                                oDatePicker.getDateValue()
-                            );
+                        var oInspectionDate =
+                            oInspectionDatePicker.getDateValue();
 
-                        oModel.setProperty(
-                            "/validation/inspectionDateState",
-                            bValid
-                                ? "None"
-                                : "Error"
-                        );
+                        // Only validate the Inspection Date itself here.
+                        // Do NOT validate Due Date just because Inspection Date changed.
+                        if (
+                            !oInspectionDate ||
+                            !oInspectionDatePicker.isValidValue()
+                        ) {
+                            oInspectionDatePicker.setValueState("None");
 
-                        oModel.setProperty(
-                            "/validation/inspectionDateText",
-                            bValid
-                                ? ""
-                                : "Select a valid Inspection Date."
-                        );
+                            if (oDueDatePicker) {
+                                oDueDatePicker.setMinDate(null);
+                            }
 
-                        if (bValid) {
-                            this._validateCreateDateOrder();
+                            return;
                         }
+
+                        oInspectionDatePicker.setValueState("None");
+
+                        if (!oDueDatePicker) {
+                            return;
+                        }
+
+                        // Remove time component.
+                        var oMinDueDate = new Date(
+                            oInspectionDate.getFullYear(),
+                            oInspectionDate.getMonth(),
+                            oInspectionDate.getDate()
+                        );
+
+                        // Rule:
+                        // Due Date cannot be earlier than Inspection Date.
+                        oDueDatePicker.setMinDate(oMinDueDate);
+
+                        /*
+                         * Do NOT call:
+                         *
+                         * this._validateCreateDateOrder();
+                         *
+                         * here.
+                         *
+                         * Full required/date validation happens on Submit.
+                         */
                     },
 
                     onDueDateChange: function (oEvent) {
@@ -1118,15 +1184,14 @@ sap.ui.define([
                         var oModel =
                             this.getView().getModel("inspection");
 
-                        var sObjectives = String(
-                            oEvent.getParameter("value") || ""
-                        ).trim();
+                        var sValue =
+                            String(oEvent.getParameter("value") || "");
+
+                        var sObjectives = sValue.trim();
 
                         oModel.setProperty(
                             "/validation/objectivesState",
-                            sObjectives
-                                ? "None"
-                                : "Error"
+                            sObjectives ? "None" : "Error"
                         );
 
                         oModel.setProperty(
@@ -1135,6 +1200,10 @@ sap.ui.define([
                                 ? ""
                                 : "Inspection Objectives are required."
                         );
+
+                        // Keep existing mandatory validation above
+                        // and also apply the common max-length toast.
+                        this.handleLiveChangeMaxLength(oEvent);
                     },
 
                     onCreateInspectionTypeChange: function (oEvent) {
@@ -1855,21 +1924,12 @@ sap.ui.define([
                             []
                         );
 
-                        oModel.setProperty(
-                            "/filteredHsfpStaff",
-                            oModel.getProperty(
-                                "/hsfpStaff"
-                            ) || []
-                        );
+                        this._iHsfpRequestId = (this._iHsfpRequestId || 0) + 1;
 
-                        oModel.setProperty(
-                            "/hsfpSuggestions",
-                            (
-                                oModel.getProperty(
-                                    "/hsfpStaff"
-                                ) || []
-                            ).slice(0, 30)
-                        );
+                        oModel.setProperty("/hsfpStaff", []);
+                        oModel.setProperty("/filteredHsfpStaff", []);
+
+                        oModel.setProperty("/hsfpSuggestions", []);
 
                         oModel.setProperty(
                             "/attachments",

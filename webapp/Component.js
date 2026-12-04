@@ -100,11 +100,11 @@ sap.ui.define([
                     "PDFMAKE LOAD ERROR:",
                     oError
                 );
-            }
+            }    
 
             // TODO: Change before deploy
-            var fullHash = HashChanger.getInstance().getHash(); // for the preview
-            // var fullHash = new HashChanger().getHash() // for the deploy
+            // var fullHash = HashChanger.getInstance().getHash(); // for the preview
+            var fullHash = new HashChanger().getHash() // for the deploy
             var oParseHash = null;
 
             try {
@@ -270,7 +270,7 @@ sap.ui.define([
 
                 // Get role mappings
                 var aMappings = await new Promise(function (resolve, reject) {
-                    oCommonModel.read("/K7mP2xN9Qd4Lw8Rs", {
+                    oCommonModel.read("/M8vQ2xLp7Kr4Ns9T", {
                         success: function (data) {
                             resolve(data.results || []);
                         },

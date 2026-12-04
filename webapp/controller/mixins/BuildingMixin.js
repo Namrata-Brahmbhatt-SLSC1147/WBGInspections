@@ -68,7 +68,7 @@ sap.ui.define([
 
         onBuildingValueHelp: function () {
             var oDialog = new SelectDialog({
-                title: "Select Building",
+                title: "Building",
                 searchPlaceholder: "Search building code or description",
 
                 items: {
@@ -98,6 +98,8 @@ sap.ui.define([
                     }
                 }.bind(this)
             });
+
+            oDialog.addStyleClass("centeredSelectDialogTitle");
 
             this.getView().addDependent(oDialog);
             oDialog.open();
@@ -153,12 +155,17 @@ sap.ui.define([
                 ""
             );
 
-            this._filterHsfpInspectors(oBuilding.country, oBuilding.countryId);
+            this._loadHsfpInspectorsByCountry(oBuilding.countryId);
 
-            var oBuildingInput = this.byId("buildingSelect");
-            if (oBuildingInput && oBuildingInput.setValueState) {
-                oBuildingInput.setValueState("None");
+            // this._filterHsfpInspectors(oBuilding.country, oBuilding.countryId);
+            var vPreviousCountryId = oModel.getProperty("/form/countryId");
+
+            if (String(vPreviousCountryId) !== String(oBuilding.countryId)) {
+                oModel.setProperty("/form/assignedHsfpInspector", "");
+                oModel.setProperty("/form/assignedHsfpInspectorId", "");
             }
+
+            this._loadHsfpInspectorsByCountry(oBuilding.countryId);
         },
 
         onBuildingSuggest: function (oEvent) {

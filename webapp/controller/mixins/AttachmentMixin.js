@@ -21,12 +21,15 @@ sap.ui.define([
     "sap/m/OverflowToolbar",
     "sap/m/Title",
     "sap/m/ToolbarSpacer",
-    "sap/m/Popover"
+    "sap/m/Popover",
+    "sap/m/Text",
+    "sap/ui/core/Icon",
+    "sap/ui/core/BusyIndicator"
 ], function (
     Dialog, Button, Label, Input, TextArea, MessageStrip, List,
     StandardListItem, VBox, HBox, FlexItemData, BusyDialog,
     MessageBox, MessageToast, Select, Item, FileUploader, JSONModel,
-    UploadSet, OverflowToolbar, Title, ToolbarSpacer, Popover
+    UploadSet, OverflowToolbar, Title, ToolbarSpacer, Popover, Text, Icon, BusyIndicator
 ) {
     "use strict";
 
@@ -118,6 +121,7 @@ sap.ui.define([
             return new Promise(function (resolve, reject) {
                 oODataModel.read("/K7mP2xN9Qd4Lw8Rs", {
                     success: function (oData) {
+                        console.log("Loaded DOCUMENT_TYPE:", oData);
                         var aDocumentTypes =
                             ((oData && oData.results) || [])
                                 .filter(function (oItem) {
@@ -504,23 +508,24 @@ sap.ui.define([
 
             var oDraftModel = this.getView().getModel("attachmentDraft");
             var oDraft = oDraftModel.getData();
-            if (!oDraft.documentTypeId) {
-                MessageToast.show(
-                    "Please select a Document Type."
-                );
-                return;
-            }
+            // if (!oDraft.documentTypeId) {
+            //     MessageToast.show(
+            //         "Please select a Document Type."
+            //     );
+            //     return;
+            // }
 
-            if (!oDraft.documentTitle || !oDraft.documentTitle.trim()) {
-                MessageToast.show("Please enter a Document Title.");
-                return;
-            }
-            if (!oDraft.notes || !oDraft.notes.trim()) {
-                MessageToast.show("Please enter Notes.");
-                return;
-            }
+            // if (!oDraft.documentTitle || !oDraft.documentTitle.trim()) {
+            //     MessageToast.show("Please enter a Document Title.");
+            //     return;
+            // }
+            // if (!oDraft.notes || !oDraft.notes.trim()) {
+            //     MessageToast.show("Please enter Notes.");
+            //     return;
+            // }
+
             if (!oDraft.stagedFiles || !oDraft.stagedFiles.length) {
-                MessageToast.show("Please upload at least one file.");
+                MessageToast.show("Please add attachment");
                 return;
             }
 
@@ -564,10 +569,12 @@ sap.ui.define([
                 MessageToast.show("Attachment staged for upload after inspection creation.");
                 return;
             }
+            //BusyIndicator.show(0);
 
             this._ensureCmisFolder(oCtxIds).always(function () {
                 var aUploaded = this._onUploadFile(oDraft.stagedFiles, oCtxIds);
                 if (!aUploaded || !aUploaded.length) {
+                    //BusyIndicator.hide();
                     return;
                 }
 
@@ -605,6 +612,7 @@ sap.ui.define([
                         this.loadAttachments(oCtxIds.insId, oTargetModel);
                         this._oAddAttachmentDialog.close();
                         MessageToast.show("Attachments are uploaded successfully.");
+                        //BusyIndicator.hide();
                     }.bind(this));
             }.bind(this));
         },
@@ -803,7 +811,8 @@ sap.ui.define([
                         oGrp.title,
                         oGrp.notes,
                         oGrp.items,
-                        fnNextGroup
+                        fnNextGroup,
+                        true
                     );
                 }.bind(this);
 
@@ -828,9 +837,7 @@ sap.ui.define([
 
             if (aAttachments.length >= MAX_FILES) {
                 MessageToast.show(
-                    "Maximum " +
-                    MAX_FILES +
-                    " documents can be added."
+                    "Maximum limit is 10 documents"
                 );
                 return;
             }
@@ -863,9 +870,9 @@ sap.ui.define([
                 stagedFiles: [],
                 attachmentNames: "",
 
-                documentTitleState: "None",
-                documentTypeState: "None",
-                notesState: "None",
+                // documentTitleState: "None",
+                // documentTypeState: "None",
+                // notesState: "None",
                 fileError: false
             });
 
@@ -873,7 +880,251 @@ sap.ui.define([
                 "/attachments",
                 aAttachments
             );
+
+            // var oTable =
+            //     this.byId(
+            //         "createInspectionAttachmentsTable"
+            //     );
+
+            // if (oTable && oTable.getRowMode()) {
+            //     oTable.getRowMode().setRowCount(
+            //         Math.max(
+            //             1,
+            //             Math.min(
+            //                 aAttachments.length,
+            //                 10
+            //             )
+            //         )
+            //     );
+            // }
         },
+
+        onOpenCreateAttachmentDialog: function (oEvent) {
+            var oContext =
+                oEvent.getSource().getBindingContext(
+                    "inspection"
+                );
+
+            if (!oContext) {
+                return;
+            }
+
+            /*
+             * Store the exact Create Inspection row that
+             * opened the Attachment dialog.
+             */
+            this._sCreateAttachmentRowPath =
+                oContext.getPath();
+
+            if (!this._oCreateRowAttachmentDialog) {
+                this._oCreateRowAttachmentDialog =
+                    this._buildCreateRowAttachmentDialog();
+
+                this.getView().addDependent(
+                    this._oCreateRowAttachmentDialog
+                );
+            }
+
+            this._resetCreateRowAttachmentDialog();
+            this._oCreateRowAttachmentDialog.open();
+        },
+
+        _addCreateRowAttachment: function () {
+            if (!this._oPendingCreateRowFile) {
+                MessageToast.show(
+                    "Please select an attachment."
+                );
+                return;
+            }
+
+            if (!this._sCreateAttachmentRowPath) {
+                MessageToast.show(
+                    "The attachment row could not be found."
+                );
+                return;
+            }
+
+            var oInspectionModel =
+                this.getView().getModel(
+                    "inspection"
+                );
+
+            if (!oInspectionModel) {
+                return;
+            }
+
+            var oFile =
+                this._oPendingCreateRowFile;
+
+            var sRowPath =
+                this._sCreateAttachmentRowPath;
+
+            /*
+             * One attachment per row.
+             *
+             * Replace stagedFiles with a new one-item array.
+             * Do not append or push another file.
+             */
+            oInspectionModel.setProperty(
+                sRowPath + "/stagedFiles",
+                [
+                    {
+                        name: oFile.name,
+                        fileName: oFile.name,
+                        size: oFile.size || 0,
+                        oFileObject: oFile,
+                        fileObject: oFile,
+                        uploadSetItemId: ""
+                    }
+                ]
+            );
+
+            /*
+             * Maintain the older row properties because the
+             * existing upload code supports them as fallbacks.
+             */
+            oInspectionModel.setProperty(
+                sRowPath + "/ATTNM",
+                oFile.name
+            );
+
+            oInspectionModel.setProperty(
+                sRowPath + "/ATSIZ",
+                oFile.size || 0
+            );
+
+            oInspectionModel.setProperty(
+                sRowPath + "/oFileObject",
+                oFile
+            );
+
+            oInspectionModel.setProperty(
+                sRowPath + "/fileObject",
+                oFile
+            );
+
+            oInspectionModel.setProperty(
+                sRowPath + "/attachmentNames",
+                oFile.name
+            );
+
+            oInspectionModel.setProperty(
+                sRowPath + "/fileError",
+                false
+            );
+
+            oInspectionModel.setProperty(
+                sRowPath + "/_staged",
+                true
+            );
+
+            oInspectionModel.updateBindings(true);
+
+            this._oCreateRowAttachmentDialog.close();
+
+            MessageToast.show(
+                "Attachment added."
+            );
+        },
+
+        _resetCreateRowAttachmentDialog: function () {
+            this._oPendingCreateRowFile = null;
+
+            if (this._oCreateRowFileName) {
+                this._oCreateRowFileName.setText("");
+                this._oCreateRowFileName.setTooltip("");
+            }
+
+            if (this._oCreateRowReplaceUploader) {
+                this._oCreateRowReplaceUploader.setValue("");
+            }
+
+            if (this._oCreateRowUploadSet) {
+                var oUploadSet = this._oCreateRowUploadSet;
+
+                var aItems = oUploadSet.getItems().concat(
+                    oUploadSet.getIncompleteItems()
+                );
+
+                aItems.forEach(function (oItem) {
+                    oUploadSet.removeItem(oItem);
+                    oItem.destroy();
+                });
+
+                oUploadSet.setVisible(true);
+            }
+
+            if (this._oCreateRowSelectedContainer) {
+                this._oCreateRowSelectedContainer.setVisible(false);
+            }
+        },
+
+        onCreateAttachmentTitleLiveChange: function (oEvent) {
+            var oInput = oEvent.getSource();
+            var sValue = String(
+                oEvent.getParameter("value") || ""
+            );
+
+            if (sValue.length >= 300) {
+                if (
+                    !oInput.data(
+                        "createTitleLimitToastShown"
+                    )
+                ) {
+                    MessageToast.show(
+                        "Maximum limit is 300 characters"
+                    );
+
+                    oInput.data(
+                        "createTitleLimitToastShown",
+                        true
+                    );
+                }
+            } else {
+                oInput.data(
+                    "createTitleLimitToastShown",
+                    false
+                );
+            }
+
+            // this.onInlineAttachmentFieldChange(
+            //     oEvent
+            // );
+        },
+
+        onCreateAttachmentDescriptionLiveChange:
+            function (oEvent) {
+                var oTextArea = oEvent.getSource();
+                var sValue = String(
+                    oEvent.getParameter("value") || ""
+                );
+
+                if (sValue.length >= 500) {
+                    if (
+                        !oTextArea.data(
+                            "createDescriptionLimitToastShown"
+                        )
+                    ) {
+                        MessageToast.show(
+                            "Maximum limit is 500 characters"
+                        );
+
+                        oTextArea.data(
+                            "createDescriptionLimitToastShown",
+                            true
+                        );
+                    }
+                } else {
+                    oTextArea.data(
+                        "createDescriptionLimitToastShown",
+                        false
+                    );
+                }
+
+                // this.onInlineAttachmentFieldChange(
+                //     oEvent
+                // );
+            },
 
         onInlineAttachmentTypeChange: function (oEvent) {
             var oSelect = oEvent.getSource();
@@ -905,141 +1156,10 @@ sap.ui.define([
                     : ""
             );
 
-            oContext.getModel().setProperty(
-                oContext.getPath() + "/documentTypeState",
-                sSelectedKey ? "None" : "Error"
-            );
-        },
-
-        onInlineAttachmentFieldChange: function (oEvent) {
-            var oControl = oEvent.getSource();
-
-            var oContext =
-                oControl.getBindingContext("inspection");
-
-            if (!oContext) {
-                return;
-            }
-
-            var sValue = String(
-                oEvent.getParameter("value") || ""
-            ).trim();
-
-            var oBinding =
-                oControl.getBinding("value");
-
-            if (!oBinding) {
-                return;
-            }
-
-            var sPath = oBinding.getPath();
-
-            if (sPath === "documentTitle") {
-                oContext.getModel().setProperty(
-                    oContext.getPath() +
-                    "/documentTitleState",
-                    sValue ? "None" : "Error"
-                );
-            }
-
-            if (sPath === "notes") {
-                oContext.getModel().setProperty(
-                    oContext.getPath() +
-                    "/notesState",
-                    sValue ? "None" : "Error"
-                );
-            }
-        },
-
-        onInlineAttachmentFileChange: function (oEvent) {
-            var oUploader = oEvent.getSource();
-
-            var oContext =
-                oUploader.getBindingContext("inspection");
-
-            if (!oContext) {
-                return;
-            }
-
-            var aSelectedFiles =
-                Array.prototype.slice.call(
-                    oEvent.getParameter("files") || []
-                );
-
-            if (!aSelectedFiles.length) {
-                return;
-            }
-
-            var oModel = oContext.getModel();
-            var sRowPath = oContext.getPath();
-
-            var aStagedFiles =
-                (
-                    oModel.getProperty(
-                        sRowPath + "/stagedFiles"
-                    ) || []
-                ).slice();
-
-            var iRemaining =
-                MAX_FILES - aStagedFiles.length;
-
-            if (iRemaining <= 0) {
-                MessageToast.show(
-                    "Maximum " +
-                    MAX_FILES +
-                    " files can be uploaded for one document."
-                );
-
-                oUploader.clear();
-                return;
-            }
-
-            aSelectedFiles
-                .slice(0, iRemaining)
-                .forEach(function (oFile) {
-
-                    aStagedFiles.push({
-                        name: oFile.name,
-                        size: oFile.size || 0,
-                        oFileObject: oFile,
-                        fileObject: oFile
-                    });
-
-                });
-
-            if (aSelectedFiles.length > iRemaining) {
-                MessageToast.show(
-                    "Maximum " +
-                    MAX_FILES +
-                    " files can be uploaded for one document."
-                );
-            }
-
-            oModel.setProperty(
-                sRowPath + "/stagedFiles",
-                aStagedFiles
-            );
-
-            oModel.setProperty(
-                sRowPath + "/attachmentNames",
-                aStagedFiles
-                    .map(function (oFile) {
-                        return oFile.name;
-                    })
-                    .join(", ")
-            );
-
-            oModel.setProperty(
-                sRowPath + "/fileError",
-                false
-            );
-
-            oModel.setProperty(
-                sRowPath + "/_staged",
-                true
-            );
-
-            oUploader.clear();
+            // oContext.getModel().setProperty(
+            //     oContext.getPath() + "/documentTypeState",
+            //     sSelectedKey ? "None" : "Error"
+            // );
         },
 
         _validateInlineAttachmentRows: function () {
@@ -1064,24 +1184,18 @@ sap.ui.define([
                 var sBasePath =
                     "/attachments/" + iIndex;
 
-                // var bTitleValid =
-                //     Boolean(
-                //         String(
-                //             oAttachment.documentTitle || ""
-                //         ).trim()
-                //     );
+                var bTitleValid =
+                    Boolean(
+                        String(
+                            oAttachment.documentTitle || ""
+                        ).trim()
+                    );
 
-                // var bTypeValid =
-                //     Boolean(
-                //         oAttachment.documentTypeId
-                //     );
+                var bTypeValid =
+                    Boolean(
+                        oAttachment.documentTypeId
+                    );
 
-                // var bNotesValid =
-                //     Boolean(
-                //         String(
-                //             oAttachment.notes || ""
-                //         ).trim()
-                //     );
 
                 var bFileValid =
                     Boolean(
@@ -1115,7 +1229,7 @@ sap.ui.define([
                 );
 
                 if (
-                    !bFileValid
+                    !bFileValid || !bTitleValid || !bTypeValid
                 ) {
                     bValid = false;
                 }
@@ -1132,27 +1246,6 @@ sap.ui.define([
             return bValid;
         },
 
-        onInlineAttachmentBrowsePress: function (oEvent) {
-            var oHBox = oEvent.getSource().getParent();
-
-            var oFileUploader = oHBox.getItems().find(function (oItem) {
-                return oItem.isA(
-                    "sap.ui.unified.FileUploader"
-                );
-            });
-
-            if (!oFileUploader) {
-                return;
-            }
-
-            var oFileInput = document.getElementById(
-                oFileUploader.getId() + "-fu"
-            );
-
-            if (oFileInput) {
-                oFileInput.click();
-            }
-        },
 
         onOpenDocumentAttachments: function (oEvent) {
             var oSource =
@@ -1218,6 +1311,270 @@ sap.ui.define([
             oPopover.openBy(
                 oSource
             );
+        },
+
+        _buildAddAttachmentDialog: function () {
+            var that = this;
+            var oDraftModel = this.getView().getModel("attachmentDraft");
+
+            var oDocumentTypeSelect = new Select({
+                width: "100%",
+                selectedKey: "{attachmentDraft>/documentTypeId}",
+                forceSelection: false,
+                items: {
+                    path: "attachmentDraft>/documentTypes",
+                    template: new Item({
+                        key: "{attachmentDraft>key}",
+                        text: "{attachmentDraft>text}"
+                    })
+                },
+                change: function (oEvent) {
+                    var oSelectedItem = oEvent.getParameter("selectedItem");
+
+                    oDraftModel.setProperty(
+                        "/documentTypeText",
+                        oSelectedItem ? oSelectedItem.getText() : ""
+                    );
+
+                    oEvent.getSource().setValueState("None");
+                }
+            });
+
+            var oTitleInput = new Input({
+                value: "{attachmentDraft>/documentTitle}",
+                placeholder: "Maximum character limit is 100",
+                maxLength: 100
+            });
+
+            var oNotesArea = new TextArea({
+                value: "{attachmentDraft>/notes}",
+                rows: 2,
+                growing: true,
+                growingMaxLines: 5,
+                width: "100%",
+                placeholder: "Maximum character limit is 500",
+                maxLength: 500
+            });
+
+            var oUploadSet = new UploadSet({
+                instantUpload: false,
+                uploadEnabled: true,
+                terminationEnabled: true,
+                uploadButtonInvisible: false,
+                multiple: true,
+                mode: "None",
+
+                fileTypes:
+                    "pdf,pptx,xlsx,xls,docx,doc,csv,jfif," +
+                    "png,jpeg,jpg,txt,msg,mov,mp4",
+
+                maxFileSize: 10,
+                noDataText: "No files found.",
+                noDataDescription:
+                    "Drop files to upload, or use the Upload button.",
+
+                toolbar: new OverflowToolbar({
+                    content: [
+                        new Title({
+                            text: "Attachments:"
+                        }),
+                        new ToolbarSpacer()
+                    ]
+                }),
+
+                afterItemAdded: function (oEvent) {
+                    var oItem = oEvent.getParameter("item");
+                    var oFile = oItem && oItem.getFileObject();
+
+                    if (!oFile) {
+                        return;
+                    }
+
+                    var aStaged =
+                        oDraftModel.getProperty("/stagedFiles") || [];
+
+                    if (aStaged.length >= MAX_FILES) {
+                        oUploadSet.removeItem(oItem);
+                        oItem.destroy();
+
+                        MessageToast.show(
+                            "Maximum " + MAX_FILES +
+                            " files can be uploaded at once."
+                        );
+                        return;
+                    }
+
+                    aStaged = aStaged.slice();
+
+                    aStaged.push({
+                        name: oFile.name,
+                        size: oFile.size,
+                        oFileObject: oFile,
+                        uploadSetItemId: oItem.getId()
+                    });
+
+                    oDraftModel.setProperty(
+                        "/stagedFiles",
+                        aStaged
+                    );
+                },
+
+                afterItemRemoved: function (oEvent) {
+                    var oItem = oEvent.getParameter("item");
+                    var sItemId = oItem ? oItem.getId() : "";
+
+                    var aStaged =
+                        oDraftModel.getProperty("/stagedFiles") || [];
+
+                    oDraftModel.setProperty(
+                        "/stagedFiles",
+                        aStaged.filter(function (oFile) {
+                            return oFile.uploadSetItemId !== sItemId;
+                        })
+                    );
+                },
+
+                fileTypeMismatch: function () {
+                    MessageToast.show(
+                        "The selected file type is not supported."
+                    );
+                },
+
+                fileSizeExceeded: function () {
+                    MessageToast.show(
+                        "Maximum file size is 10 MB."
+                    );
+                }
+            });
+
+            oUploadSet.addStyleClass("objectAttachmentUploadSet");
+
+            var oCenteredForm = new HBox({
+                width: "100%",
+                justifyContent: "Center",
+                items: [
+                    new VBox({
+                        width: "32rem",
+                        items: [
+                            new HBox({
+                                width: "100%",
+                                alignItems: "Center",
+                                items: [
+                                    new Label({
+                                        text: "Document Title:",
+                                        required: true,
+                                        width: "9rem",
+                                        textAlign: "End"
+                                    }).addStyleClass("sapUiSmallMarginEnd"),
+
+                                    oTitleInput.setLayoutData(
+                                        new FlexItemData({
+                                            growFactor: 1
+                                        })
+                                    )
+                                ]
+                            }).addStyleClass("sapUiTinyMarginBottom"),
+
+                            new HBox({
+                                width: "100%",
+                                alignItems: "Center",
+                                items: [
+                                    new Label({
+                                        text: "Document Type:",
+                                        required: true,
+                                        width: "9rem",
+                                        textAlign: "End"
+                                    }).addStyleClass("sapUiSmallMarginEnd"),
+
+                                    oDocumentTypeSelect.setLayoutData(
+                                        new FlexItemData({
+                                            growFactor: 1
+                                        })
+                                    )
+                                ]
+                            }).addStyleClass("sapUiTinyMarginBottom"),
+
+                            new HBox({
+                                width: "100%",
+                                alignItems: "Start",
+                                items: [
+                                    new Label({
+                                        text: "Description:",
+                                        required: true,
+                                        width: "9rem",
+                                        textAlign: "End"
+                                    }).addStyleClass("sapUiSmallMarginEnd"),
+
+                                    oNotesArea.setLayoutData(
+                                        new FlexItemData({
+                                            growFactor: 1
+                                        })
+                                    )
+                                ]
+                            })
+                        ]
+                    })
+                ]
+            });
+
+            return new Dialog({
+                title: "Add Attachment",
+                titleAlignment: "Center",
+                contentWidth: "44rem",
+                contentHeight: "34rem",
+                resizable: false,
+                draggable: true,
+
+                content: [
+                    new VBox({
+                        width: "100%",
+                        items: [
+                            oCenteredForm,
+
+                            new MessageStrip({
+                                text:
+                                    "Maximum " + MAX_FILES +
+                                    " files can be uploaded at once.",
+                                type: "Information",
+                                showIcon: true
+                            })
+                                .addStyleClass("sapUiSmallMarginTop")
+                                .addStyleClass("sapUiTinyMarginBottom"),
+
+                            oUploadSet
+                        ]
+                    }).addStyleClass("sapUiSmallMargin")
+                ],
+
+                beginButton: new Button({
+                    text: "Save",
+                    type: "Accept",
+                    icon: "sap-icon://accept",
+                    press: function () {
+                        that._onSubmitAttachmentDialog();
+                    }
+                }),
+
+                endButton: new Button({
+                    text: "Cancel",
+                    type: "Reject",
+                    icon: "sap-icon://decline",
+                    press: function () {
+                        oDraftModel.setProperty("/stagedFiles", []);
+                        oDraftModel.setProperty("/documentTypeId", "");
+                        oDraftModel.setProperty("/documentTypeText", "");
+                        oDraftModel.setProperty("/documentTitle", "");
+                        oDraftModel.setProperty("/notes", "");
+
+                        that._oAddAttachmentDialog.close();
+                    }
+                }),
+
+                afterClose: function (oEvent) {
+                    oEvent.getSource().destroy();
+                    that._oAddAttachmentDialog = null;
+                }
+            });
         },
 
         _downloadAttachmentFile: function (oAttachment) {
@@ -1398,141 +1755,86 @@ sap.ui.define([
 
 
                 }.bind(this))
-                .catch(function () {
+                .catch(function (oError) {
+                    console.error(
+                        "ADD ATTACHMENT DIALOG ERROR:",
+                        oError
+                    );
+
+                    // MessageBox.error(
+                    //     "Unable to open Add Attachment. Check console for details."
+                    // );
                     MessageBox.error(
                         "Unable to load Document Types."
                     );
                 });
         },
 
-        _buildAddAttachmentDialog: function () {
+        _buildCreateRowAttachmentDialog: function () {
             var that = this;
-            var oDraftModel =
-                this.getView().getModel("attachmentDraft");
 
-            var oDocumentTypeSelect = new Select({
-                width: "100%",
-                selectedKey:
-                    "{attachmentDraft>/documentTypeId}",
-                forceSelection: false,
-                items: {
-                    path: "attachmentDraft>/documentTypes",
-                    template: new Item({
-                        key: "{attachmentDraft>key}",
-                        text: "{attachmentDraft>text}"
-                    })
-                },
-                change: function (oEvent) {
-                    var oSelectedItem =
-                        oEvent.getParameter("selectedItem");
+            var aFileTypes = [
+                "pdf", "pptx", "xlsx", "xls",
+                "docx", "doc", "csv", "jfif",
+                "png", "jpeg", "jpg", "txt",
+                "msg", "mov", "mp4"
+            ];
 
-                    oDraftModel.setProperty(
-                        "/documentTypeText",
-                        oSelectedItem
-                            ? oSelectedItem.getText()
-                            : ""
-                    );
-
-                    oEvent.getSource().setValueState("None");
-                }
+            // Selected file name
+            var oFileName = new Text({
+                text: "",
+                wrapping: true,
+                width: "100%"
             });
 
-            var oTitleInput = new Input({
-                value: "{attachmentDraft>/documentTitle}",
-                placeholder: "Maximum character limit is 100",
-                maxLength: 100
-            });
+            var oFileIcon = new Icon({
+                src: "sap-icon://document-text",
+                size: "3rem"
+            }).addStyleClass("sapUiSmallMarginEnd");
 
-            var oNotesArea = new TextArea({
-                value: "{attachmentDraft>/notes}",
-                rows: 2,
-                growing: true,
-                growingMaxLines: 5,
-                width: "100%",
-                placeholder: "Maximum character limit is 500",
-                maxLength: 500
-            });
-
+            // Original SAPUI5 UploadSet empty state
             var oUploadSet = new UploadSet({
                 instantUpload: false,
                 uploadEnabled: true,
-                terminationEnabled: true,
                 uploadButtonInvisible: false,
-                multiple: true,
+                multiple: false,
                 mode: "None",
-                fileTypes:
-                    "pdf,pptx,xlsx,xls,docx,doc,csv,jfif," +
-                    "png,jpeg,jpg,txt,msg,mov,mp4",
+
+                fileTypes: aFileTypes.join(","),
                 maxFileSize: 10,
+
                 noDataText: "No files found.",
                 noDataDescription:
-                    "Drop files to upload, or use the Upload button.",
+                    'Drop files to upload, or use the "Upload" button.',
 
                 toolbar: new OverflowToolbar({
                     content: [
                         new Title({
-                            text: "Attachments:"
+                            text: "Attachment:"
                         }),
                         new ToolbarSpacer()
                     ]
                 }),
 
                 afterItemAdded: function (oEvent) {
-                    var oItem =
-                        oEvent.getParameter("item");
-                    var oFile =
-                        oItem && oItem.getFileObject();
+                    var oItem = oEvent.getParameter("item");
+                    var oFile = oItem && oItem.getFileObject();
 
                     if (!oFile) {
                         return;
                     }
 
-                    var aStaged =
-                        oDraftModel.getProperty(
-                            "/stagedFiles"
-                        ) || [];
+                    that._oPendingCreateRowFile = oFile;
 
-                    if (aStaged.length >= MAX_FILES) {
-                        oUploadSet.removeItem(oItem);
-                        MessageToast.show(
-                            "Maximum " +
-                            MAX_FILES +
-                            " files can be uploaded at once."
-                        );
-                        return;
-                    }
+                    oFileName.setText(oFile.name);
+                    oFileName.setTooltip(oFile.name);
 
-                    aStaged = aStaged.slice();
-                    aStaged.push({
-                        name: oFile.name,
-                        size: oFile.size,
-                        oFileObject: oFile,
-                        uploadSetItemId: oItem.getId()
-                    });
+                    // Remove UploadSet item so its Pending/0%
+                    // display is never shown.
+                    oUploadSet.removeItem(oItem);
+                    oItem.destroy();
 
-                    oDraftModel.setProperty(
-                        "/stagedFiles",
-                        aStaged
-                    );
-                },
-
-                afterItemRemoved: function (oEvent) {
-                    var oItem =
-                        oEvent.getParameter("item");
-                    var sItemId =
-                        oItem ? oItem.getId() : "";
-                    var aStaged =
-                        oDraftModel.getProperty(
-                            "/stagedFiles"
-                        ) || [];
-
-                    oDraftModel.setProperty(
-                        "/stagedFiles",
-                        aStaged.filter(function (oFile) {
-                            return oFile.uploadSetItemId !==
-                                sItemId;
-                        })
-                    );
+                    fnUpdateDisplay();
                 },
 
                 fileTypeMismatch: function () {
@@ -1548,178 +1850,202 @@ sap.ui.define([
                 }
             });
 
-            var oCenteredForm = new HBox({
-                width: "100%",
-                justifyContent: "Center",
+            // Pencil button to replace selected file
+            var oReplaceUploader = new FileUploader({
+                buttonOnly: true,
+                buttonText: " ",
+                icon: "sap-icon://edit",
+                tooltip: "Replace attachment",
+                sameFilenameAllowed: true,
+                multiple: false,
+                uploadOnChange: false,
+                fileType: aFileTypes,
+                maximumFileSize: 10,
+
+                change: function (oEvent) {
+                    var aFiles = oEvent.getParameter("files") || [];
+                    var oFile = aFiles[0];
+
+                    if (!oFile) {
+                        return;
+                    }
+
+                    that._oPendingCreateRowFile = oFile;
+
+                    oFileName.setText(oFile.name);
+                    oFileName.setTooltip(oFile.name);
+
+                    oReplaceUploader.setValue("");
+
+                    fnUpdateDisplay();
+                },
+
+                typeMissmatch: function () {
+                    MessageToast.show(
+                        "The selected file type is not supported."
+                    );
+                },
+
+                fileSizeExceed: function () {
+                    MessageToast.show(
+                        "Maximum file size is 10 MB."
+                    );
+                }
+            });
+
+            // Delete selected file
+            var oDeleteButton = new Button({
+                icon: "sap-icon://delete",
+                type: "Transparent",
+                tooltip: "Delete attachment",
+                width: "3rem",
+                height: "3rem",
+
+                press: function () {
+                    that._oPendingCreateRowFile = null;
+
+                    oFileName.setText("");
+                    oFileName.setTooltip("");
+
+                    oReplaceUploader.setValue("");
+
+                    fnUpdateDisplay();
+                }
+            });
+
+            // Filename and icon
+            var oFileDetails = new HBox({
+                alignItems: "Center",
                 items: [
-                    new VBox({
-                        width: "32rem",
-                        items: [
-                            new HBox({
-                                width: "100%",
-                                alignItems: "Center",
-                                items: [
-                                    new Label({
-                                        text: "Document Title:",
-                                        required: true,
-                                        width: "9rem",
-                                        textAlign: "End"
-                                    }).addStyleClass(
-                                        "sapUiSmallMarginEnd"
-                                    ),
-                                    oTitleInput.setLayoutData(
-                                        new FlexItemData({
-                                            growFactor: 1
-                                        })
-                                    )
-                                ]
-                            }).addStyleClass(
-                                "sapUiTinyMarginBottom"
-                            ),
-
-                            new HBox({
-                                width: "100%",
-                                alignItems: "Center",
-                                items: [
-                                    new Label({
-                                        text: "Document Type:",
-                                        required: true,
-                                        width: "9rem",
-                                        textAlign: "End"
-                                    }).addStyleClass(
-                                        "sapUiSmallMarginEnd"
-                                    ),
-                                    oDocumentTypeSelect.setLayoutData(
-                                        new FlexItemData({
-                                            growFactor: 1
-                                        })
-                                    )
-                                ]
-                            }).addStyleClass(
-                                "sapUiTinyMarginBottom"
-                            ),
-
-                            new HBox({
-                                width: "100%",
-                                alignItems: "Start",
-                                items: [
-                                    new Label({
-                                        text: "Description:",
-                                        required: true,
-                                        width: "9rem",
-                                        textAlign: "End"
-                                    }).addStyleClass(
-                                        "sapUiSmallMarginEnd"
-                                    ),
-                                    oNotesArea.setLayoutData(
-                                        new FlexItemData({
-                                            growFactor: 1
-                                        })
-                                    )
-                                ]
-                            })
-                        ]
-                    })
+                    oFileIcon,
+                    oFileName
                 ]
             });
 
+            oFileDetails.setLayoutData(
+                new FlexItemData({
+                    growFactor: 1,
+                    shrinkFactor: 1,
+                    baseSize: "0%"
+                })
+            );
+            // Edit and Delete actions
+            var oFileActions = new HBox({
+                alignItems: "Center",
+                items: [
+                    oReplaceUploader,
+                    oDeleteButton
+                ]
+            });
+
+            oFileActions.setLayoutData(
+                new FlexItemData({
+                    growFactor: 0,
+                    shrinkFactor: 0
+                })
+            );
+
+            // Selected file row
+            var oSelectedFileRow = new HBox({
+                width: "100%",
+                alignItems: "Center",
+                justifyContent: "SpaceBetween",
+                visible: true,
+                items: [
+                    oFileDetails,
+                    oFileActions
+                ]
+            }).addStyleClass("sapUiSmallMargin");
+
+            // Keep a compact header when file is selected
+            var oSelectedHeader = new OverflowToolbar({
+                content: [
+                    new Title({
+                        text: "Attachment:"
+                    }),
+                    new ToolbarSpacer()
+                ]
+            });
+
+            var oSelectedContainer = new VBox({
+                width: "100%",
+                visible: false,
+                items: [
+                    oSelectedHeader,
+                    oSelectedFileRow
+                ]
+            });
+
+            // Toggle between original empty state and file row
+            function fnUpdateDisplay() {
+                var bHasFile = !!that._oPendingCreateRowFile;
+
+                oUploadSet.setVisible(!bHasFile);
+                oSelectedContainer.setVisible(bHasFile);
+            }
+
+            // Store references for reset
+            this._oCreateRowUploadSet = oUploadSet;
+            this._oCreateRowFileName = oFileName;
+            this._oCreateRowReplaceUploader = oReplaceUploader;
+            this._oCreateRowSelectedContainer =
+                oSelectedContainer;
+
             return new Dialog({
-                title: "Add Attachment",
+                title: "Attachment",
                 titleAlignment: "Center",
-                contentWidth: "44rem",
-                contentHeight: "34rem",
+
+                contentWidth: "40rem",
+                contentHeight: "24rem",
+                horizontalScrolling: false,
+                verticalScrolling: false,
+
                 resizable: false,
                 draggable: true,
+
                 content: [
                     new VBox({
                         width: "100%",
                         items: [
-                            oCenteredForm,
-                            new MessageStrip({
-                                text:
-                                    "Maximum " +
-                                    MAX_FILES +
-                                    " files can be uploaded at once.",
-                                type: "Information",
-                                showIcon: true
-                            })
-                                .addStyleClass(
-                                    "sapUiSmallMarginTop"
-                                )
-                                .addStyleClass(
-                                    "sapUiTinyMarginBottom"
-                                ),
-                            oUploadSet
+                            oUploadSet,
+                            oSelectedContainer
                         ]
-                    }).addStyleClass("sapUiSmallMargin")
+                    })
                 ],
+
                 beginButton: new Button({
-                    text: "Save",
-                    type: "Accept",
+                    text: "Add",
                     icon: "sap-icon://accept",
+                    type: "Accept",
+
                     press: function () {
-                        that._onSubmitAttachmentDialog();
+                        that._addCreateRowAttachment();
                     }
                 }),
 
                 endButton: new Button({
                     text: "Cancel",
-                    type: "Reject",
                     icon: "sap-icon://decline",
+                    type: "Reject",
 
                     press: function () {
-
-                        // Clear temporary attachment draft
-                        oDraftModel.setProperty(
-                            "/stagedFiles",
-                            []
-                        );
-
-                        oDraftModel.setProperty(
-                            "/documentTypeId",
-                            ""
-                        );
-
-                        oDraftModel.setProperty(
-                            "/documentTypeText",
-                            ""
-                        );
-
-                        oDraftModel.setProperty(
-                            "/documentTitle",
-                            ""
-                        );
-
-                        oDraftModel.setProperty(
-                            "/notes",
-                            ""
-                        );
-
-                        // Only close here.
-                        // afterClose will destroy everything.
-                        that._oAddAttachmentDialog.close();
+                        that._oCreateRowAttachmentDialog.close();
                     }
                 }),
 
-                afterClose: function (oEvent) {
-                    var oDialog = oEvent.getSource();
-
-                    // Destroy Dialog + UploadSet + UploadSetItems
-                    oDialog.destroy();
-
-                    // Force a brand-new dialog next time
-                    that._oAddAttachmentDialog = null;
+                afterClose: function () {
+                    that._resetCreateRowAttachmentDialog();
                 }
             });
         },
-
-        _postCreateAttachmentPayload: function (iInsId, iDocumentTypeId, sDocTitle, sNotes, aAttachments, fnDone) {
+        _postCreateAttachmentPayload: function (iInsId, iDocumentTypeId, sDocTitle, sNotes, aAttachments, fnDone, bSkipSummary) {
             var oODataModel = this.getOwnerComponent().getModel();
             var sDate = this._getSubmissionDate();
             var sTime = this._getSubmissionTime();
             var sTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Toronto";
 
             var oInnerPayload = {
+                SkipSummary: bSkipSummary === true,
                 AttachmentDetails: {
                     ATBID: 0,
                     INSID: Number(iInsId),
@@ -1763,7 +2089,9 @@ sap.ui.define([
                     }
                 },
                 error: function (oErr) {
+                    //BusyIndicator.hide();
                     MessageBox.error("Failed to save attachment metadata.");
+
                     console.error("Create attachment OData error:", oErr);
                 }
             });
@@ -2023,7 +2351,23 @@ sap.ui.define([
                 if (!isNaN(iIndex) && iIndex > -1) {
                     aList.splice(iIndex, 1);
                     oModel.setProperty("/attachments", aList);
+                    oModel.updateBindings(true);
+
+                    /*
+                     * Create Inspection only:
+                     * shrink the GridTable to the number of
+                     * attachment rows currently present.
+                     */
+                    // var oTable =
+                    //     this.byId("createInspectionAttachmentsTable");
+
+                    // if (oTable && oTable.getRowMode()) {
+                    //     oTable.getRowMode().setRowCount(
+                    //         Math.max(1, Math.min(aList.length, 10))
+                    //     );
+                    // }
                 }
+
                 return;
             }
 
@@ -2035,9 +2379,10 @@ sap.ui.define([
                     }
                 })
             };
-
+            //BusyIndicator.show(0);
             oODataModel.create("/Zp8Vr2Mw5Kx4Qs7J", oDeletePayload, {
                 success: function () {
+                    //BusyIndicator.hide();
                     if (!isNaN(iIndex) && iIndex > -1) {
                         aList.splice(iIndex, 1);
                         oModel.setProperty("/attachments", aList);
@@ -2045,72 +2390,30 @@ sap.ui.define([
                     MessageToast.show("Attachments are deleted successfully.");
                 },
                 error: function (oErr) {
+                    //BusyIndicator.hide();
                     MessageBox.error("Failed to delete attachment.");
                     console.error("Delete attachment error:", oErr);
                 }
             });
         },
 
-        onUploadSetItemAdded: function (oEvent) {
-            var oItem = oEvent.getParameter("item");
-            var oFile = oItem && oItem.getFileObject && oItem.getFileObject();
-            if (!oFile) {
-                return;
-            }
+        getCreateAttachmentRowCount: function (aAttachments) {
+            var iRowCount =
+                Array.isArray(aAttachments)
+                    ? aAttachments.length
+                    : 0;
 
-            var oInspectionModel = this.getView().getModel("inspection");
-            this.initAttachmentsModel(oInspectionModel, "attachments");
-
-            var aExisting = (oInspectionModel.getProperty("/attachments") || []).slice();
-            if (aExisting.length >= 10) {
-                sap.m.MessageToast.show("Maximum 10 files can be uploaded at once.");
-                oEvent.getSource().removeItem(oItem);
-                return;
-            }
-
-            var sDocTitle =
-                (oInspectionModel.getProperty("/form/inspectionType") || "Inspection Attachment") +
-                " - " +
-                oFile.name;
-
-            var oStagedRow = {
-                ATBID: 0,
-                ATTID: 0,
-                INSID: null,
-                CMISD: "",
-                ATTNM: oFile.name,
-                ATUNI: "",
-                ATTPE: 140,
-                APPID: 138,
-                ATSIZ: oFile.size || 0,
-                oFileObject: oFile,
-                // _uploadSetItem: oItem,
-                documentTitle: sDocTitle,
-                notes: oInspectionModel.getProperty("/form/comments") || "Created via Create Inspection",
-                uploadedBy: this._getCurrentUserLabel(),
-                uploadedDate: this._formatTodayDisplay(),
-                _staged: true
-            };
-
-            aExisting.push(oStagedRow);
-            oInspectionModel.setProperty("/attachments", aExisting);
+            /*
+             * Keep one compact row for the No Data state,
+             * then grow with each actual attachment row,
+             * up to the Create Inspection limit of 10.
+             */
+            return Math.max(
+                1,
+                Math.min(iRowCount, 10)
+            );
         },
 
-        onUploadSetItemRemoved: function (oEvent) {
-            var oItem = oEvent.getParameter("item");
-            var oInspectionModel = this.getView().getModel("inspection");
-            if (!oInspectionModel || !oItem) {
-                return;
-            }
-
-            var sFileName = oItem.getFileName && oItem.getFileName();
-            var aExisting = oInspectionModel.getProperty("/attachments") || [];
-            var aFiltered = aExisting.filter(function (oRow) {
-                return oRow.ATTNM !== sFileName;
-            });
-
-            oInspectionModel.setProperty("/attachments", aFiltered);
-        },
 
         // --------------------------------------- Download Documents - START ---------------------------------------
         onPressDownloadAttachments: function (oEvent) {

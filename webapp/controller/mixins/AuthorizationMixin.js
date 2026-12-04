@@ -322,6 +322,18 @@ sap.ui.define([
                 bHsdApplication &&
                 bSessionCoordinator;
 
+            var bAssignedCoordinator =
+                Array.isArray(aCoordinators) &&
+                aCoordinators.some(function (oCoordinator) {
+                    return (
+                        String(oCoordinator.INSID) ===
+                        String(oInspection.inspectionId) &&
+                        this.normalizeUpi(
+                            oCoordinator.STAFFUPI
+                        ) === sUserUpi
+                    );
+                }.bind(this));
+
 
             /*
              * Per-inspection assignment checks
@@ -377,40 +389,12 @@ sap.ui.define([
                 bHsfpApplicationUser &&
                 bAssignedHsfp;
 
-            var sSourceSubToggle = String(
-                oInspection.sourceSubToggle || ""
-            )
-                .trim()
-                .toUpperCase();
-
-            var bOpenedFromAssignReviewer =
-                sSourceSubToggle ===
-                "ASSIGN_REVIEWER";
-
-            var bOpenedFromReadyForReview =
-                sSourceSubToggle ===
-                "READY_FOR_REVIEW";
-
-            var bOpenedFromUnderReview =
-                sSourceSubToggle ===
-                "UNDER_REVIEW";
-
-            // var bOpenedFromEditRequested =
-            //     sSourceSubToggle ===
-            //         "EDIT_REQUESTED";
-
-            // var bOpenedFromReviewComplete =
-            //     sSourceSubToggle ===
-            //         "REVIEW_COMPLETE";
-
             /*
             * Coordinator:
             * Assign Reviewer workflow only.
             */
             var bCoordinator =
-                bCoordinatorApplicationUser &&
-                bOpenedFromAssignReviewer;
-
+                bCoordinatorApplicationUser;
 
             /*
             * Admin:
@@ -418,11 +402,7 @@ sap.ui.define([
             */
 
             var bAdmin =
-                bSessionAdmin &&
-                (
-                    bAdminApplication ||
-                    bOpenedFromUnderReview
-                );
+                bAdminApplicationUser;
             /*
              * Inspection lifecycle
              */
@@ -478,10 +458,7 @@ sap.ui.define([
                 sStatus.indexOf("closed") !== -1 ||
                 nStatusCode === 16;
 
-            var bCanReassignReviewerStatus =
-                bAssignReviewer ||
-                bUnderReview ||
-                bReviewComplete;
+            var bCanReassignReviewerStatus = nStatusCode === 14;
 
             var bChecklistFinalized =
                 nChecklistStatus === 4;
@@ -625,11 +602,15 @@ sap.ui.define([
                         bAdmin &&
                         bCanReassignReviewerStatus,
 
+                    // assignReviewer:
+                    //     !bAdmin &&
+                    //     bCoordinator &&
+                    //     !bReviewComplete &&
+                    // [13, 14, 16].includes(nStatusCode),
                     assignReviewer:
                         !bAdmin &&
                         bCoordinator &&
-                        !sReviewerUpi &&
-                        !bReviewComplete,
+                    [13, 14, 16].includes(nStatusCode),
 
                     reviewComplete:
                         !bAdmin && bReviewer,

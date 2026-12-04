@@ -229,13 +229,14 @@
                                     <!-- Section 1: Inspection Information -->
                                     <Panel
                                         headerText="Inspection Information"
-                                        expandable="false"
+                                        expandable="true"
                                         expanded="true"
                                         width="auto"
                                         backgroundDesign="Solid">
                                         <content>
                                             <f:SimpleForm
-                                                editable="false"
+                                                editable="true"
+                                                class="objectDetailsAlignedForm"
                                                 layout="ResponsiveGridLayout"
                                                 labelSpanXL="4"
                                                 labelSpanL="4"
@@ -267,21 +268,35 @@
                                                         design="Bold"
                                                         wrapping="true" />
 
-                                                    <Select
-                                                        id="objectFacilitiesSubTypeSelect"
+                                                    <VBox width="100%">
+
+                                                        <!-- Editable -->
+                                                        <Select
+                                                            id="objectFacilitiesSubTypeSelect"
+                                                            width="100%"
+                                                            forceSelection="false"
+                                                            visible="{object>/authorization/capabilities/editDetails}"
+                                                            selectedKey="{object>/facilitySubTypeCode}"
+                                                            items="{
+                                                                path: 'object>/facilitiesSubTypes',
+                                                                templateShareable: false
+                                                            }">
+
+                                                            <core:Item
+                                                                key="{object>key}"
+                                                                text="{object>text}" />
+
+                                                        </Select>
+
+                                                        <!-- Read-only -->
+                                                    <Input
                                                         width="100%"
-                                                        forceSelection="false"
-                                                        selectedKey="{object>/facilitySubTypeCode}"
-                                                        items="{
-                                                            path: 'object>/facilitiesSubTypes',
-                                                            templateShareable: false
-                                                        }">
+                                                        editable="false"
+                                                        visible="{= !${object>/authorization/capabilities/editDetails} }"
+                                                        value="{= ${object>/facilitySubTypeName} || ${object>/facilitySubTypeCode}
+                                                        }" />
 
-                                                        <core:Item
-                                                            key="{object>key}"
-                                                            text="{object>text}" />
-                                                    </Select>
-
+                                                    </VBox>
                                                     <Label text="Created Date" design="Bold" wrapping="true" />
                                                     <Input
                                                         value="{object>/createdDate}"
@@ -333,7 +348,7 @@
                                                         editable="{object>/authorization/capabilities/editDetails}" />
 
                                                     <Label text="Created Time" design="Bold" wrapping="true" />
-                                                    <Input value="{object>/createdTime}" editable="false" />
+                                                    <Input value="{= ${object>/createdTime} ? ${object>/createdTime}.substring(0, 5) : '' }" editable="false" />
 
                                                     <Label text="Status" design="Bold" wrapping="true" />
                                                     <Input value="{object>/status}" editable="false" />
@@ -374,13 +389,14 @@
                                     <Panel
                                         headerText="Building Information"
                                         class="sapUiTinyMarginTop"
-                                        expandable="false"
+                                        expandable="true"
                                         expanded="true"
                                         width="auto"
                                         backgroundDesign="Solid">
                                         <content>
                                             <f:SimpleForm
-                                                editable="false"
+                                                editable="true"
+                                                class="objectDetailsAlignedForm"
                                                 layout="ResponsiveGridLayout"
                                                 labelSpanXL="4"
                                                 labelSpanL="4"
@@ -437,90 +453,178 @@
                                         </content>
                                     </Panel>
 
+                                
                                     <!-- Section 3: Inspector Assignment -->
                                     <Panel
+                                        id="inspectorInfoPanel"
                                         headerText="Inspector Assignment"
                                         class="sapUiTinyMarginTop"
-                                        expandable="false"
+                                        expandable="true"
                                         expanded="true"
                                         width="auto"
                                         backgroundDesign="Solid">
                                         <content>
-                                            <f:SimpleForm
-                                                editable="false"
-                                                layout="ResponsiveGridLayout"
-                                                labelSpanXL="4"
-                                                labelSpanL="4"
-                                                labelSpanM="4"
-                                                labelSpanS="12"
-                                                emptySpanXL="0"
-                                                emptySpanL="0"
-                                                emptySpanM="0"
-                                                emptySpanS="0"
-                                                adjustLabelSpan="false"
-                                                columnsXL="2"
-                                                columnsL="2"
-                                                columnsM="2"
-                                                singleContainerFullSize="false">
-                                                <f:content>
-                                                    <core:Title />
 
-                                                    <Label
-                                                        text="Assigned Type"
-                                                        design="Bold"
-                                                        wrapping="true" />
-                                                    <Input
-                                                        value="{object>/assignedType}"
-                                                        editable="false" />
+                                            <VBox width="100%">
 
-                                                    <Label
-                                                        text="{object>/hsdInspectorLabel}"
-                                                        design="Bold"
-                                                        wrapping="true" />
-                                                    <Input
-                                                        value="{object>/hsdInspectorName}"
-                                                        editable="false" />
+                                                <f:SimpleForm
+                                                    editable="true"
+                                                    layout="ResponsiveGridLayout"
+                                                    labelSpanXL="4"
+                                                    labelSpanL="4"
+                                                    labelSpanM="4"
+                                                    labelSpanS="12"
+                                                    adjustLabelSpan="false"
+                                                    emptySpanXL="0"
+                                                    emptySpanL="0"
+                                                    emptySpanM="0"
+                                                    emptySpanS="0"
+                                                    columnsXL="2"
+                                                    columnsL="2"
+                                                    columnsM="2"
+                                                    singleContainerFullSize="false">
 
-                                                    <Label
-                                                        text="Assigned HSFP Inspector"
-                                                        design="Bold"
-                                                        wrapping="true"
-                                                        visible="{object>/isHsfpAssignment}" />
-                                                    <Input
-                                                        value="{object>/hsfpInspectorName}"
-                                                        editable="false"
-                                                        visible="{object>/isHsfpAssignment}" />
+                                                    <f:content>
 
-                                                    <Label
-                                                        text="Staff UPI"
-                                                        design="Bold"
-                                                        wrapping="true" />
-                                                    <Input
-                                                        value="{= ${object>/isHsfpAssignment} ? ${object>/hsfpInspectorUpi} : ${object>/hsdInspectorUpi} }"
-                                                        editable="false" />
+                                                        <!-- ===================================================== -->
+                                                        <!-- LEFT COLUMN                                            -->
+                                                        <!-- ===================================================== -->
 
-                                                    <Label text="Email" design="Bold" wrapping="true" />
-                                                    <Input value="{object>/staffEmail}" editable="false" />
+                                                        <core:Title />
 
-                                                    <Label text="Position Title" design="Bold" wrapping="true" />
-                                                    <Input value="{object>/inspectorJobTitle}" editable="false" />
+                                                        <Label
+                                                            text="Assigned To"
+                                                            design="Bold"
+                                                            wrapping="true" />
 
-                                                    <Label text="Duty Station" design="Bold" wrapping="true" />
-                                                    <Input value="{object>/dutyStation}" editable="false" />
+                                                        <RadioButtonGroup
+                                                            id="objectAssignedToGroup"
+                                                            
+                                                            columns="2"
+                                                            width="100%"
+                                                            selectedIndex="{= ${object>/assignedTypeCode} === 1 ? 0 : 1 }"
+                                                            enabled="true"
+                                                            editable="{object>/authorization/capabilities/editDetails}"
+                                                            select=".onObjectAssignmentTypeChange">
 
-                                                    <Label text="VP" design="Bold" wrapping="true" />
-                                                    <Input value="{object>/vp}" editable="false" />
+                                                            <buttons>
+                                                                <RadioButton text="HSD Inspector" />
+                                                                <RadioButton text="HSFP Inspector" />
+                                                            </buttons>
 
-                                                    <Label text="Unit" design="Bold" wrapping="true" />
-                                                    <Input value="{object>/unit}" editable="false" />
+                                                        </RadioButtonGroup>
 
-                                                    <core:Title />
-                                                    <Label
-                                                        text="Assigned Reviewer"
-                                                        design="Bold"
-                                                        wrapping="true" />
 
-                                                    <VBox width="100%">
+                                                        <!-- HSD ASSIGNMENT: show Assigned HSD Inspector here -->
+                                                        <Label
+                                                            text="Assigned HSD Inspector"
+                                                            design="Bold"
+                                                            wrapping="true"
+                                                            visible="{= !${object>/isHsfpAssignment} }" />
+
+                                                        <Input
+                                                            id="objectHsdInspectorInput"
+                                                            value="{object>/hsdInspectorName}"
+                                                            editable="{object>/authorization/capabilities/editDetails}"
+                                                            showValueHelp="{object>/authorization/capabilities/editDetails}"
+                                                            valueHelpOnly="true"
+                                                            valueHelpRequest=".onObjectHsdInspectorValueHelp"
+                                                            visible="{= !${object>/isHsfpAssignment} }" />
+
+
+                                                        <!-- HSFP ASSIGNMENT: Assigned HSFP Inspector stays LEFT -->
+                                                        <Label
+                                                            text="Assigned HSFP Inspector"
+                                                            design="Bold"
+                                                            wrapping="true"
+                                                            visible="{object>/isHsfpAssignment}" />
+
+                                                        <Input
+                                                            id="objectHsfpInspectorInput"
+                                                            value="{object>/hsfpInspectorName}"
+                                                            editable="{object>/authorization/capabilities/editDetails}"
+                                                            showValueHelp="{object>/authorization/capabilities/editDetails}"
+                                                            valueHelpOnly="true"
+                                                            valueHelpRequest=".onObjectHsfpInspectorValueHelp"
+                                                            visible="{object>/isHsfpAssignment}" />
+
+
+                                                        <Label
+                                                            text="Staff UPI"
+                                                            design="Bold"
+                                                            wrapping="true" />
+
+                                                        <Input
+                                                            value="{=
+                                                                ${object>/isHsfpAssignment}
+                                                                    ? ${object>/hsfpInspectorUpi}
+                                                                    : ${object>/hsdInspectorUpi}
+                                                            }"
+                                                            editable="false" />
+
+
+                                                        <Label
+                                                            text="Staff Email"
+                                                            design="Bold"
+                                                            wrapping="true" />
+
+                                                        <Input
+                                                            value="{object>/staffEmail}"
+                                                            editable="false" />
+
+
+                                                        <Label
+                                                            text="Staff Position Title"
+                                                            design="Bold"
+                                                            wrapping="true" />
+
+                                                        <Input
+                                                            value="{object>/inspectorJobTitle}"
+                                                            editable="false" />
+
+
+                                                        <Label
+                                                            text="Staff Duty Station"
+                                                            design="Bold"
+                                                            wrapping="true" />
+
+                                                        <Input
+                                                            value="{object>/dutyStation}"
+                                                            editable="false" />
+
+
+                                                        <Label
+                                                            text="Staff VP"
+                                                            design="Bold"
+                                                            wrapping="true" />
+
+                                                        <Input
+                                                            value="{object>/vp}"
+                                                            editable="false" />
+
+
+                                                        <Label
+                                                            text="Staff Unit"
+                                                            design="Bold"
+                                                            wrapping="true" />
+
+                                                        <Input
+                                                            value="{object>/unit}"
+                                                            editable="false" />
+
+
+                                                        <!-- ===================================================== -->
+                                                        <!-- RIGHT COLUMN                                           -->
+                                                        <!-- ===================================================== -->
+
+                                                        <core:Title />
+
+
+                                                        <!-- ROW 1: ASSIGNED REVIEWER - KEEP HERE -->
+                                                        <Label
+                                                            text="Assigned Reviewer"
+                                                            design="Bold"
+                                                            wrapping="true" />
 
                                                         <HBox
                                                             width="100%"
@@ -537,24 +641,50 @@
                                                                 text="{= ${object>/reviewer} ? 'Reassign Reviewer' : 'Assign Reviewer' }"
                                                                 icon="sap-icon://employee-reassign"
                                                                 type="Emphasized"
-                                                                visible="{object>/authorization/capabilities/changeReviewer}"
+                                                                visible="{=
+                                                                    ${object>/authorization/capabilities/changeReviewer}
+                                                                    ||
+                                                                    ${object>/authorization/capabilities/assignReviewer}
+                                                                }"
                                                                 enabled="{= !${object>/busy} }"
-                                                                press=".onOpenChangeReviewer"
+                                                                press=".onReviewerAction"
                                                                 class="sapUiTinyMarginBegin" />
+                                                            </HBox>
 
-                                                        </HBox>
 
-                                                    </VBox>
-                                                </f:content>
-                                            </f:SimpleForm>
+                                                        <!-- ROW 2: ADDITIONAL HSD INSPECTOR -->
+                                                        <Label
+                                                            text="Additional HSD Inspector"
+                                                            design="Bold"
+                                                            wrapping="true"
+                                                            visible="{object>/isHsfpAssignment}" />
+
+
+                                                            <Input
+                                                                id="objectAdditionalHsdInspectorInput"
+                                                                value="{object>/hsdInspectorName}"
+                                                                editable="{object>/authorization/capabilities/editDetails}"
+                                                                showValueHelp="{object>/authorization/capabilities/editDetails}"
+                                                                valueHelpOnly="true"
+                                                                valueHelpRequest=".onObjectHsdInspectorValueHelp"
+                                                                visible="{object>/isHsfpAssignment}" />
+
+
+                                                    </f:content>
+
+                                                </f:SimpleForm>
+
+                                            </VBox>
+
                                         </content>
                                     </Panel>
 
                                     <!-- Section 4: Change History -->
                                     <Panel
-                                        headerText=""
+                                        headerText="Change History"
                                         class="sapUiTinyMarginTop"
-                                        expandable="false"
+                                        expandable="true"
+                                        expanded="true"
                                         width="auto"
                                         backgroundDesign="Solid">
                                         <content>
@@ -567,50 +697,32 @@
                                                 alternateRowColors="true"
                                                 noData="No change history found">
 
-                                                <!-- <t:extension>
-                                                    <OverflowToolbar>
-                                                        <Title
-                                                            text="Change History"
-                                                            level="H4" />
-
-                                                        <ToolbarSpacer />
-
-                                                        <Button
-                                                            icon="sap-icon://excel-attachment"
-                                                            type="Transparent"
-                                                            tooltip="Export Change History"
-                                                            press=".onExportChangeHistory" />
-                                                    </OverflowToolbar>
-                                                </t:extension> -->
                                                 <t:rowMode>
                                                     <rowmodes:Auto minRowCount="3" maxRowCount="10" />
                                                 </t:rowMode>
                                                 <t:columns>
-                                                    <t:Column width="13rem">
-                                                        <Label text="Updated Section" design="Bold" />
-                                                        <t:template>
-                                                            <Text text="{object>UPDSC}" wrapping="true" />
-                                                        </t:template>
-                                                    </t:Column>
-                                                    <t:Column width="13rem">
+
+                                                    <t:Column width="25%">
                                                         <Label text="Updated On" design="Bold" />
                                                         <t:template>
                                                             <Text text="{object>updatedOnDisplay}" wrapping="false" />
                                                         </t:template>
                                                     </t:Column>
-                                                    <t:Column width="13rem">
+                                                    <t:Column width="25%">
                                                         <Label text="Updated By" design="Bold" />
                                                         <t:template>
                                                             <Text text="{object>CRTBY}" wrapping="true" />
                                                         </t:template>
                                                     </t:Column>
-                                                    <t:Column width="18rem">
-                                                        <Label text="Notes" design="Bold" />
+                                                    <t:Column width="25%">
+                                                        <Label text="Updated Section" design="Bold" />
                                                         <t:template>
-                                                            <Text text="{object>NOTNN}" wrapping="true" />
+                                                            <Text text="{object>UPDSC}" wrapping="true" />
                                                         </t:template>
                                                     </t:Column>
-                                                    <t:Column width="16rem">
+
+
+                                                    <t:Column width="25%">
                                                         <Label
                                                             text="Updated Details"
                                                             design="Bold" />
@@ -627,17 +739,13 @@
                                                                     type="Transparent"
                                                                     tooltip="Version Information"
                                                                     press=".onChangeHistoryVersionInfo"
+                                                                    visible="{= Number(${object>VERNO}) === 1 }"
                                                                     class="sapUiTinyMarginBegin" />
 
                                                             </HBox>
                                                         </t:template>
                                                     </t:Column>
-                                                    <t:Column width="7rem">
-                                                        <Label text="Version" design="Bold" />
-                                                        <t:template>
-                                                            <Text text="{object>VERNO}" />
-                                                        </t:template>
-                                                    </t:Column>
+                                                    
                                                 </t:columns>
                                             </t:Table>
                                         </content>
@@ -856,7 +964,6 @@
                                     <l:BlockLayoutRow>
                                         <l:BlockLayoutCell title="" backgroundColorSet="ColorSet10" backgroundColorShade="ShadeA">
                                             <Panel
-                                                
                                                 expandable="false"
                                                 expanded="true"
                                                 width="auto"
@@ -906,34 +1013,47 @@
             <OverflowToolbar>
                 <ToolbarSpacer />
 
-                <Button
-                    id="cancelInspectionDetailsButton"
-                    text="Cancel"
-                    icon="sap-icon://undo"
-                    type="Transparent"
-                    visible="{object>/authorization/capabilities/editDetails}"
-                    press=".onCancelInspectionDetails" />
-                <Button
-                    id="submitInspectionDetailsButton"
-                    text="Submit"
-                    icon="sap-icon://save"
-                    type="Emphasized"
-                    visible="{object>/authorization/capabilities/editDetails}"
-                    enabled="{= !${object>/busy} }"
-                    press=".onSubmitInspectionDetails" />
-
+                
                 <Button
                     id="generateInspectionDetailsPdfButton"
                     text="Generate PDF"
                     icon="sap-icon://pdf-attachment"
                     type="Emphasized"
+                    visible="{= ${object>/activeTab} !== 'attachments' }"
                     press=".onGenerateInspectionDetailsPdf" />
+
+                <Button
+                    id="submitInspectionDetailsButton"
+                    text="Submit"
+                    icon="sap-icon://crm-service-manager"
+                    type="Accept"
+                    visible="{=
+                        ${object>/authorization/capabilities/editDetails}
+                        &amp;&amp;
+                        ${object>/activeTab} !== 'attachments'
+                    }"
+                    enabled="{= !${object>/busy} }"
+                    press=".onSubmitInspectionDetails" />
+
+                <Button
+                    id="cancelInspectionDetailsButton"
+                    text="Cancel"
+                    icon="sap-icon://cancel"
+                    type="Reject"
+                    visible="{=
+                        ${object>/authorization/capabilities/editDetails}
+                        &amp;&amp;
+                        ${object>/activeTab} !== 'attachments'
+                    }"
+                    press=".onCancelInspectionDetails" />
+
 
 
                 <Button
                     text="Close"
                     icon="sap-icon://decline"
-                    press=".onCloseObject" />
+                    press=".onCloseObject" 
+                    visible="{= ${object>/activeTab} !== 'attachments' }"/>
                 <!-- <Button
                     id="submitReviewerChangeButton"
                     text="Submit"
