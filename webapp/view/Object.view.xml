@@ -268,21 +268,35 @@
                                                         design="Bold"
                                                         wrapping="true" />
 
-                                                    <Select
-                                                        id="objectFacilitiesSubTypeSelect"
+                                                    <VBox width="100%">
+
+                                                        <!-- Editable -->
+                                                        <Select
+                                                            id="objectFacilitiesSubTypeSelect"
+                                                            width="100%"
+                                                            forceSelection="false"
+                                                            visible="{object>/authorization/capabilities/editDetails}"
+                                                            selectedKey="{object>/facilitySubTypeCode}"
+                                                            items="{
+                                                                path: 'object>/facilitiesSubTypes',
+                                                                templateShareable: false
+                                                            }">
+
+                                                            <core:Item
+                                                                key="{object>key}"
+                                                                text="{object>text}" />
+
+                                                        </Select>
+
+                                                        <!-- Read-only -->
+                                                    <Input
                                                         width="100%"
-                                                        forceSelection="false"
-                                                        selectedKey="{object>/facilitySubTypeCode}"
-                                                        items="{
-                                                            path: 'object>/facilitiesSubTypes',
-                                                            templateShareable: false
-                                                        }">
+                                                        editable="false"
+                                                        visible="{= !${object>/authorization/capabilities/editDetails} }"
+                                                        value="{= ${object>/facilitySubTypeName} || ${object>/facilitySubTypeCode}
+                                                        }" />
 
-                                                        <core:Item
-                                                            key="{object>key}"
-                                                            text="{object>text}" />
-                                                    </Select>
-
+                                                    </VBox>
                                                     <Label text="Created Date" design="Bold" wrapping="true" />
                                                     <Input
                                                         value="{object>/createdDate}"
@@ -334,7 +348,7 @@
                                                         editable="{object>/authorization/capabilities/editDetails}" />
 
                                                     <Label text="Created Time" design="Bold" wrapping="true" />
-                                                    <Input value="{object>/createdTime}" editable="false" />
+                                                    <Input value="{= ${object>/createdTime} ? ${object>/createdTime}.substring(0, 5) : '' }" editable="false" />
 
                                                     <Label text="Status" design="Bold" wrapping="true" />
                                                     <Input value="{object>/status}" editable="false" />

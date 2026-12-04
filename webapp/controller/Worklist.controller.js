@@ -831,6 +831,7 @@ sap.ui.define([
                                 countryId: oItem.CCOID,
                                 city: oItem.BLCTY || "",
                                 buildingCode: oItem.BULCD || "",
+                                buildingDescription: oItem.BULDSC || "",
                                 buildingId: oItem.BULID,
                                 buildingOccupancy: oItem.BLOCU !== null && oItem.BLOCU !== undefined ? oItem.BLOCU : "",
                                 buildingArea: oItem.BLGRS,
@@ -838,9 +839,11 @@ sap.ui.define([
                                 status: oItem.INS_STATUS || "",
                                 statusCode: oItem.STATS,
                                 inspectionType: oItem.INS_TYPE || "",
+                                createdBy: oItem.CRTBY_NAME || "",
                                 inspectionTypeCode: oItem.INSTY,
                                 facilitySubType: oItem.FAC_SUB || "",
                                 facilitySubTypeCode: oItem.FASTY,
+                                facilitySubTypeName: oItem.FAC_SUB || "",
                                 inspectionDate: oItem.INSDT || "",
                                 dueDate: oItem.DUEDT || "",
                                 createdDate: oItem.CCRDT || "",
@@ -857,6 +860,52 @@ sap.ui.define([
                     console.error("Failed to load inspections (/Ar8Kx5Qm2Lp7Vs9T):", oError);
                 }
             });
+        },
+
+        formatWorklistDate: function (vDate) {
+            if (!vDate) {
+                return "";
+            }
+
+            var oDate;
+
+            if (vDate instanceof Date) {
+                oDate = vDate;
+            } else if (typeof vDate === "string") {
+                var sDate = vDate.trim();
+
+                // OData V2 date format: /Date(1795910400000)/
+                var aODataMatch = /\/Date\((-?\d+)/.exec(sDate);
+
+                if (aODataMatch) {
+                    oDate = new Date(Number(aODataMatch[1]));
+                } else {
+                    // YYYY-MM-DD: preserve the calendar date.
+                    var aIsoMatch = /^(\d{4})-(\d{2})-(\d{2})/.exec(sDate);
+
+                    if (aIsoMatch) {
+                        return (
+                            aIsoMatch[2] + "/" +
+                            aIsoMatch[3] + "/" +
+                            aIsoMatch[1].slice(-2)
+                        );
+                    }
+
+                    oDate = new Date(sDate);
+                }
+            } else {
+                oDate = new Date(vDate);
+            }
+
+            if (!oDate || isNaN(oDate.getTime())) {
+                return "";
+            }
+
+            var sMonth = String(oDate.getMonth() + 1).padStart(2, "0");
+            var sDay = String(oDate.getDate()).padStart(2, "0");
+            var sYear = String(oDate.getFullYear()).slice(-2);
+
+            return sMonth + "/" + sDay + "/" + sYear;
         },
 
         _loadRoleSpecificCases: function (sSubKey) {

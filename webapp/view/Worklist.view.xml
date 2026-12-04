@@ -400,7 +400,7 @@
                         </gt:Column>
 
                         <gt:Column width="14%" sortProperty="inspector" filterProperty="inspector">
-                            <Label text="Inspector" />
+                            <Label text="Assigned To" />
                             <gt:template>
                                 <Text text="{worklist>inspector}" wrapping="false" />
                             </gt:template>
@@ -434,12 +434,80 @@
                             </gt:template>
                         </gt:Column>
 
-                        <gt:Column width="15%" sortProperty="buildingOccupancy" filterProperty="buildingOccupancy">
-                            <Label text="Building Occupancy" />
+                        <gt:Column width="20%" sortProperty="buildingDescription" filterProperty="buildingDescription">
+                            <Label text="Building Description" />
                             <gt:template>
-                                <Text text="{worklist>buildingOccupancy}" wrapping="false" />
+                                <Text text="{worklist>buildingDescription}" wrapping="false" />
                             </gt:template>
                         </gt:Column>
+
+                        <gt:Column width="20%" sortProperty="facilitySubTypeName" filterProperty="facilitySubTypeName">
+                            <Label text="Facility Sub Type" />
+                            <gt:template>
+                                <Text text="{worklist>facilitySubTypeName}" wrapping="false" />
+                            </gt:template>
+                        </gt:Column>
+
+                        <gt:Column width="15%" sortProperty="buildingFloor" filterProperty="buildingFloor">
+                            <Label text="Floor" />
+                            <gt:template>
+                                <Text text="{worklist>buildingFloor}" wrapping="false" />
+                            </gt:template>
+                        </gt:Column>
+
+                        <gt:Column width="12%" sortProperty="buildingArea" filterProperty="buildingArea">
+                            <Label text="Area" />
+                            <gt:template>
+                                <Text text="{worklist>buildingArea}" wrapping="false" />
+                            </gt:template>
+                        </gt:Column>
+
+                        <gt:Column width="12%" sortProperty="status" filterProperty="status">
+                            <Label text="Status" />
+                            <gt:template>
+                                <Text text="{worklist>status}" wrapping="false" />
+                            </gt:template>
+                        </gt:Column>
+
+                        <gt:Column width="15%" sortProperty="createdDate" filterProperty="createdDate">
+                            <Label text="Created Date" />
+                            <gt:template>
+                                <Text
+                                    text="{
+                                        path: 'worklist>createdDate',
+                                        formatter: '.formatWorklistDate'
+                                    }"
+                                    wrapping="false" />
+                            </gt:template>
+                        </gt:Column>
+
+                        <gt:Column width="15%" sortProperty="dueDate" filterProperty="dueDate">
+                            <Label text="Due Date" />
+                            <gt:template>
+                                <Text
+                                    text="{
+                                        path: 'worklist>dueDate',
+                                        formatter: '.formatWorklistDate'
+                                    }"
+                                    wrapping="false" />
+                            </gt:template>
+                        </gt:Column>
+
+                        <gt:Column width="20%" sortProperty="inspectionType" filterProperty="inspectionType">
+                            <Label text="Inspection Type" />
+                            <gt:template>
+                                <Text text="{worklist>inspectionType}" wrapping="false" />
+                            </gt:template>
+                        </gt:Column>
+
+                        <gt:Column width="15%" sortProperty="createdBy" filterProperty="createdBy">
+                            <Label text="Created By" />
+                            <gt:template>
+                                <Text text="{worklist>createdBy}" wrapping="false" />
+                            </gt:template>
+                        </gt:Column>
+
+
                     </gt:columns>
                 </gt:Table>
 

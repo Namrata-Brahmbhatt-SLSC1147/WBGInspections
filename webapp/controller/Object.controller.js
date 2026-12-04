@@ -370,13 +370,13 @@ sap.ui.define([
                                                 oCurrent.inspectionTypeCode || ""
                                             ),
 
-                                    facilitySubTypeCode:
-                                        oFresh.FASTY !== null &&
-                                            oFresh.FASTY !== undefined
-                                            ? String(oFresh.FASTY)
-                                            : String(
-                                                oCurrent.facilitySubTypeCode || ""
-                                            ),
+                                    // facilitySubTypeCode:
+                                    //     oFresh.FASTY !== null &&
+                                    //         oFresh.FASTY !== undefined
+                                    //         ? String(oFresh.FASTY)
+                                    //         : String(
+                                    //             oCurrent.facilitySubTypeCode || ""
+                                    //         ),
 
                                     buildingId:
                                         oFresh.BULID !== null &&
@@ -386,6 +386,7 @@ sap.ui.define([
                                                 oCurrent.buildingId || ""
                                             ),
                                     facilitySubTypeCode: oFresh.FASTY,
+                                    facilitySubTypeName: oFresh.FAC_SUB || "",
 
                                     createdDate:
                                         this._formatObjectDate(
@@ -1009,14 +1010,14 @@ sap.ui.define([
         onObjectAssignmentTypeChange: function (oEvent) {
             var oModel = this.getView().getModel("object");
 
-           
 
-if (!oModel.getProperty("/authorization/capabilities/editDetails")) {
-    oEvent.getSource().setSelectedIndex(
-        Number(oModel.getProperty("/assignedTypeCode")) === 1 ? 0 : 1
-    );
-    return;
-}
+
+            if (!oModel.getProperty("/authorization/capabilities/editDetails")) {
+                oEvent.getSource().setSelectedIndex(
+                    Number(oModel.getProperty("/assignedTypeCode")) === 1 ? 0 : 1
+                );
+                return;
+            }
 
             var iIndex = oEvent.getParameter("selectedIndex");
 
@@ -3458,6 +3459,21 @@ if (!oModel.getProperty("/authorization/capabilities/editDetails")) {
                     "/filteredSummaryList"
                 ) || [];
 
+            // Preserve asynchronously resolved display-only information.
+            var oDisplayDetails = {
+                coordinator: oObjectModel.getProperty("/coordinator"),
+                coordinators: oObjectModel.getProperty("/coordinators"),
+
+                reviewerName: oObjectModel.getProperty("/reviewerName"),
+                selectedReviewerName: oObjectModel.getProperty("/selectedReviewerName"),
+
+                staffEmail: oObjectModel.getProperty("/staffEmail"),
+                inspectorJobTitle: oObjectModel.getProperty("/inspectorJobTitle"),
+                dutyStation: oObjectModel.getProperty("/dutyStation"),
+                vp: oObjectModel.getProperty("/vp"),
+                unit: oObjectModel.getProperty("/unit")
+            };
+
             oObjectModel.setData(
                 JSON.parse(
                     JSON.stringify(
@@ -3465,6 +3481,16 @@ if (!oModel.getProperty("/authorization/capabilities/editDetails")) {
                     )
                 )
             );
+
+            // Restore asynchronously loaded display-only information.
+            Object.keys(oDisplayDetails).forEach(function (sProperty) {
+                if (oDisplayDetails[sProperty] !== undefined) {
+                    oObjectModel.setProperty(
+                        "/" + sProperty,
+                        oDisplayDetails[sProperty]
+                    );
+                }
+            });
 
             /*
             * Preserve asynchronously loaded page state.

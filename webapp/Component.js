@@ -100,11 +100,11 @@ sap.ui.define([
                     "PDFMAKE LOAD ERROR:",
                     oError
                 );
-            }
+            }    
 
             // TODO: Change before deploy
-            var fullHash = HashChanger.getInstance().getHash(); // for the preview
-            // var fullHash = new HashChanger().getHash() // for the deploy
+            // var fullHash = HashChanger.getInstance().getHash(); // for the preview
+            var fullHash = new HashChanger().getHash() // for the deploy
             var oParseHash = null;
 
             try {
